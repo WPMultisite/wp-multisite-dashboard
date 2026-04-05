@@ -9,6 +9,7 @@
  * License: GPLv2+
  * Text Domain: wp-multisite-dashboard
  * Domain Path: /languages
+ * Update URI: https://updates.wenpai.net
  * Requires PHP: 7.4
  */
 
@@ -66,6 +67,8 @@ require_once WP_MSD_PLUGIN_DIR . "includes/class-settings-manager.php";
 require_once WP_MSD_PLUGIN_DIR . "includes/class-error-log-manager.php";
 require_once WP_MSD_PLUGIN_DIR . "includes/class-404-monitor.php";
 require_once WP_MSD_PLUGIN_DIR . "includes/class-plugin-core.php";
+require_once WP_MSD_PLUGIN_DIR . "includes/class-wenpai-updater.php";
+new WenPai_Updater( plugin_basename( __FILE__ ), WP_MSD_VERSION );
 
 // Load integrations
 require_once WP_MSD_PLUGIN_DIR . "includes/integrations/class-domain-mapping-integration.php";

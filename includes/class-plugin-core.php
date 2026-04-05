@@ -8,7 +8,6 @@ class WP_MSD_Plugin_Core
 {
     private static $instance = null;
     private $enabled_widgets = [];
-    private $update_checker = null;
     private $ajax_handler = null;
     private $admin_interface = null;
     private $settings_manager = null;
@@ -33,7 +32,6 @@ class WP_MSD_Plugin_Core
         add_action("deactivated_plugin", [$this, "invalidate_widget_cache"]);
         add_action("switch_theme", [$this, "invalidate_widget_cache"]);
 
-        $this->init_update_checker();
         $this->init_components();
     }
 
@@ -45,29 +43,6 @@ class WP_MSD_Plugin_Core
         
         // Initialize Domain Mapping integration
         $this->domain_mapping_integration = WP_MSD_Domain_Mapping_Integration::get_instance();
-    }
-
-    private function init_update_checker()
-    {
-        if (
-            file_exists(
-                plugin_dir_path(__FILE__) .
-                    "../lib/plugin-update-checker/plugin-update-checker.php"
-            )
-        ) {
-            require_once plugin_dir_path(__FILE__) .
-                "../lib/plugin-update-checker/plugin-update-checker.php";
-
-            if (
-                class_exists('YahnisElsts\PluginUpdateChecker\v5p3\PucFactory')
-            ) {
-                $this->update_checker = \YahnisElsts\PluginUpdateChecker\v5p3\PucFactory::buildUpdateChecker(
-                    "https://updates.weixiaoduo.com/wp-multisite-dashboard.json",
-                    WP_MSD_PLUGIN_DIR . "wp-multisite-dashboard.php",
-                    "wp-multisite-dashboard"
-                );
-            }
-        }
     }
 
     public function init()
@@ -1200,11 +1175,6 @@ class WP_MSD_Plugin_Core
     public function get_enabled_widgets()
     {
         return $this->enabled_widgets;
-    }
-
-    public function get_update_checker()
-    {
-        return $this->update_checker;
     }
 
     public function invalidate_widget_cache()

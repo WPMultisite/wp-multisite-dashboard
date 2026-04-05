@@ -271,18 +271,17 @@ class WP_MSD_Ajax_Handler
             $activity_table;
 
         $plugin_core = WP_MSD_Plugin_Core::get_instance();
-        $update_checker = $plugin_core->get_update_checker();
         $update_available = false;
+        $plugin_basename = plugin_basename( WP_MSD_PLUGIN_DIR . 'wp-multisite-dashboard.php' );
+        $update_plugins = get_site_transient( 'update_plugins' );
 
-        if ($update_checker) {
-            $update = $update_checker->checkForUpdates();
-            if (
-                $update &&
-                version_compare($update->version, WP_MSD_VERSION, ">")
-            ) {
+        if ( $update_plugins && isset( $update_plugins->response[ $plugin_basename ] ) ) {
+            $update = $update_plugins->response[ $plugin_basename ];
+            $new_version = is_object( $update ) ? ( $update->new_version ?? '' ) : '';
+            if ( $new_version && version_compare( $new_version, WP_MSD_VERSION, '>' ) ) {
                 $update_available = [
-                    "version" => $update->version,
-                    "details_url" => $update->details_url ?? "#",
+                    "version" => $new_version,
+                    "details_url" => $update->url ?? "#",
                 ];
             }
         }
@@ -1012,34 +1011,27 @@ class WP_MSD_Ajax_Handler
             return;
         }
 
-        $plugin_core = WP_MSD_Plugin_Core::get_instance();
-        $update_checker = $plugin_core->get_update_checker();
+        $plugin_basename = plugin_basename( WP_MSD_PLUGIN_DIR . 'wp-multisite-dashboard.php' );
+        $update_plugins = get_site_transient( 'update_plugins' );
 
-        if (!$update_checker) {
-            wp_send_json_success([
-                "message" => __(
-                    "No updates available",
-                    "wp-multisite-dashboard"
-                ),
-            ]);
-            return;
+        if ( $update_plugins && isset( $update_plugins->response[ $plugin_basename ] ) ) {
+            $update = $update_plugins->response[ $plugin_basename ];
+            $new_version = is_object( $update ) ? ( $update->new_version ?? '' ) : '';
+            if ( $new_version && version_compare( $new_version, WP_MSD_VERSION, '>' ) ) {
+                wp_send_json_success([
+                    "version" => $new_version,
+                    "details_url" => $update->url ?? "#",
+                ]);
+                return;
+            }
         }
 
-        $update = $update_checker->checkForUpdates();
-
-        if ($update && version_compare($update->version, WP_MSD_VERSION, ">")) {
-            wp_send_json_success([
-                "version" => $update->version,
-                "details_url" => $update->details_url ?? "#",
-            ]);
-        } else {
-            wp_send_json_success([
-                "message" => __(
-                    "No updates available",
-                    "wp-multisite-dashboard"
-                ),
-            ]);
-        }
+        wp_send_json_success([
+            "message" => __(
+                "No updates available",
+                "wp-multisite-dashboard"
+            ),
+        ]);
     }
 
     public function clear_widget_cache()
