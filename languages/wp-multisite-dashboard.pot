@@ -1597,6 +1597,10 @@ msgstr ""
 msgid "A password reset has been requested for your account on %s."
 msgstr ""
 
+#: includes/class-user-manager.php:744
+msgid "This link will expire in 24 hours."
+msgstr ""
+
 #: includes/class-user-manager.php:746
 #, php-format
 msgid "[%s] Password Reset"
@@ -2226,7 +2230,7 @@ msgid "Cache Performance"
 msgstr ""
 
 #: templates/settings-page.php:769
-msgid "Click \\\"Check Performance\\\" to view cache statistics."
+msgid "Click \"Check Performance\" to view cache statistics."
 msgstr ""
 
 #: templates/settings-page.php:776
@@ -2262,7 +2266,7 @@ msgid "Database Performance"
 msgstr ""
 
 #: templates/settings-page.php:842
-msgid "Click \\\"Analyze Database\\\" to check query performance."
+msgid "Click \"Analyze Database\" to check query performance."
 msgstr ""
 
 #: templates/settings-page.php:849

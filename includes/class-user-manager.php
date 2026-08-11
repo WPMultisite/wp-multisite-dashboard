@@ -741,7 +741,7 @@ class WP_MSD_User_Manager {
         $message .= sprintf(__('Username: %s'), $user->user_login) . "\r\n\r\n";
         $message .= __('To reset your password, visit the following address:') . "\r\n\r\n";
         $message .= $reset_url . "\r\n\r\n";
-        $message .= __('This link will expire in 24 hours.') . "\r\n";
+        $message .= __( 'This link will expire in 24 hours.', 'wp-multisite-dashboard' ) . "\r\n";
 
         $title = sprintf( __( '[%s] Password Reset', 'wp-multisite-dashboard' ), get_network_option( null, 'site_name' ) );
 

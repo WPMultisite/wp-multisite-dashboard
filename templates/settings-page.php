@@ -767,7 +767,7 @@ $active_tab = isset($_GET["tab"]) ? sanitize_key($_GET["tab"]) : "widgets";
                         ); ?></h3>
                     <div id="msd-cache-performance">
                         <p><?php _e(
-                                'Click \"Check Performance\" to view cache statistics.',
+                                'Click "Check Performance" to view cache statistics.',
                                 "wp-multisite-dashboard",
                             ); ?></p>
                     </div>
@@ -840,7 +840,7 @@ $active_tab = isset($_GET["tab"]) ? sanitize_key($_GET["tab"]) : "widgets";
                         ); ?></h3>
                     <div id="msd-database-performance">
                         <p><?php _e(
-                                'Click \"Analyze Database\" to check query performance.',
+                                'Click "Analyze Database" to check query performance.',
                                 "wp-multisite-dashboard",
                             ); ?></p>
                     </div>

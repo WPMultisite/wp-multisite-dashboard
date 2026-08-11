@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: wp-multisite-dashboard\n"
+"Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-12 00:00+0000\n"
 "PO-Revision-Date: 2026-08-12 00:00+0000\n"
 "Last-Translator: WenPai Localization Team\n"
@@ -178,11 +179,11 @@ msgstr "微信"
 
 #: includes/class-admin-interface.php:303
 msgid "WhatsApp"
-msgstr "WhatsApp"
+msgstr "WhatsApp 平台"
 
 #: includes/class-admin-interface.php:307
 msgid "Telegram"
-msgstr "Telegram"
+msgstr "Telegram 平台"
 
 #: includes/class-admin-interface.php:330
 msgid "QR Code"
@@ -1167,7 +1168,7 @@ msgstr "支持"
 
 #: includes/class-plugin-core.php:625
 msgid "GitHub"
-msgstr "GitHub"
+msgstr "GitHub 平台"
 
 #: includes/class-plugin-core.php:626
 msgid "Top 5 sites by storage usage"
@@ -1183,11 +1184,11 @@ msgstr "不可用"
 
 #: includes/class-plugin-core.php:642
 msgid "MB"
-msgstr "MB"
+msgstr "兆字节"
 
 #: includes/class-plugin-core.php:643
 msgid "•"
-msgstr "•"
+msgstr "项目符号"
 
 #: includes/class-plugin-core.php:644
 msgid "M"
@@ -1195,7 +1196,7 @@ msgstr "M"
 
 #: includes/class-plugin-core.php:645
 msgid "K"
-msgstr "K"
+msgstr "千"
 
 #: includes/class-plugin-core.php:647
 msgid "Unknown error"
@@ -1596,6 +1597,10 @@ msgstr "用户角色已更改"
 msgid "A password reset has been requested for your account on %s."
 msgstr "您在 %s 上的账户已请求密码重置。"
 
+#: includes/class-user-manager.php:744
+msgid "This link will expire in 24 hours."
+msgstr "此链接将在 24 小时后过期。"
+
 #: includes/class-user-manager.php:746
 #, php-format
 msgid "[%s] Password Reset"
@@ -1884,7 +1889,7 @@ msgstr "图标选项"
 
 #: templates/admin-modals.php:409
 msgid "WordPress Dashicons"
-msgstr "WordPress Dashicons"
+msgstr "WordPress 图标"
 
 #: templates/admin-modals.php:417 templates/admin-modals.php:442
 msgid "Home"
@@ -2225,7 +2230,7 @@ msgid "Cache Performance"
 msgstr "缓存性能"
 
 #: templates/settings-page.php:769
-msgid "Click \\\"Check Performance\\\" to view cache statistics."
+msgid "Click \"Check Performance\" to view cache statistics."
 msgstr "单击“检查性能”可查看缓存统计信息。"
 
 #: templates/settings-page.php:776
@@ -2261,7 +2266,7 @@ msgid "Database Performance"
 msgstr "数据库性能"
 
 #: templates/settings-page.php:842
-msgid "Click \\\"Analyze Database\\\" to check query performance."
+msgid "Click \"Analyze Database\" to check query performance."
 msgstr "单击“分析数据库”以检查查询性能。"
 
 #: templates/settings-page.php:849
