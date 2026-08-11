@@ -1809,7 +1809,7 @@ msgstr "简要描述或角色"
 
 #: templates/admin-modals.php:108
 msgid "QQ:"
-msgstr "QQ："
+msgstr "QQ 联系方式："
 
 #: templates/admin-modals.php:118
 msgid "WeChat:"
@@ -1821,7 +1821,7 @@ msgstr "微信号"
 
 #: templates/admin-modals.php:136
 msgid "WhatsApp:"
-msgstr "WhatsApp："
+msgstr "WhatsApp 联系方式："
 
 #: templates/admin-modals.php:149
 msgid "Telegram:"
@@ -1905,7 +1905,7 @@ msgstr "表情符号"
 
 #: templates/admin-modals.php:460
 msgid "Dashicons:"
-msgstr "Dashicons："
+msgstr "图标字体："
 
 #: templates/admin-modals.php:463
 msgid "Built into WordPress, always available. Use format:"
