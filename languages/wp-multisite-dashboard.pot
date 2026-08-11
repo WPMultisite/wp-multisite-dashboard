@@ -1,0 +1,2364 @@
+# Copyright (C) 2026 WPMultisite.com
+# This file is distributed under the GPLv2+.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Multisite Dashboard 1.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-multisite-dashboard\n"
+"POT-Creation-Date: 2026-08-12 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: wp-multisite-dashboard\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: wp-multisite-dashboard.php
+msgid "WP Multisite Dashboard"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wp-multisite-dashboard.php
+msgid "https://wpmultisite.com/plugins/wp-multisite-dashboard"
+msgstr ""
+
+#. Description of the plugin
+#: wp-multisite-dashboard.php
+msgid "Essential dashboard widgets for WordPress multisite administrators"
+msgstr ""
+
+#. Author of the plugin
+#: wp-multisite-dashboard.php
+msgid "WPMultisite.com"
+msgstr ""
+
+#. Author URI of the plugin
+#: wp-multisite-dashboard.php
+msgid "https://WPMultisite.com"
+msgstr ""
+
+#: includes/class-admin-interface.php:29
+#: includes/class-settings-manager.php:21 templates/settings-page.php:53
+msgid "Network Overview"
+msgstr ""
+
+#: includes/class-admin-interface.php:33
+#: includes/class-settings-manager.php:25 templates/settings-page.php:54
+msgid "Quick Site Management"
+msgstr ""
+
+#: includes/class-admin-interface.php:37
+#: includes/class-settings-manager.php:29 templates/settings-page.php:58
+msgid "Storage Usage"
+msgstr ""
+
+#: includes/class-admin-interface.php:41
+#: includes/class-settings-manager.php:33 templates/settings-page.php:59
+msgid "Server Information"
+msgstr ""
+
+#: includes/class-admin-interface.php:45
+#: includes/class-settings-manager.php:37 templates/settings-page.php:60
+msgid "Quick Links"
+msgstr ""
+
+#: includes/class-admin-interface.php:49
+#: includes/class-settings-manager.php:38 templates/settings-page.php:61
+msgid "Version Information"
+msgstr ""
+
+#: includes/class-admin-interface.php:53
+#: includes/class-settings-manager.php:42 templates/settings-page.php:62
+msgid "Network News"
+msgstr ""
+
+#: includes/class-admin-interface.php:57
+#: includes/class-settings-manager.php:43 templates/settings-page.php:63
+msgid "User Management"
+msgstr ""
+
+#: includes/class-admin-interface.php:61
+#: includes/class-settings-manager.php:47 templates/settings-page.php:64
+msgid "Contact Information"
+msgstr ""
+
+#: includes/class-admin-interface.php:65
+#: includes/class-settings-manager.php:51 templates/settings-page.php:65
+msgid "Recent Network Activity"
+msgstr ""
+
+#: includes/class-admin-interface.php:69
+#: includes/class-settings-manager.php:55 templates/settings-page.php:66
+msgid "Todo List"
+msgstr ""
+
+#: includes/class-admin-interface.php:74
+#: includes/class-settings-manager.php:56 templates/settings-page.php:67
+msgid "PHP Error Logs"
+msgstr ""
+
+#: includes/class-admin-interface.php:78
+#: includes/class-settings-manager.php:57 templates/settings-page.php:68
+msgid "404 Monitor"
+msgstr ""
+
+#: includes/class-admin-interface.php:83
+#: includes/class-settings-manager.php:59 templates/settings-page.php:210
+msgid "Domain Mapping Overview"
+msgstr ""
+
+#: includes/class-admin-interface.php:102
+#: includes/class-admin-interface.php:111
+#: includes/class-admin-interface.php:120
+#: includes/class-admin-interface.php:201
+#: includes/class-admin-interface.php:210
+#: includes/class-admin-interface.php:219
+#: includes/class-admin-interface.php:351
+#: includes/class-admin-interface.php:416
+#: includes/class-admin-interface.php:424
+#: includes/class-admin-interface.php:431 includes/class-helpers.php:39
+#: includes/class-plugin-core.php:222
+msgid "Loading..."
+msgstr ""
+
+#: includes/class-admin-interface.php:129
+#: includes/class-admin-interface.php:228 includes/class-helpers.php:27
+#: includes/class-plugin-core.php:572
+#: includes/integrations/class-domain-mapping-integration.php:265
+#: templates/settings-page.php:909
+msgid "Refresh"
+msgstr ""
+
+#: includes/class-admin-interface.php:140
+#: includes/class-admin-interface.php:160
+msgid "PHP Version"
+msgstr ""
+
+#: includes/class-admin-interface.php:141
+#: includes/class-admin-interface.php:164
+msgid "MySQL Version"
+msgstr ""
+
+#: includes/class-admin-interface.php:145
+#: includes/class-admin-interface.php:168
+msgid "Server Software"
+msgstr ""
+
+#: includes/class-admin-interface.php:147 includes/class-ajax-handler.php:241
+#: includes/class-helpers.php:133 includes/class-helpers.php:322
+#: includes/class-network-data.php:225 includes/class-plugin-core.php:517
+#: includes/class-user-manager.php:189 includes/class-user-manager.php:431
+#: includes/integrations/class-domain-mapping-integration.php:495
+msgid "Unknown"
+msgstr ""
+
+#: includes/class-admin-interface.php:148
+#: includes/class-admin-interface.php:172
+msgid "Server Time"
+msgstr ""
+
+#: includes/class-admin-interface.php:151
+#: includes/class-admin-interface.php:173
+msgid "Memory Limit"
+msgstr ""
+
+#: includes/class-admin-interface.php:154
+#: includes/class-admin-interface.php:177 includes/class-plugin-core.php:560
+msgid "Max Upload Size"
+msgstr ""
+
+#: includes/class-admin-interface.php:241 templates/admin-modals.php:11
+msgid "Network Administrator Contact Information"
+msgstr ""
+
+#: includes/class-admin-interface.php:299
+msgid "WeChat"
+msgstr ""
+
+#: includes/class-admin-interface.php:303
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/class-admin-interface.php:307
+msgid "Telegram"
+msgstr ""
+
+#: includes/class-admin-interface.php:330
+msgid "QR Code"
+msgstr ""
+
+#: includes/class-admin-interface.php:340
+msgid "Edit Contact Info"
+msgstr ""
+
+#: includes/class-admin-interface.php:365
+msgid "No quick links configured."
+msgstr ""
+
+#: includes/class-admin-interface.php:368
+msgid "Add Links"
+msgstr ""
+
+#: includes/class-admin-interface.php:404
+msgid "Edit Links"
+msgstr ""
+
+#: includes/class-admin-interface.php:445
+msgid "WP Domain Mapping plugin is not active."
+msgstr ""
+
+#: includes/class-admin-interface.php:447
+msgid "Install Plugin"
+msgstr ""
+
+#: includes/class-ajax-handler.php:178
+msgid "Failed to load network overview"
+msgstr ""
+
+#: includes/class-ajax-handler.php:195
+msgid "Failed to load sites"
+msgstr ""
+
+#: includes/class-ajax-handler.php:222
+msgid "Failed to load storage data"
+msgstr ""
+
+#: includes/class-ajax-handler.php:304 includes/class-plugin-core.php:612
+msgid "Activity table created"
+msgstr ""
+
+#: includes/class-ajax-handler.php:305 includes/class-plugin-core.php:616
+msgid "Activity table missing"
+msgstr ""
+
+#: includes/class-ajax-handler.php:345
+msgid "Failed to load news"
+msgstr ""
+
+#: includes/class-ajax-handler.php:362
+msgid "Failed to load network settings"
+msgstr ""
+
+#: includes/class-ajax-handler.php:379
+msgid "Failed to load user data"
+msgstr ""
+
+#: includes/class-ajax-handler.php:396
+msgid "Failed to load recent activity"
+msgstr ""
+
+#: includes/class-ajax-handler.php:420 includes/class-ajax-handler.php:426
+#: includes/class-ajax-handler.php:1564 includes/class-network-data.php:281
+#: includes/class-network-data.php:309 includes/class-network-data.php:550
+#: includes/class-plugin-core.php:520
+msgid "ago"
+msgstr ""
+
+#: includes/class-ajax-handler.php:440
+#, php-format
+msgid "Overdue by %d days"
+msgstr ""
+
+#: includes/class-ajax-handler.php:445
+msgid "Due today"
+msgstr ""
+
+#: includes/class-ajax-handler.php:449 includes/class-ajax-handler.php:455
+#, php-format
+msgid "%d days remaining"
+msgstr ""
+
+#: includes/class-ajax-handler.php:467
+msgid "Failed to load todo items"
+msgstr ""
+
+#: includes/class-ajax-handler.php:503 includes/class-plugin-core.php:378
+msgid "News sources saved successfully"
+msgstr ""
+
+#: includes/class-ajax-handler.php:532 includes/class-plugin-core.php:374
+msgid "Quick links saved successfully"
+msgstr ""
+
+#: includes/class-ajax-handler.php:562 includes/class-plugin-core.php:382
+msgid "Contact information saved successfully"
+msgstr ""
+
+#: includes/class-ajax-handler.php:581 includes/class-plugin-core.php:330
+msgid "Title is required"
+msgstr ""
+
+#: includes/class-ajax-handler.php:616 includes/class-plugin-core.php:386
+msgid "Todo item created"
+msgstr ""
+
+#: includes/class-ajax-handler.php:623 includes/class-ajax-handler.php:628
+#: includes/class-plugin-core.php:416
+msgid "Failed to create todo item"
+msgstr ""
+
+#: includes/class-ajax-handler.php:646 includes/class-plugin-core.php:343
+msgid "ID and title are required"
+msgstr ""
+
+#: includes/class-ajax-handler.php:654 includes/class-ajax-handler.php:730
+#: includes/class-ajax-handler.php:791 includes/class-plugin-core.php:436
+msgid "No todos found"
+msgstr ""
+
+#: includes/class-ajax-handler.php:686 includes/class-plugin-core.php:390
+msgid "Todo item updated"
+msgstr ""
+
+#: includes/class-ajax-handler.php:693 includes/class-ajax-handler.php:706
+#: includes/class-plugin-core.php:420
+msgid "Failed to update todo item"
+msgstr ""
+
+#: includes/class-ajax-handler.php:701 includes/class-ajax-handler.php:762
+#: includes/class-ajax-handler.php:829 includes/class-plugin-core.php:440
+msgid "Todo item not found"
+msgstr ""
+
+#: includes/class-ajax-handler.php:722 includes/class-ajax-handler.php:783
+#: includes/class-plugin-core.php:342
+msgid "ID is required"
+msgstr ""
+
+#: includes/class-ajax-handler.php:747 includes/class-plugin-core.php:394
+msgid "Todo item deleted"
+msgstr ""
+
+#: includes/class-ajax-handler.php:754 includes/class-ajax-handler.php:767
+#: includes/class-plugin-core.php:424
+msgid "Failed to delete todo item"
+msgstr ""
+
+#: includes/class-ajax-handler.php:814 includes/class-plugin-core.php:398
+msgid "Todo status updated"
+msgstr ""
+
+#: includes/class-ajax-handler.php:821 includes/class-ajax-handler.php:834
+#: includes/class-plugin-core.php:428
+msgid "Failed to update todo status"
+msgstr ""
+
+#: includes/class-ajax-handler.php:848 includes/class-plugin-core.php:347
+msgid "Invalid order data"
+msgstr ""
+
+#: includes/class-ajax-handler.php:865 includes/class-plugin-core.php:368
+msgid "Links reordered successfully"
+msgstr ""
+
+#: includes/class-ajax-handler.php:897 includes/class-plugin-core.php:351
+msgid "Invalid widget ID"
+msgstr ""
+
+#: includes/class-ajax-handler.php:907 includes/class-plugin-core.php:360
+msgid "Widget settings updated"
+msgstr ""
+
+#: includes/class-ajax-handler.php:926 includes/class-plugin-core.php:364
+msgid "Cache cleared"
+msgstr ""
+
+#: includes/class-ajax-handler.php:934 includes/class-ajax-handler.php:1041
+#: includes/class-ajax-handler.php:1069 includes/class-ajax-handler.php:1136
+#: includes/class-ajax-handler.php:1595 includes/class-error-handler.php:169
+#: includes/class-error-handler.php:283 includes/class-plugin-core.php:448
+#: includes/class-settings-manager.php:463
+#: includes/class-settings-manager.php:490 includes/class-user-manager.php:460
+#: includes/class-user-manager.php:790 includes/class-user-manager.php:809
+#: includes/class-user-manager.php:1035
+#: includes/integrations/class-domain-mapping-integration.php:532
+#: includes/integrations/class-domain-mapping-integration.php:552
+msgid "Insufficient permissions"
+msgstr ""
+
+#: includes/class-ajax-handler.php:944 includes/class-ajax-handler.php:1051
+#: includes/class-ajax-handler.php:1076 includes/class-ajax-handler.php:1143
+#: includes/class-ajax-handler.php:1589 includes/class-error-handler.php:174
+#: includes/class-error-handler.php:288 includes/class-plugin-core.php:452
+#: includes/class-settings-manager.php:494
+msgid "Invalid nonce"
+msgstr ""
+
+#: includes/class-ajax-handler.php:966
+msgid "Cache cleared successfully"
+msgstr ""
+
+#: includes/class-ajax-handler.php:973 includes/class-plugin-core.php:247
+msgid "Failed to clear cache"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1003 includes/class-plugin-core.php:444
+msgid "Failed to perform user action"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1030
+msgid "No updates available"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1058
+msgid "Widget cache cleared successfully"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1107
+msgid ""
+"Widget detection failed. Please visit the network dashboard first to "
+"initialize widgets."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1115
+#, php-format
+msgid ""
+"Deep widget detection completed. Found %d widgets including child sites."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1116
+#, php-format
+msgid "Widget detection completed. Found %d widgets."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1125
+#, php-format
+msgid "Failed to detect widgets: %s"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1149
+msgid "File upload error"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1160
+msgid "Invalid file type. Only JSON files are allowed."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1167
+msgid "File too large. Maximum size is 1MB."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1176
+msgid "Unable to read file content."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1186
+#, php-format
+msgid "Invalid JSON format: %s"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1200
+msgid "Invalid file format"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1206 includes/class-plugin-core.php:494
+msgid "File is valid and ready to import"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1239
+msgid "Failed to get cache status"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1257
+msgid "Failed to get performance stats"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1278
+msgid "Failed to get memory stats"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1304
+msgid "Cache optimization completed"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1308
+msgid "Failed to optimize cache"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1344
+msgid "Failed to analyze database"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1383
+#, php-format
+msgid "Optimized %d tables successfully"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1389
+msgid "Failed to optimize database"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1430
+msgid "Failed to get widget list"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1451 templates/settings-page.php:319
+msgid "Detection Status:"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1453 templates/settings-page.php:324
+#, php-format
+msgid "Found %d widgets (%d system, %d third-party). Last detection: %s"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1464 templates/settings-page.php:369
+msgid "WordPress System Widgets"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1482 templates/settings-page.php:405
+msgid "Third-Party Plugin Widgets"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1494 templates/settings-page.php:441
+msgid "Child Site"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1502
+msgid ""
+"Found third-party widgets above. You can rescan to detect new widgets or "
+"refresh the list using the controls below."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1507 templates/settings-page.php:460
+msgid "No third-party widgets detected yet."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1508
+msgid ""
+"Third-party widgets are automatically detected when you visit the network "
+"dashboard. If you have plugins that add dashboard widgets, visit the "
+"dashboard first, then use the detection controls below."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1526 templates/settings-page.php:474
+msgid "Widget Detection Controls"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1527 templates/settings-page.php:478
+msgid "Use these controls to detect new widgets or refresh the current list."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1531 includes/class-ajax-handler.php:1576
+#: templates/settings-page.php:484 templates/settings-page.php:537
+msgid "Visit Network Dashboard"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1535 includes/class-ajax-handler.php:1577
+#: templates/settings-page.php:490 templates/settings-page.php:543
+msgid "Refresh Widget Detection"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1539 includes/class-ajax-handler.php:1578
+#: templates/settings-page.php:496 templates/settings-page.php:549
+msgid "Force Network Scan"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1543 includes/class-ajax-handler.php:1579
+#: templates/settings-page.php:502 templates/settings-page.php:555
+msgid "Deep Scan (Include Child Sites)"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1564 includes/class-helpers.php:125
+#: includes/class-plugin-core.php:516 includes/class-user-manager.php:71
+#: includes/class-user-manager.php:426
+msgid "Never"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1573 templates/settings-page.php:527
+msgid "No system widgets found."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1574 templates/settings-page.php:531
+msgid "Visit the network dashboard to detect available widgets."
+msgstr ""
+
+#: includes/class-ajax-handler.php:1678
+msgid "Failed to load error logs"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1705
+msgid "Failed to clear error logs"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1730
+msgid "Failed to load 404 statistics"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1750
+msgid "enabled"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1750
+msgid "disabled"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1754
+#, php-format
+msgid "404 monitoring %s successfully"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1761
+msgid "Failed to toggle 404 monitoring"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1781
+msgid "404 logs cleared successfully"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1785 includes/class-ajax-handler.php:1790
+msgid "Failed to clear 404 logs"
+msgstr ""
+
+#: includes/class-ajax-handler.php:1866 includes/class-plugin-core.php:759
+msgid "Failed to export diagnostics"
+msgstr ""
+
+#: includes/class-background-tasks.php:81
+msgid "Every 30 Minutes"
+msgstr ""
+
+#: includes/class-background-tasks.php:86
+msgid "Every 15 Minutes"
+msgstr ""
+
+#: includes/class-error-handler.php:181
+msgid "No error log found"
+msgstr ""
+
+#: includes/class-error-handler.php:306
+msgid "Error log cleared successfully"
+msgstr ""
+
+#: includes/class-error-log-manager.php:55
+msgid "Debug log file not found or not readable."
+msgstr ""
+
+#: includes/class-error-log-manager.php:74
+msgid "Log file is empty."
+msgstr ""
+
+#: includes/class-error-log-manager.php:289
+msgid "Log file not found or not writable."
+msgstr ""
+
+#: includes/class-error-log-manager.php:299
+msgid "Failed to clear log file."
+msgstr ""
+
+#: includes/class-error-log-manager.php:308
+msgid "Log file cleared successfully."
+msgstr ""
+
+#: includes/class-helpers.php:63 includes/class-plugin-core.php:327
+msgid "Try Again"
+msgstr ""
+
+#: includes/class-helpers.php:72 includes/class-plugin-core.php:675
+msgid "Low Priority"
+msgstr ""
+
+#: includes/class-helpers.php:73 includes/class-plugin-core.php:676
+msgid "Medium Priority"
+msgstr ""
+
+#: includes/class-helpers.php:74 includes/class-plugin-core.php:680
+msgid "High Priority"
+msgstr ""
+
+#: includes/class-helpers.php:90 includes/class-helpers.php:316
+#: includes/class-plugin-core.php:527 templates/monitoring-tab.php:33
+#: templates/monitoring-tab.php:152 templates/settings-page.php:244
+msgid "Active"
+msgstr ""
+
+#: includes/class-helpers.php:91 includes/class-helpers.php:318
+#: includes/class-plugin-core.php:529 templates/monitoring-tab.php:157
+msgid "Inactive"
+msgstr ""
+
+#: includes/class-helpers.php:92
+msgid "Critical"
+msgstr ""
+
+#: includes/class-helpers.php:93 templates/monitoring-tab.php:71
+msgid "Warning"
+msgstr ""
+
+#: includes/class-helpers.php:94
+msgid "Good"
+msgstr ""
+
+#: includes/class-helpers.php:95
+msgid "Neutral"
+msgstr ""
+
+#: includes/class-helpers.php:317 includes/class-plugin-core.php:528
+msgid "Recent"
+msgstr ""
+
+#: includes/class-helpers.php:319 includes/class-plugin-core.php:530
+msgid "Very Inactive"
+msgstr ""
+
+#: includes/class-helpers.php:320 includes/class-plugin-core.php:534
+msgid "Never Logged In"
+msgstr ""
+
+#: includes/class-network-data.php:139
+msgid "Subdomain Installation"
+msgstr ""
+
+#: includes/class-network-data.php:140
+msgid "Subdirectory Installation"
+msgstr ""
+
+#: includes/class-network-data.php:219 includes/class-user-manager.php:181
+msgid "Registration disabled"
+msgstr ""
+
+#: includes/class-network-data.php:220
+msgid "User registration only"
+msgstr ""
+
+#: includes/class-network-data.php:221
+msgid "Site registration only"
+msgstr ""
+
+#: includes/class-network-data.php:222
+msgid "User and site registration"
+msgstr ""
+
+#: includes/class-network-data.php:270
+msgid "Post"
+msgstr ""
+
+#: includes/class-network-data.php:298
+msgid "Page"
+msgstr ""
+
+#: includes/class-network-data.php:503
+msgid "All systems operating normally"
+msgstr ""
+
+#: includes/class-network-data.php:512
+msgid "No sites found"
+msgstr ""
+
+#: includes/class-network-data.php:551
+msgid "No recent activity"
+msgstr ""
+
+#: includes/class-network-data.php:872 includes/class-user-manager.php:359
+msgid "Unknown Site"
+msgstr ""
+
+#: includes/class-plugin-core.php:126 includes/class-plugin-core.php:127
+msgid "Multisite Settings"
+msgstr ""
+
+#: includes/class-plugin-core.php:218
+msgid "Are you sure?"
+msgstr ""
+
+#: includes/class-plugin-core.php:223
+msgid "An error occurred"
+msgstr ""
+
+#: includes/class-plugin-core.php:227
+msgid "Data refreshed successfully"
+msgstr ""
+
+#: includes/class-plugin-core.php:231
+msgid "Are you sure you want to delete this item?"
+msgstr ""
+
+#: includes/class-plugin-core.php:235
+msgid "Saved successfully"
+msgstr ""
+
+#: includes/class-plugin-core.php:239
+msgid "Are you sure you want to clear the cache?"
+msgstr ""
+
+#: includes/class-plugin-core.php:243
+msgid "Cache cleared successfully!"
+msgstr ""
+
+#: includes/class-plugin-core.php:251 templates/settings-page.php:976
+msgid "Check for Updates"
+msgstr ""
+
+#: includes/class-plugin-core.php:255
+msgid "Checking..."
+msgstr ""
+
+#: includes/class-plugin-core.php:259
+msgid "Version {version} available!"
+msgstr ""
+
+#: includes/class-plugin-core.php:263
+msgid "Up to date"
+msgstr ""
+
+#: includes/class-plugin-core.php:264
+msgid "Failed to check for updates"
+msgstr ""
+
+#: includes/class-plugin-core.php:268
+msgid ""
+"Are you sure you want to clear the widget cache? This will refresh the list "
+"of detected widgets."
+msgstr ""
+
+#: includes/class-plugin-core.php:272
+msgid ""
+"Widget cache cleared successfully! Please reload the page to see updated "
+"widgets."
+msgstr ""
+
+#: includes/class-plugin-core.php:276
+msgid "Failed to clear widget cache"
+msgstr ""
+
+#: includes/class-plugin-core.php:282
+msgid "No active sites found."
+msgstr ""
+
+#: includes/class-plugin-core.php:286
+msgid "No storage data available."
+msgstr ""
+
+#: includes/class-plugin-core.php:290
+msgid "Total Storage"
+msgstr ""
+
+#: includes/class-plugin-core.php:291
+msgid "Files"
+msgstr ""
+
+#: includes/class-plugin-core.php:292
+msgid "Database"
+msgstr ""
+
+#: includes/class-plugin-core.php:293
+msgid "Show"
+msgstr ""
+
+#: includes/class-plugin-core.php:294
+msgid "All"
+msgstr ""
+
+#: includes/class-plugin-core.php:295
+msgid "Sort by"
+msgstr ""
+
+#: includes/class-plugin-core.php:296
+msgid "Site Name"
+msgstr ""
+
+#: includes/class-plugin-core.php:297
+msgid "Search sites..."
+msgstr ""
+
+#: includes/class-plugin-core.php:298
+msgid "Sites"
+msgstr ""
+
+#: includes/class-plugin-core.php:299
+msgid "Images"
+msgstr ""
+
+#: includes/class-plugin-core.php:300
+msgid "Videos"
+msgstr ""
+
+#: includes/class-plugin-core.php:301
+msgid "Documents"
+msgstr ""
+
+#: includes/class-plugin-core.php:302
+msgid "Other"
+msgstr ""
+
+#: includes/class-plugin-core.php:303
+msgid "No recent network activity found."
+msgstr ""
+
+#: includes/class-plugin-core.php:307
+msgid "No news items available."
+msgstr ""
+
+#: includes/class-plugin-core.php:311
+msgid "Configure news sources to see updates."
+msgstr ""
+
+#: includes/class-plugin-core.php:315
+msgid "No recent registrations"
+msgstr ""
+
+#: includes/class-plugin-core.php:319
+msgid "No todos yet. Click \"Add Todo\" to get started!"
+msgstr ""
+
+#: includes/class-plugin-core.php:323
+msgid "Unable to load data"
+msgstr ""
+
+#: includes/class-plugin-core.php:334
+msgid "Please fill in all required fields correctly"
+msgstr ""
+
+#: includes/class-plugin-core.php:338
+msgid "Name and email are required"
+msgstr ""
+
+#: includes/class-plugin-core.php:357
+msgid "Saving..."
+msgstr ""
+
+#: includes/class-plugin-core.php:358
+msgid "Processing..."
+msgstr ""
+
+#: includes/class-plugin-core.php:359
+msgid "Refreshing..."
+msgstr ""
+
+#: includes/class-plugin-core.php:404
+msgid "Failed to save quick links"
+msgstr ""
+
+#: includes/class-plugin-core.php:408
+msgid "Failed to save news sources"
+msgstr ""
+
+#: includes/class-plugin-core.php:412
+msgid "Failed to save contact information"
+msgstr ""
+
+#: includes/class-plugin-core.php:432
+msgid "Failed to save order"
+msgstr ""
+
+#: includes/class-plugin-core.php:456
+msgid "Network error occurred"
+msgstr ""
+
+#: includes/class-plugin-core.php:462
+msgid "News cache cleared successfully"
+msgstr ""
+
+#: includes/class-plugin-core.php:466
+msgid "Failed to clear news cache"
+msgstr ""
+
+#: includes/class-plugin-core.php:470
+msgid "Failed to detect widgets"
+msgstr ""
+
+#: includes/class-plugin-core.php:474
+msgid "Import & Export"
+msgstr ""
+
+#: includes/class-plugin-core.php:478 templates/settings-page.php:646
+#: templates/settings-page.php:662
+msgid "Export Settings"
+msgstr ""
+
+#: includes/class-plugin-core.php:482 templates/settings-page.php:670
+#: templates/settings-page.php:727
+msgid "Import Settings"
+msgstr ""
+
+#: includes/class-plugin-core.php:486 templates/settings-page.php:693
+msgid "Choose File"
+msgstr ""
+
+#: includes/class-plugin-core.php:490 templates/settings-page.php:715
+msgid "Validate File"
+msgstr ""
+
+#: includes/class-plugin-core.php:498
+msgid "Widget Settings"
+msgstr ""
+
+#: includes/class-plugin-core.php:502 templates/settings-page.php:106
+msgid "System Widgets"
+msgstr ""
+
+#: includes/class-plugin-core.php:506 templates/settings-page.php:572
+msgid "Cache Management"
+msgstr ""
+
+#: includes/class-plugin-core.php:510
+msgid "Plugin Info"
+msgstr ""
+
+#: includes/class-plugin-core.php:518
+msgid "Yesterday"
+msgstr ""
+
+#: includes/class-plugin-core.php:519
+#, php-format
+msgid "%d days ago"
+msgstr ""
+
+#: includes/class-plugin-core.php:523 includes/class-plugin-core.php:832
+msgid "users"
+msgstr ""
+
+#: includes/class-plugin-core.php:524 includes/class-plugin-core.php:831
+msgid "sites"
+msgstr ""
+
+#: includes/class-plugin-core.php:525
+msgid "total"
+msgstr ""
+
+#: includes/class-plugin-core.php:526
+msgid "done"
+msgstr ""
+
+#: includes/class-plugin-core.php:538
+msgid "No activity"
+msgstr ""
+
+#: includes/class-plugin-core.php:539
+msgid "low"
+msgstr ""
+
+#: includes/class-plugin-core.php:540
+msgid "medium"
+msgstr ""
+
+#: includes/class-plugin-core.php:541
+msgid "high"
+msgstr ""
+
+#: includes/class-plugin-core.php:544
+msgid "Multisite Configuration"
+msgstr ""
+
+#: includes/class-plugin-core.php:548
+msgid "Installation Type"
+msgstr ""
+
+#: includes/class-plugin-core.php:552
+msgid "Network Admin Email"
+msgstr ""
+
+#: includes/class-plugin-core.php:556
+msgid "Site Upload Quota"
+msgstr ""
+
+#: includes/class-plugin-core.php:564
+msgid "Default Language"
+msgstr ""
+
+#: includes/class-plugin-core.php:568
+msgid "Registration"
+msgstr ""
+
+#: includes/class-plugin-core.php:569
+msgid "Not set"
+msgstr ""
+
+#: includes/class-plugin-core.php:570
+msgid "Posts"
+msgstr ""
+
+#: includes/class-plugin-core.php:571
+msgid "Pages"
+msgstr ""
+
+#: includes/class-plugin-core.php:573
+msgid "Admin"
+msgstr ""
+
+#: includes/class-plugin-core.php:574
+msgid "View"
+msgstr ""
+
+#: includes/class-plugin-core.php:575
+msgid "Edit"
+msgstr ""
+
+#: includes/class-plugin-core.php:576
+msgid "View Details"
+msgstr ""
+
+#: includes/class-plugin-core.php:577
+msgid "Configure Sources"
+msgstr ""
+
+#: includes/class-plugin-core.php:581
+msgid "Add Todo"
+msgstr ""
+
+#: includes/class-plugin-core.php:582
+msgid "Network"
+msgstr ""
+
+#: includes/class-plugin-core.php:583
+msgid "Upload Limit"
+msgstr ""
+
+#: includes/class-plugin-core.php:584
+msgid "Active Plugins"
+msgstr ""
+
+#: includes/class-plugin-core.php:588
+msgid "Network Themes"
+msgstr ""
+
+#: includes/class-plugin-core.php:592 includes/class-plugin-core.php:757
+#: templates/admin-modals.php:450
+msgid "Settings"
+msgstr ""
+
+#: includes/class-plugin-core.php:593
+msgid "Themes"
+msgstr ""
+
+#: includes/class-plugin-core.php:594 includes/class-settings-manager.php:322
+msgid "Plugins"
+msgstr ""
+
+#: includes/class-plugin-core.php:595
+msgid "Updates"
+msgstr ""
+
+#: includes/class-plugin-core.php:596
+msgid "admins"
+msgstr ""
+
+#: includes/class-plugin-core.php:597
+msgid "pending activation(s)"
+msgstr ""
+
+#: includes/class-plugin-core.php:601 templates/settings-page.php:270
+msgid "Activate"
+msgstr ""
+
+#: includes/class-plugin-core.php:602
+msgid "Plugin Version"
+msgstr ""
+
+#: includes/class-plugin-core.php:606
+msgid "Author URI"
+msgstr ""
+
+#: includes/class-plugin-core.php:607
+msgid "Required PHP"
+msgstr ""
+
+#: includes/class-plugin-core.php:608
+msgid "Database Tables"
+msgstr ""
+
+#: includes/class-plugin-core.php:620 templates/settings-page.php:84
+msgid "Documentation"
+msgstr ""
+
+#: includes/class-plugin-core.php:624 templates/settings-page.php:87
+msgid "Support"
+msgstr ""
+
+#: includes/class-plugin-core.php:625
+msgid "GitHub"
+msgstr ""
+
+#: includes/class-plugin-core.php:626
+msgid "Top 5 sites by storage usage"
+msgstr ""
+
+#: includes/class-plugin-core.php:630
+msgid "Total Network Storage"
+msgstr ""
+
+#: includes/class-plugin-core.php:641
+msgid "N/A"
+msgstr ""
+
+#: includes/class-plugin-core.php:642
+msgid "MB"
+msgstr ""
+
+#: includes/class-plugin-core.php:643
+msgid "•"
+msgstr ""
+
+#: includes/class-plugin-core.php:644
+msgid "M"
+msgstr ""
+
+#: includes/class-plugin-core.php:645
+msgid "K"
+msgstr ""
+
+#: includes/class-plugin-core.php:647
+msgid "Unknown error"
+msgstr ""
+
+#: includes/class-plugin-core.php:651
+msgid "due to network error."
+msgstr ""
+
+#: includes/class-plugin-core.php:657 templates/monitoring-tab.php:38
+#: templates/settings-page.php:892
+msgid "Disabled"
+msgstr ""
+
+#: includes/class-plugin-core.php:661
+msgid "Users Only"
+msgstr ""
+
+#: includes/class-plugin-core.php:665
+msgid "Sites Only"
+msgstr ""
+
+#: includes/class-plugin-core.php:669
+msgid "Users & Sites"
+msgstr ""
+
+#: includes/class-plugin-core.php:686 templates/admin-modals.php:340
+msgid "Link Title"
+msgstr ""
+
+#: includes/class-plugin-core.php:688 templates/admin-modals.php:360
+msgid "dashicons-admin-home or 🏠"
+msgstr ""
+
+#: includes/class-plugin-core.php:692 templates/admin-modals.php:379
+msgid "Open in new tab"
+msgstr ""
+
+#: includes/class-plugin-core.php:696 templates/admin-modals.php:262
+#: templates/admin-modals.php:386
+msgid "Remove"
+msgstr ""
+
+#: includes/class-plugin-core.php:697 templates/admin-modals.php:227
+msgid "Source Name"
+msgstr ""
+
+#: includes/class-plugin-core.php:698 templates/admin-modals.php:237
+msgid "RSS Feed URL"
+msgstr ""
+
+#: includes/class-plugin-core.php:699 templates/admin-modals.php:255
+#: templates/settings-page.php:891
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-plugin-core.php:700 templates/admin-modals.php:490
+msgid "Save Links"
+msgstr ""
+
+#: includes/class-plugin-core.php:701 templates/admin-modals.php:314
+msgid "Save News Sources"
+msgstr ""
+
+#: includes/class-plugin-core.php:705 templates/admin-modals.php:201
+msgid "Save Contact Info"
+msgstr ""
+
+#: includes/class-plugin-core.php:709
+msgid "Select QR Image"
+msgstr ""
+
+#: includes/class-plugin-core.php:713
+msgid "Use Image"
+msgstr ""
+
+#: includes/class-plugin-core.php:714
+msgid "Enter QR code image URL:"
+msgstr ""
+
+#: includes/class-plugin-core.php:720
+msgid "Title"
+msgstr ""
+
+#: includes/class-plugin-core.php:721
+msgid "Enter todo item title..."
+msgstr ""
+
+#: includes/class-plugin-core.php:725
+msgid "Description (Optional)"
+msgstr ""
+
+#: includes/class-plugin-core.php:729
+msgid "Additional details..."
+msgstr ""
+
+#: includes/class-plugin-core.php:733
+msgid "Priority"
+msgstr ""
+
+#: includes/class-plugin-core.php:734
+msgid "Due Date"
+msgstr ""
+
+#: includes/class-plugin-core.php:735
+msgid "optional"
+msgstr ""
+
+#: includes/class-plugin-core.php:736
+msgid "Save"
+msgstr ""
+
+#: includes/class-plugin-core.php:737 templates/admin-modals.php:204
+#: templates/admin-modals.php:317 templates/admin-modals.php:493
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-plugin-core.php:738
+msgid "Delete"
+msgstr ""
+
+#: includes/class-plugin-core.php:739
+msgid "Action"
+msgstr ""
+
+#: includes/class-plugin-core.php:740
+msgid "Action completed successfully"
+msgstr ""
+
+#: includes/class-plugin-core.php:746
+msgid "MSD Settings loaded with functions"
+msgstr ""
+
+#: includes/class-plugin-core.php:752
+msgid "Last Updated"
+msgstr ""
+
+#: includes/class-plugin-core.php:753
+msgid "Quick Actions"
+msgstr ""
+
+#: includes/class-plugin-core.php:754
+msgid "Check Updates"
+msgstr ""
+
+#: includes/class-plugin-core.php:755
+msgid "Clear Cache"
+msgstr ""
+
+#: includes/class-plugin-core.php:756
+msgid "Export Info"
+msgstr ""
+
+#: includes/class-plugin-core.php:758
+msgid "Diagnostics exported successfully"
+msgstr ""
+
+#: includes/class-plugin-core.php:802 includes/class-plugin-core.php:854
+msgid "Add New Plugin"
+msgstr ""
+
+#: includes/class-plugin-core.php:807
+msgid "Manage Plugins"
+msgstr ""
+
+#: includes/class-plugin-core.php:833
+msgid "themes"
+msgstr ""
+
+#: includes/class-plugin-core.php:834
+msgid "plugins"
+msgstr ""
+
+#: includes/class-plugin-core.php:835
+msgid "You have"
+msgstr ""
+
+#: includes/class-plugin-core.php:1084
+msgid "WooCommerce Status"
+msgstr ""
+
+#: includes/class-plugin-core.php:1092
+msgid "Yoast SEO Posts Overview"
+msgstr ""
+
+#: includes/class-plugin-core.php:1100
+msgid "Site Stats"
+msgstr ""
+
+#: includes/class-plugin-core.php:1108
+msgid "bbPress Forum Summary"
+msgstr ""
+
+#: includes/class-settings-manager.php:306
+msgid "Right Now"
+msgstr ""
+
+#: includes/class-settings-manager.php:314
+msgid "Activity"
+msgstr ""
+
+#: includes/class-settings-manager.php:330
+msgid "WordPress Events and News"
+msgstr ""
+
+#: includes/class-settings-manager.php:341
+msgid "Other WordPress News"
+msgstr ""
+
+#: includes/class-settings-manager.php:392
+msgid "Network statistics and multisite configuration information"
+msgstr ""
+
+#: includes/class-settings-manager.php:396
+msgid "Quick access to recently active sites with favicons"
+msgstr ""
+
+#: includes/class-settings-manager.php:400
+msgid "Top 5 sites by storage usage and performance insights"
+msgstr ""
+
+#: includes/class-settings-manager.php:404
+msgid "Server specifications and WordPress environment details"
+msgstr ""
+
+#: includes/class-settings-manager.php:408
+msgid ""
+"Customizable quick access links for common tasks with drag-and-drop "
+"reordering"
+msgstr ""
+
+#: includes/class-settings-manager.php:412
+msgid "Plugin version and system information with help links"
+msgstr ""
+
+#: includes/class-settings-manager.php:416
+msgid "Custom news sources and updates"
+msgstr ""
+
+#: includes/class-settings-manager.php:420
+msgid "Network configuration and settings overview"
+msgstr ""
+
+#: includes/class-settings-manager.php:424
+msgid "Recent user registrations and user management tools"
+msgstr ""
+
+#: includes/class-settings-manager.php:428
+msgid ""
+"Network administrator contact information with instant messaging and QR code"
+" support"
+msgstr ""
+
+#: includes/class-settings-manager.php:432
+msgid "Recent posts, pages, and content activity across the network"
+msgstr ""
+
+#: includes/class-settings-manager.php:436
+msgid "Simple todo list for network administrators with priority levels"
+msgstr ""
+
+#: includes/class-settings-manager.php:440
+msgid "Monitor PHP error logs with filtering and search capabilities"
+msgstr ""
+
+#: includes/class-settings-manager.php:444
+msgid "Track 404 errors to identify broken links and improve SEO"
+msgstr ""
+
+#: includes/class-settings-manager.php:448
+msgid ""
+"Network-wide domain mapping statistics, health monitoring, and quick access "
+"to domain management (requires WP Domain Mapping plugin)"
+msgstr ""
+
+#: includes/class-user-manager.php:167
+msgid "Edit User"
+msgstr ""
+
+#: includes/class-user-manager.php:168
+msgid "Delete User"
+msgstr ""
+
+#: includes/class-user-manager.php:169
+msgid "Send Password Reset"
+msgstr ""
+
+#: includes/class-user-manager.php:170
+msgid "Make Super Admin"
+msgstr ""
+
+#: includes/class-user-manager.php:171
+msgid "Remove Super Admin"
+msgstr ""
+
+#: includes/class-user-manager.php:172
+msgid "Activate User"
+msgstr ""
+
+#: includes/class-user-manager.php:173
+msgid "Deactivate User"
+msgstr ""
+
+#: includes/class-user-manager.php:182
+msgid "User registration enabled"
+msgstr ""
+
+#: includes/class-user-manager.php:183
+msgid "Site registration enabled"
+msgstr ""
+
+#: includes/class-user-manager.php:184
+msgid "User and site registration enabled"
+msgstr ""
+
+#: includes/class-user-manager.php:464
+msgid "No users selected"
+msgstr ""
+
+#: includes/class-user-manager.php:471
+msgid "Invalid user selection"
+msgstr ""
+
+#: includes/class-user-manager.php:503
+#, php-format
+msgid "Bulk action completed: %d successful, %d failed"
+msgstr ""
+
+#: includes/class-user-manager.php:515 includes/class-user-manager.php:631
+msgid "Insufficient permissions to delete users"
+msgstr ""
+
+#: includes/class-user-manager.php:531 includes/class-user-manager.php:636
+#: includes/class-user-manager.php:712 includes/class-user-manager.php:725
+#: includes/class-user-manager.php:761 includes/class-user-manager.php:795
+msgid "User not found"
+msgstr ""
+
+#: includes/class-user-manager.php:541 includes/class-user-manager.php:641
+msgid "Cannot delete super admin"
+msgstr ""
+
+#: includes/class-user-manager.php:551 includes/class-user-manager.php:645
+msgid "Cannot delete your own account"
+msgstr ""
+
+#: includes/class-user-manager.php:564
+msgid "User deleted"
+msgstr ""
+
+#: includes/class-user-manager.php:571 includes/class-user-manager.php:654
+msgid "Failed to delete user"
+msgstr ""
+
+#: includes/class-user-manager.php:581
+#, php-format
+msgid "Bulk delete completed: %d successful, %d failed"
+msgstr ""
+
+#: includes/class-user-manager.php:622
+msgid "Unknown action"
+msgstr ""
+
+#: includes/class-user-manager.php:652
+msgid "User deleted successfully"
+msgstr ""
+
+#: includes/class-user-manager.php:663 includes/class-user-manager.php:683
+msgid "Site ID required"
+msgstr ""
+
+#: includes/class-user-manager.php:667
+msgid "Site not found"
+msgstr ""
+
+#: includes/class-user-manager.php:676
+msgid "User added to site"
+msgstr ""
+
+#: includes/class-user-manager.php:687
+msgid "Cannot remove super admin from main site"
+msgstr ""
+
+#: includes/class-user-manager.php:696
+msgid "User removed from site"
+msgstr ""
+
+#: includes/class-user-manager.php:704
+msgid "Site ID and role required"
+msgstr ""
+
+#: includes/class-user-manager.php:718
+msgid "User role changed"
+msgstr ""
+
+#: includes/class-user-manager.php:737
+#, php-format
+msgid "A password reset has been requested for your account on %s."
+msgstr ""
+
+#: includes/class-user-manager.php:746
+#, php-format
+msgid "[%s] Password Reset"
+msgstr ""
+
+#: includes/class-user-manager.php:751
+msgid "Failed to send password reset email"
+msgstr ""
+
+#: includes/class-user-manager.php:754
+msgid "Password reset email sent"
+msgstr ""
+
+#: includes/class-user-manager.php:767
+msgid "User activated"
+msgstr ""
+
+#: includes/class-user-manager.php:772
+msgid "Cannot deactivate super admin"
+msgstr ""
+
+#: includes/class-user-manager.php:776
+msgid "Cannot deactivate your own account"
+msgstr ""
+
+#: includes/class-user-manager.php:785
+msgid "User deactivated"
+msgstr ""
+
+#: includes/class-user-manager.php:799
+msgid "User is already a super admin"
+msgstr ""
+
+#: includes/class-user-manager.php:804
+msgid "User promoted to super admin"
+msgstr ""
+
+#: includes/class-user-manager.php:813
+msgid "Cannot demote yourself"
+msgstr ""
+
+#: includes/class-user-manager.php:818
+msgid "Cannot demote the last super admin"
+msgstr ""
+
+#: includes/class-user-manager.php:823
+msgid "User demoted from super admin"
+msgstr ""
+
+#: includes/class-user-manager.php:1008
+#, php-format
+msgid "Bulk %s performed on %d users: %d successful, %d failed"
+msgstr ""
+
+#: includes/class-user-manager.php:1051
+#, php-format
+msgid "%d users would be deleted"
+msgstr ""
+
+#: includes/class-user-manager.php:1067
+#, php-format
+msgid "%d inactive users deleted"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:286
+msgid "Total Domains"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:297
+msgid "Active Sites"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:308
+#: includes/integrations/class-domain-mapping-integration.php:458
+msgid "Primary"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:319
+msgid "Secondary"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:330
+msgid "Health Status"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:353
+#: includes/integrations/class-domain-mapping-integration.php:403
+#, php-format
+msgid "%d Healthy"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:365
+#: includes/integrations/class-domain-mapping-integration.php:411
+#, php-format
+msgid "%d Warnings"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:377
+#: includes/integrations/class-domain-mapping-integration.php:420
+#, php-format
+msgid "%d Errors"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:389
+#: includes/integrations/class-domain-mapping-integration.php:429
+#, php-format
+msgid "%d Unchecked"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:444
+msgid "Recently Added Domains"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:478
+msgid "Recent Activity"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:492
+#, php-format
+msgid "by %s %s ago"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:513
+msgid "Manage All Domains"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:517
+msgid "Refresh Health"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:583
+msgid "Health check completed"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:600
+msgid "WP Domain Mapping Integration"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:604
+msgid ""
+"Install WP Domain Mapping plugin to enable the Domain Mapping Overview "
+"widget. This widget provides network-wide domain mapping statistics, health "
+"monitoring, and quick access to domain management."
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:610
+msgid "Network-wide domain statistics"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:614
+msgid "Domain health monitoring"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:618
+msgid "Recent activity tracking"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:622
+msgid "Quick domain management access"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:632
+msgid "Install WP Domain Mapping"
+msgstr ""
+
+#: includes/integrations/class-domain-mapping-integration.php:638
+#: templates/settings-page.php:279
+msgid "Learn More"
+msgstr ""
+
+#: templates/admin-modals.php:24
+msgid "WordPress News"
+msgstr ""
+
+#: templates/admin-modals.php:36
+msgid "Edit Contact Information"
+msgstr ""
+
+#: templates/admin-modals.php:47
+msgid "Organization Name:"
+msgstr ""
+
+#: templates/admin-modals.php:53
+msgid "Network Administrator"
+msgstr ""
+
+#: templates/admin-modals.php:60
+msgid "Email:"
+msgstr ""
+
+#: templates/admin-modals.php:70
+msgid "Phone:"
+msgstr ""
+
+#: templates/admin-modals.php:80
+msgid "Website:"
+msgstr ""
+
+#: templates/admin-modals.php:90
+msgid "Description:"
+msgstr ""
+
+#: templates/admin-modals.php:94
+msgid "Brief description or role"
+msgstr ""
+
+#: templates/admin-modals.php:108
+msgid "QQ:"
+msgstr ""
+
+#: templates/admin-modals.php:118
+msgid "WeChat:"
+msgstr ""
+
+#: templates/admin-modals.php:125
+msgid "WeChat ID"
+msgstr ""
+
+#: templates/admin-modals.php:136
+msgid "WhatsApp:"
+msgstr ""
+
+#: templates/admin-modals.php:149
+msgid "Telegram:"
+msgstr ""
+
+#: templates/admin-modals.php:163
+msgid "QR Code Image URL:"
+msgstr ""
+
+#: templates/admin-modals.php:171
+msgid "Select Image"
+msgstr ""
+
+#: templates/admin-modals.php:176
+msgid "Upload or provide URL for a QR code image (WeChat, contact info, etc.)"
+msgstr ""
+
+#: templates/admin-modals.php:188
+msgid "QR Code Preview"
+msgstr ""
+
+#: templates/admin-modals.php:213
+msgid "Configure News Sources"
+msgstr ""
+
+#: templates/admin-modals.php:276
+msgid "Add News Source"
+msgstr ""
+
+#: templates/admin-modals.php:281
+msgid "Popular RSS Feeds"
+msgstr ""
+
+#: templates/admin-modals.php:287
+msgid "WenPai.org News"
+msgstr ""
+
+#: templates/admin-modals.php:292
+msgid "Official WenPai.org news and updates"
+msgstr ""
+
+#: templates/admin-modals.php:298
+msgid "WP TEA"
+msgstr ""
+
+#: templates/admin-modals.php:303
+msgid "WordPress China community news and insights"
+msgstr ""
+
+#: templates/admin-modals.php:326
+msgid "Configure Quick Links"
+msgstr ""
+
+#: templates/admin-modals.php:368
+msgid "Icon (Dashicon class or emoji)"
+msgstr ""
+
+#: templates/admin-modals.php:400
+msgid "Add Link"
+msgstr ""
+
+#: templates/admin-modals.php:405
+msgid "Icon Options"
+msgstr ""
+
+#: templates/admin-modals.php:409
+msgid "WordPress Dashicons"
+msgstr ""
+
+#: templates/admin-modals.php:417 templates/admin-modals.php:442
+msgid "Home"
+msgstr ""
+
+#: templates/admin-modals.php:425
+msgid "Analytics"
+msgstr ""
+
+#: templates/admin-modals.php:434
+msgid "Emojis"
+msgstr ""
+
+#: templates/admin-modals.php:460
+msgid "Dashicons:"
+msgstr ""
+
+#: templates/admin-modals.php:463
+msgid "Built into WordPress, always available. Use format:"
+msgstr ""
+
+#: templates/admin-modals.php:467
+msgid "Emojis:"
+msgstr ""
+
+#: templates/admin-modals.php:470
+msgid "Copy and paste emoji directly. Works on all devices."
+msgstr ""
+
+#: templates/admin-modals.php:478
+#, php-format
+msgid "Find more Dashicons at %s"
+msgstr ""
+
+#: templates/monitoring-tab.php:17
+msgid "Site Monitoring"
+msgstr ""
+
+#: templates/monitoring-tab.php:18
+msgid "Monitor PHP errors and 404 pages across your network."
+msgstr ""
+
+#: templates/monitoring-tab.php:27
+msgid "PHP Error Log Viewer"
+msgstr ""
+
+#: templates/monitoring-tab.php:48
+msgid "Debug logging is not enabled."
+msgstr ""
+
+#: templates/monitoring-tab.php:52
+msgid "To enable: Set WP_DEBUG and WP_DEBUG_LOG to true in wp-config.php"
+msgstr ""
+
+#: templates/monitoring-tab.php:63
+msgid "All Types"
+msgstr ""
+
+#: templates/monitoring-tab.php:67 templates/monitoring-tab.php:113
+msgid "Fatal"
+msgstr ""
+
+#: templates/monitoring-tab.php:75
+msgid "Notice"
+msgstr ""
+
+#: templates/monitoring-tab.php:79
+msgid "Deprecated"
+msgstr ""
+
+#: templates/monitoring-tab.php:87
+msgid "Search errors..."
+msgstr ""
+
+#: templates/monitoring-tab.php:95
+msgid "Load Errors"
+msgstr ""
+
+#: templates/monitoring-tab.php:98 templates/monitoring-tab.php:193
+msgid "Clear Logs"
+msgstr ""
+
+#: templates/monitoring-tab.php:106
+msgid "Total"
+msgstr ""
+
+#: templates/monitoring-tab.php:120
+msgid "Warnings"
+msgstr ""
+
+#: templates/monitoring-tab.php:127
+msgid "Notices"
+msgstr ""
+
+#: templates/monitoring-tab.php:135
+msgid "Click \"Load Errors\" to view recent PHP errors."
+msgstr ""
+
+#: templates/monitoring-tab.php:146
+msgid "404 Error Monitor"
+msgstr ""
+
+#: templates/monitoring-tab.php:171
+msgid "Enable 404 Monitoring"
+msgstr ""
+
+#: templates/monitoring-tab.php:178
+msgid "Track 404 errors to identify broken links and improve SEO."
+msgstr ""
+
+#: templates/monitoring-tab.php:190
+msgid "Load Statistics"
+msgstr ""
+
+#: templates/monitoring-tab.php:198
+msgid "Click \"Load Statistics\" to view 404 error data."
+msgstr ""
+
+#: templates/monitoring-tab.php:207
+msgid ""
+"404 monitoring is currently disabled. Enable it above to start tracking."
+msgstr ""
+
+#: templates/settings-page.php:9
+msgid "Settings saved successfully!"
+msgstr ""
+
+#: templates/settings-page.php:15
+msgid "Settings imported successfully!"
+msgstr ""
+
+#: templates/settings-page.php:21
+msgid "File upload error. Please try again."
+msgstr ""
+
+#: templates/settings-page.php:25
+msgid "Invalid JSON format. Please check your file."
+msgstr ""
+
+#: templates/settings-page.php:29
+msgid "Invalid file format. Please use a valid export file."
+msgstr ""
+
+#: templates/settings-page.php:38
+msgid "Import failed. Please try again."
+msgstr ""
+
+#: templates/settings-page.php:79
+#, php-format
+msgid "Version: %s"
+msgstr ""
+
+#: templates/settings-page.php:100
+msgid "Widgets"
+msgstr ""
+
+#: templates/settings-page.php:112
+msgid "Cache"
+msgstr ""
+
+#: templates/settings-page.php:118
+msgid "Import/Export"
+msgstr ""
+
+#: templates/settings-page.php:124
+msgid "Performance"
+msgstr ""
+
+#: templates/settings-page.php:130
+msgid "Monitoring"
+msgstr ""
+
+#: templates/settings-page.php:136
+msgid "Info"
+msgstr ""
+
+#: templates/settings-page.php:145
+msgid "Widget Configuration"
+msgstr ""
+
+#: templates/settings-page.php:149
+msgid ""
+"Enable or disable dashboard widgets. Integration widgets require their "
+"corresponding plugins to be installed and activated."
+msgstr ""
+
+#: templates/settings-page.php:162
+msgid "Built-in Widgets"
+msgstr ""
+
+#: templates/settings-page.php:163
+msgid "Core dashboard widgets provided by WP Multisite Dashboard."
+msgstr ""
+
+#: templates/settings-page.php:199
+msgid "Integration Widgets"
+msgstr ""
+
+#: templates/settings-page.php:200
+msgid ""
+"Widgets that integrate with other plugins. These widgets are only available "
+"when the required plugins are installed and activated."
+msgstr ""
+
+#: templates/settings-page.php:211
+msgid ""
+"Network-wide domain mapping statistics, health monitoring, and quick access "
+"to domain management"
+msgstr ""
+
+#: templates/settings-page.php:247
+msgid "Not Activated"
+msgstr ""
+
+#: templates/settings-page.php:250
+msgid "Not Installed"
+msgstr ""
+
+#: templates/settings-page.php:262
+#, php-format
+msgid "Requires: %s"
+msgstr ""
+
+#: templates/settings-page.php:275
+msgid "Install"
+msgstr ""
+
+#: templates/settings-page.php:291 templates/settings-page.php:513
+msgid "Save Widget Settings"
+msgstr ""
+
+#: templates/settings-page.php:304
+msgid "System & Third-Party Widgets"
+msgstr ""
+
+#: templates/settings-page.php:308
+msgid ""
+"Control the display of WordPress system widgets and widgets from other "
+"plugins."
+msgstr ""
+
+#: templates/settings-page.php:452
+msgid ""
+"Found third-party widgets above. You can rescan to detect new widgets or "
+"refresh the list."
+msgstr ""
+
+#: templates/settings-page.php:464
+msgid ""
+"Third-party widgets are automatically detected when you visit the network "
+"dashboard. If you have plugins that add dashboard widgets, visit the "
+"dashboard first, then return here to see them."
+msgstr ""
+
+#: templates/settings-page.php:573
+msgid ""
+"Clear cached data to refresh dashboard widgets and improve performance."
+msgstr ""
+
+#: templates/settings-page.php:579
+msgid "Cache Status"
+msgstr ""
+
+#: templates/settings-page.php:581
+msgid "Click \"Check Cache Status\" to view current cache information."
+msgstr ""
+
+#: templates/settings-page.php:588
+msgid "Check Cache Status"
+msgstr ""
+
+#: templates/settings-page.php:597
+msgid "Cache Operations"
+msgstr ""
+
+#: templates/settings-page.php:602
+msgid ""
+"Clearing caches will force the dashboard widgets to reload fresh data on the"
+" next page visit. Widget cache contains the list of detected third-party "
+"widgets."
+msgstr ""
+
+#: templates/settings-page.php:610
+msgid "Clear All Caches"
+msgstr ""
+
+#: templates/settings-page.php:616
+msgid "Clear Network Data"
+msgstr ""
+
+#: templates/settings-page.php:622
+msgid "Clear Widget Cache"
+msgstr ""
+
+#: templates/settings-page.php:635
+msgid "Import & Export Settings"
+msgstr ""
+
+#: templates/settings-page.php:639
+msgid ""
+"Backup and restore your dashboard configuration, widget settings, and custom"
+" data."
+msgstr ""
+
+#: templates/settings-page.php:650
+msgid "Download all plugin settings as a JSON file for backup or migration."
+msgstr ""
+
+#: templates/settings-page.php:674
+msgid "Upload a previously exported settings file to restore configuration."
+msgstr ""
+
+#: templates/settings-page.php:702
+msgid "Import Preview"
+msgstr ""
+
+#: templates/settings-page.php:736
+msgid "Warning:"
+msgstr ""
+
+#: templates/settings-page.php:740
+msgid ""
+"Importing settings will overwrite your current configuration. Make sure to "
+"export your current settings first as a backup."
+msgstr ""
+
+#: templates/settings-page.php:753
+msgid "Performance Monitoring"
+msgstr ""
+
+#: templates/settings-page.php:757
+msgid ""
+"Monitor plugin performance, cache efficiency, and system resource usage."
+msgstr ""
+
+#: templates/settings-page.php:764
+msgid "Cache Performance"
+msgstr ""
+
+#: templates/settings-page.php:769
+msgid "Click \\\"Check Performance\\\" to view cache statistics."
+msgstr ""
+
+#: templates/settings-page.php:776
+msgid "Check Performance"
+msgstr ""
+
+#: templates/settings-page.php:782
+msgid "Optimize Cache"
+msgstr ""
+
+#: templates/settings-page.php:791
+msgid "Memory Usage"
+msgstr ""
+
+#: templates/settings-page.php:798
+msgid "Current Usage:"
+msgstr ""
+
+#: templates/settings-page.php:807
+msgid "Peak Usage:"
+msgstr ""
+
+#: templates/settings-page.php:816
+msgid "Memory Limit:"
+msgstr ""
+
+#: templates/settings-page.php:828
+msgid "Refresh Stats"
+msgstr ""
+
+#: templates/settings-page.php:837
+msgid "Database Performance"
+msgstr ""
+
+#: templates/settings-page.php:842
+msgid "Click \\\"Analyze Database\\\" to check query performance."
+msgstr ""
+
+#: templates/settings-page.php:849
+msgid "Analyze Database"
+msgstr ""
+
+#: templates/settings-page.php:855
+msgid "Optimize Tables"
+msgstr ""
+
+#: templates/settings-page.php:864
+msgid "System Information"
+msgstr ""
+
+#: templates/settings-page.php:870
+msgid "PHP Version:"
+msgstr ""
+
+#: templates/settings-page.php:877
+msgid "WordPress Version:"
+msgstr ""
+
+#: templates/settings-page.php:886
+msgid "Object Cache:"
+msgstr ""
+
+#: templates/settings-page.php:898
+msgid "Multisite Sites:"
+msgstr ""
+
+#: templates/settings-page.php:916
+msgid "Performance Recommendations"
+msgstr ""
+
+#: templates/settings-page.php:922
+msgid ""
+"Enable object caching (Redis/Memcached) for better performance in large "
+"networks."
+msgstr ""
+
+#: templates/settings-page.php:928
+msgid "Regularly clear old transients and optimize database tables."
+msgstr ""
+
+#: templates/settings-page.php:934
+msgid "Monitor memory usage and increase PHP memory limit if needed."
+msgstr ""
+
+#: templates/settings-page.php:949
+msgid "Plugin Information"
+msgstr ""
+
+#: templates/settings-page.php:953
+msgid "Current plugin status and update information."
+msgstr ""
+
+#: templates/settings-page.php:960
+msgid "Current Version:"
+msgstr ""
+
+#: templates/settings-page.php:970
+msgid "Update Status:"
+msgstr ""
+
+#: templates/settings-page.php:985
+msgid "Documentation:"
+msgstr ""
+
+#: templates/settings-page.php:991
+msgid "View Documentation ↗"
+msgstr ""
+
+#: templates/settings-page.php:1000
+msgid "Support:"
+msgstr ""
+
+#: templates/settings-page.php:1006
+msgid "Get Support ↗"
+msgstr ""
+
+#: templates/settings-page.php:1015
+msgid "GitHub Repository:"
+msgstr ""
+
+#: templates/settings-page.php:1021
+msgid "View on GitHub ↗"
+msgstr ""
+
+#: wp-multisite-dashboard.php:105
+msgid "WP Multisite Dashboard requires WordPress Multisite to be enabled."
+msgstr ""
+
+#: wp-multisite-dashboard.php:118
+msgid "This plugin requires WordPress Multisite to be enabled."
+msgstr ""
+
+#: wp-multisite-dashboard.php:140
+msgid "WP Multisite Dashboard has been activated successfully!"
+msgstr ""

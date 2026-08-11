@@ -743,7 +743,7 @@ class WP_MSD_User_Manager {
         $message .= $reset_url . "\r\n\r\n";
         $message .= __('This link will expire in 24 hours.') . "\r\n";
 
-        $title = sprintf(__('[%s] Password Reset'), get_network_option(null, 'site_name'));
+        $title = sprintf( __( '[%s] Password Reset', 'wp-multisite-dashboard' ), get_network_option( null, 'site_name' ) );
 
         $sent = wp_mail($user->user_email, $title, $message);
 

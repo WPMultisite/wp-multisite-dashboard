@@ -1,1133 +1,1475 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Multisite Dashboard\n"
-"POT-Creation-Date: 2025-06-24 16:11+0800\n"
-"PO-Revision-Date: 2025-06-24 16:32+0800\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: wp-multisite-dashboard\n"
+"POT-Creation-Date: 2026-08-12 00:00+0000\n"
+"PO-Revision-Date: 2026-08-12 00:00+0000\n"
+"Last-Translator: WenPai Localization Team\n"
+"Language-Team: Chinese (China)\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: wp-multisite-dashboard.php\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: WenPai deterministic i18n pipeline\n"
 
-#: backup/admin-template.php:38 includes/class-admin-interface.php:88
-#: includes/class-admin-interface.php:97 includes/class-admin-interface.php:106
-#: includes/class-admin-interface.php:187
-#: includes/class-admin-interface.php:196
-#: includes/class-admin-interface.php:205
-#: includes/class-admin-interface.php:336
-#: includes/class-admin-interface.php:401 includes/class-helpers.php:38
-#: includes/class-plugin-core.php:180
+#. Plugin Name of the plugin
+#: wp-multisite-dashboard.php
+msgid "WP Multisite Dashboard"
+msgstr "文派多站点仪表板"
+
+#. Plugin URI of the plugin
+#: wp-multisite-dashboard.php
+msgid "https://wpmultisite.com/plugins/wp-multisite-dashboard"
+msgstr "https://wpmultisite.com/plugins/wp-multisite-dashboard"
+
+#. Description of the plugin
+#: wp-multisite-dashboard.php
+msgid "Essential dashboard widgets for WordPress multisite administrators"
+msgstr "文派 WordPress 多站点管理员的必备仪表板小工具"
+
+#. Author of the plugin
+#: wp-multisite-dashboard.php
+msgid "WPMultisite.com"
+msgstr "WPMultisite.com"
+
+#. Author URI of the plugin
+#: wp-multisite-dashboard.php
+msgid "https://WPMultisite.com"
+msgstr "https://WPMultisite.com"
+
+#: includes/class-admin-interface.php:29
+#: includes/class-settings-manager.php:21 templates/settings-page.php:53
+msgid "Network Overview"
+msgstr "网络概览"
+
+#: includes/class-admin-interface.php:33
+#: includes/class-settings-manager.php:25 templates/settings-page.php:54
+msgid "Quick Site Management"
+msgstr "快捷网站管理"
+
+#: includes/class-admin-interface.php:37
+#: includes/class-settings-manager.php:29 templates/settings-page.php:58
+msgid "Storage Usage"
+msgstr "储存用量"
+
+#: includes/class-admin-interface.php:41
+#: includes/class-settings-manager.php:33 templates/settings-page.php:59
+msgid "Server Information"
+msgstr "服务器信息"
+
+#: includes/class-admin-interface.php:45
+#: includes/class-settings-manager.php:37 templates/settings-page.php:60
+msgid "Quick Links"
+msgstr "快速链接"
+
+#: includes/class-admin-interface.php:49
+#: includes/class-settings-manager.php:38 templates/settings-page.php:61
+msgid "Version Information"
+msgstr "版本信息"
+
+#: includes/class-admin-interface.php:53
+#: includes/class-settings-manager.php:42 templates/settings-page.php:62
+msgid "Network News"
+msgstr "网络新闻"
+
+#: includes/class-admin-interface.php:57
+#: includes/class-settings-manager.php:43 templates/settings-page.php:63
+msgid "User Management"
+msgstr "用户管理"
+
+#: includes/class-admin-interface.php:61
+#: includes/class-settings-manager.php:47 templates/settings-page.php:64
+msgid "Contact Information"
+msgstr "联系信息"
+
+#: includes/class-admin-interface.php:65
+#: includes/class-settings-manager.php:51 templates/settings-page.php:65
+msgid "Recent Network Activity"
+msgstr "最近网络活动"
+
+#: includes/class-admin-interface.php:69
+#: includes/class-settings-manager.php:55 templates/settings-page.php:66
+msgid "Todo List"
+msgstr "待办事项"
+
+#: includes/class-admin-interface.php:74
+#: includes/class-settings-manager.php:56 templates/settings-page.php:67
+msgid "PHP Error Logs"
+msgstr "PHP 错误日志"
+
+#: includes/class-admin-interface.php:78
+#: includes/class-settings-manager.php:57 templates/settings-page.php:68
+msgid "404 Monitor"
+msgstr "404监视器"
+
+#: includes/class-admin-interface.php:83
+#: includes/class-settings-manager.php:59 templates/settings-page.php:210
+msgid "Domain Mapping Overview"
+msgstr "域名映射概览"
+
+#: includes/class-admin-interface.php:102
+#: includes/class-admin-interface.php:111
+#: includes/class-admin-interface.php:120
+#: includes/class-admin-interface.php:201
+#: includes/class-admin-interface.php:210
+#: includes/class-admin-interface.php:219
+#: includes/class-admin-interface.php:351
+#: includes/class-admin-interface.php:416
+#: includes/class-admin-interface.php:424
+#: includes/class-admin-interface.php:431 includes/class-helpers.php:39
+#: includes/class-plugin-core.php:222
 msgid "Loading..."
 msgstr "加载中..."
 
-#: backup/admin-template.php:123 includes/class-helpers.php:123
-#: includes/class-plugin-core.php:417 includes/class-user-manager.php:71
+#: includes/class-admin-interface.php:129
+#: includes/class-admin-interface.php:228 includes/class-helpers.php:27
+#: includes/class-plugin-core.php:572
+#: includes/integrations/class-domain-mapping-integration.php:265
+#: templates/settings-page.php:909
+msgid "Refresh"
+msgstr "刷新"
+
+#: includes/class-admin-interface.php:140
+#: includes/class-admin-interface.php:160
+msgid "PHP Version"
+msgstr "PHP 版本"
+
+#: includes/class-admin-interface.php:141
+#: includes/class-admin-interface.php:164
+msgid "MySQL Version"
+msgstr "MySQL 版本"
+
+#: includes/class-admin-interface.php:145
+#: includes/class-admin-interface.php:168
+msgid "Server Software"
+msgstr "服务器软件"
+
+#: includes/class-admin-interface.php:147 includes/class-ajax-handler.php:241
+#: includes/class-helpers.php:133 includes/class-helpers.php:322
+#: includes/class-network-data.php:225 includes/class-plugin-core.php:517
+#: includes/class-user-manager.php:189 includes/class-user-manager.php:431
+#: includes/integrations/class-domain-mapping-integration.php:495
+msgid "Unknown"
+msgstr "未知"
+
+#: includes/class-admin-interface.php:148
+#: includes/class-admin-interface.php:172
+msgid "Server Time"
+msgstr "服务器时间"
+
+#: includes/class-admin-interface.php:151
+#: includes/class-admin-interface.php:173
+msgid "Memory Limit"
+msgstr "内存限制"
+
+#: includes/class-admin-interface.php:154
+#: includes/class-admin-interface.php:177 includes/class-plugin-core.php:560
+msgid "Max Upload Size"
+msgstr "最大上传大小"
+
+#: includes/class-admin-interface.php:241 templates/admin-modals.php:11
+msgid "Network Administrator Contact Information"
+msgstr "网络管理员联系方式"
+
+#: includes/class-admin-interface.php:299
+msgid "WeChat"
+msgstr "微信"
+
+#: includes/class-admin-interface.php:303
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: includes/class-admin-interface.php:307
+msgid "Telegram"
+msgstr "Telegram"
+
+#: includes/class-admin-interface.php:330
+msgid "QR Code"
+msgstr "二维码"
+
+#: includes/class-admin-interface.php:340
+msgid "Edit Contact Info"
+msgstr "编辑联系信息"
+
+#: includes/class-admin-interface.php:365
+msgid "No quick links configured."
+msgstr "未配置快速链接。"
+
+#: includes/class-admin-interface.php:368
+msgid "Add Links"
+msgstr "添加链接"
+
+#: includes/class-admin-interface.php:404
+msgid "Edit Links"
+msgstr "编辑链接"
+
+#: includes/class-admin-interface.php:445
+msgid "WP Domain Mapping plugin is not active."
+msgstr "WP 域名映射插件未激活。"
+
+#: includes/class-admin-interface.php:447
+msgid "Install Plugin"
+msgstr "安装插件"
+
+#: includes/class-ajax-handler.php:178
+msgid "Failed to load network overview"
+msgstr "加载网络概览失败"
+
+#: includes/class-ajax-handler.php:195
+msgid "Failed to load sites"
+msgstr "加载站点失败"
+
+#: includes/class-ajax-handler.php:222
+msgid "Failed to load storage data"
+msgstr "加载存储数据失败"
+
+#: includes/class-ajax-handler.php:304 includes/class-plugin-core.php:612
+msgid "Activity table created"
+msgstr "活动表已创建"
+
+#: includes/class-ajax-handler.php:305 includes/class-plugin-core.php:616
+msgid "Activity table missing"
+msgstr "活动表丢失"
+
+#: includes/class-ajax-handler.php:345
+msgid "Failed to load news"
+msgstr "加载新闻失败"
+
+#: includes/class-ajax-handler.php:362
+msgid "Failed to load network settings"
+msgstr "加载网络设置失败"
+
+#: includes/class-ajax-handler.php:379
+msgid "Failed to load user data"
+msgstr "加载用户数据失败"
+
+#: includes/class-ajax-handler.php:396
+msgid "Failed to load recent activity"
+msgstr "加载最近活动失败"
+
+#: includes/class-ajax-handler.php:420 includes/class-ajax-handler.php:426
+#: includes/class-ajax-handler.php:1564 includes/class-network-data.php:281
+#: includes/class-network-data.php:309 includes/class-network-data.php:550
+#: includes/class-plugin-core.php:520
+msgid "ago"
+msgstr "前"
+
+#: includes/class-ajax-handler.php:440
+#, php-format
+msgid "Overdue by %d days"
+msgstr "已过期 %d 天"
+
+#: includes/class-ajax-handler.php:445
+msgid "Due today"
+msgstr "今天到期"
+
+#: includes/class-ajax-handler.php:449 includes/class-ajax-handler.php:455
+#, php-format
+msgid "%d days remaining"
+msgstr "还有 %d 天"
+
+#: includes/class-ajax-handler.php:467
+msgid "Failed to load todo items"
+msgstr "加载待办事项失败"
+
+#: includes/class-ajax-handler.php:503 includes/class-plugin-core.php:378
+msgid "News sources saved successfully"
+msgstr "新闻源保存成功"
+
+#: includes/class-ajax-handler.php:532 includes/class-plugin-core.php:374
+msgid "Quick links saved successfully"
+msgstr "快速链接保存成功"
+
+#: includes/class-ajax-handler.php:562 includes/class-plugin-core.php:382
+msgid "Contact information saved successfully"
+msgstr "联系信息保存成功"
+
+#: includes/class-ajax-handler.php:581 includes/class-plugin-core.php:330
+msgid "Title is required"
+msgstr "标题必填"
+
+#: includes/class-ajax-handler.php:616 includes/class-plugin-core.php:386
+msgid "Todo item created"
+msgstr "待办事项已创建"
+
+#: includes/class-ajax-handler.php:623 includes/class-ajax-handler.php:628
+#: includes/class-plugin-core.php:416
+msgid "Failed to create todo item"
+msgstr "创建待办事项失败"
+
+#: includes/class-ajax-handler.php:646 includes/class-plugin-core.php:343
+msgid "ID and title are required"
+msgstr "ID 和标题必填"
+
+#: includes/class-ajax-handler.php:654 includes/class-ajax-handler.php:730
+#: includes/class-ajax-handler.php:791 includes/class-plugin-core.php:436
+msgid "No todos found"
+msgstr "未找到待办事项"
+
+#: includes/class-ajax-handler.php:686 includes/class-plugin-core.php:390
+msgid "Todo item updated"
+msgstr "待办事项已更新"
+
+#: includes/class-ajax-handler.php:693 includes/class-ajax-handler.php:706
+#: includes/class-plugin-core.php:420
+msgid "Failed to update todo item"
+msgstr "更新待办事项失败"
+
+#: includes/class-ajax-handler.php:701 includes/class-ajax-handler.php:762
+#: includes/class-ajax-handler.php:829 includes/class-plugin-core.php:440
+msgid "Todo item not found"
+msgstr "待办事项未找到"
+
+#: includes/class-ajax-handler.php:722 includes/class-ajax-handler.php:783
+#: includes/class-plugin-core.php:342
+msgid "ID is required"
+msgstr "ID 必填"
+
+#: includes/class-ajax-handler.php:747 includes/class-plugin-core.php:394
+msgid "Todo item deleted"
+msgstr "待办事项已删除"
+
+#: includes/class-ajax-handler.php:754 includes/class-ajax-handler.php:767
+#: includes/class-plugin-core.php:424
+msgid "Failed to delete todo item"
+msgstr "删除待办事项失败"
+
+#: includes/class-ajax-handler.php:814 includes/class-plugin-core.php:398
+msgid "Todo status updated"
+msgstr "待办事项状态已更新"
+
+#: includes/class-ajax-handler.php:821 includes/class-ajax-handler.php:834
+#: includes/class-plugin-core.php:428
+msgid "Failed to update todo status"
+msgstr "更新待办事项状态失败"
+
+#: includes/class-ajax-handler.php:848 includes/class-plugin-core.php:347
+msgid "Invalid order data"
+msgstr "无效的排序数据"
+
+#: includes/class-ajax-handler.php:865 includes/class-plugin-core.php:368
+msgid "Links reordered successfully"
+msgstr "链接重新排序成功"
+
+#: includes/class-ajax-handler.php:897 includes/class-plugin-core.php:351
+msgid "Invalid widget ID"
+msgstr "无效的小工具 ID"
+
+#: includes/class-ajax-handler.php:907 includes/class-plugin-core.php:360
+msgid "Widget settings updated"
+msgstr "小工具设置已更新"
+
+#: includes/class-ajax-handler.php:926 includes/class-plugin-core.php:364
+msgid "Cache cleared"
+msgstr "缓存已清除"
+
+#: includes/class-ajax-handler.php:934 includes/class-ajax-handler.php:1041
+#: includes/class-ajax-handler.php:1069 includes/class-ajax-handler.php:1136
+#: includes/class-ajax-handler.php:1595 includes/class-error-handler.php:169
+#: includes/class-error-handler.php:283 includes/class-plugin-core.php:448
+#: includes/class-settings-manager.php:463
+#: includes/class-settings-manager.php:490 includes/class-user-manager.php:460
+#: includes/class-user-manager.php:790 includes/class-user-manager.php:809
+#: includes/class-user-manager.php:1035
+#: includes/integrations/class-domain-mapping-integration.php:532
+#: includes/integrations/class-domain-mapping-integration.php:552
+msgid "Insufficient permissions"
+msgstr "权限不足"
+
+#: includes/class-ajax-handler.php:944 includes/class-ajax-handler.php:1051
+#: includes/class-ajax-handler.php:1076 includes/class-ajax-handler.php:1143
+#: includes/class-ajax-handler.php:1589 includes/class-error-handler.php:174
+#: includes/class-error-handler.php:288 includes/class-plugin-core.php:452
+#: includes/class-settings-manager.php:494
+msgid "Invalid nonce"
+msgstr "无效的随机数"
+
+#: includes/class-ajax-handler.php:966
+msgid "Cache cleared successfully"
+msgstr "缓存清除成功"
+
+#: includes/class-ajax-handler.php:973 includes/class-plugin-core.php:247
+msgid "Failed to clear cache"
+msgstr "清除缓存失败"
+
+#: includes/class-ajax-handler.php:1003 includes/class-plugin-core.php:444
+msgid "Failed to perform user action"
+msgstr "执行用户操作失败"
+
+#: includes/class-ajax-handler.php:1030
+msgid "No updates available"
+msgstr "无可用更新"
+
+#: includes/class-ajax-handler.php:1058
+msgid "Widget cache cleared successfully"
+msgstr "小工具缓存清除成功"
+
+#: includes/class-ajax-handler.php:1107
+msgid ""
+"Widget detection failed. Please visit the network dashboard first to "
+"initialize widgets."
+msgstr "小部件检测失败。请首先访问网络仪表板来初始化小部件。"
+
+#: includes/class-ajax-handler.php:1115
+#, php-format
+msgid ""
+"Deep widget detection completed. Found %d widgets including child sites."
+msgstr "深度小部件检测完成。找到%d小部件，包括子站点。"
+
+#: includes/class-ajax-handler.php:1116
+#, php-format
+msgid "Widget detection completed. Found %d widgets."
+msgstr "小部件检测完成。找到%d小部件。"
+
+#: includes/class-ajax-handler.php:1125
+#, php-format
+msgid "Failed to detect widgets: %s"
+msgstr "未能检测到小部件：%s"
+
+#: includes/class-ajax-handler.php:1149
+msgid "File upload error"
+msgstr "文件上传错误"
+
+#: includes/class-ajax-handler.php:1160
+msgid "Invalid file type. Only JSON files are allowed."
+msgstr "文件类型无效。仅允许 JSON 文件。"
+
+#: includes/class-ajax-handler.php:1167
+msgid "File too large. Maximum size is 1MB."
+msgstr "文件太大。最大大小为 1MB。"
+
+#: includes/class-ajax-handler.php:1176
+msgid "Unable to read file content."
+msgstr "无法读取文件内容。"
+
+#: includes/class-ajax-handler.php:1186
+#, php-format
+msgid "Invalid JSON format: %s"
+msgstr "无效的 JSON 格式：%s"
+
+#: includes/class-ajax-handler.php:1200
+msgid "Invalid file format"
+msgstr "文件格式无效"
+
+#: includes/class-ajax-handler.php:1206 includes/class-plugin-core.php:494
+msgid "File is valid and ready to import"
+msgstr "文件有效并准备导入"
+
+#: includes/class-ajax-handler.php:1239
+msgid "Failed to get cache status"
+msgstr "获取缓存状态失败"
+
+#: includes/class-ajax-handler.php:1257
+msgid "Failed to get performance stats"
+msgstr "无法获取性能统计数据"
+
+#: includes/class-ajax-handler.php:1278
+msgid "Failed to get memory stats"
+msgstr "无法获取内存统计信息"
+
+#: includes/class-ajax-handler.php:1304
+msgid "Cache optimization completed"
+msgstr "缓存优化完成"
+
+#: includes/class-ajax-handler.php:1308
+msgid "Failed to optimize cache"
+msgstr "缓存优化失败"
+
+#: includes/class-ajax-handler.php:1344
+msgid "Failed to analyze database"
+msgstr "无法分析数据库"
+
+#: includes/class-ajax-handler.php:1383
+#, php-format
+msgid "Optimized %d tables successfully"
+msgstr "成功优化%d表"
+
+#: includes/class-ajax-handler.php:1389
+msgid "Failed to optimize database"
+msgstr "数据库优化失败"
+
+#: includes/class-ajax-handler.php:1430
+msgid "Failed to get widget list"
+msgstr "获取小部件列表失败"
+
+#: includes/class-ajax-handler.php:1451 templates/settings-page.php:319
+msgid "Detection Status:"
+msgstr "检测状态："
+
+#: includes/class-ajax-handler.php:1453 templates/settings-page.php:324
+#, php-format
+msgid "Found %d widgets (%d system, %d third-party). Last detection: %s"
+msgstr "找到%d小部件（%d系统，%d第三方）。最后检测：%s"
+
+#: includes/class-ajax-handler.php:1464 templates/settings-page.php:369
+msgid "WordPress System Widgets"
+msgstr "WordPress 系统小工具"
+
+#: includes/class-ajax-handler.php:1482 templates/settings-page.php:405
+msgid "Third-Party Plugin Widgets"
+msgstr "第三方插件小工具"
+
+#: includes/class-ajax-handler.php:1494 templates/settings-page.php:441
+msgid "Child Site"
+msgstr "儿童网站"
+
+#: includes/class-ajax-handler.php:1502
+msgid ""
+"Found third-party widgets above. You can rescan to detect new widgets or "
+"refresh the list using the controls below."
+msgstr "在上面找到了第三方小部件。您可以重新扫描以检测新的小部件或使用下面的控件刷新列表。"
+
+#: includes/class-ajax-handler.php:1507 templates/settings-page.php:460
+msgid "No third-party widgets detected yet."
+msgstr "尚未检测到第三方小工具。"
+
+#: includes/class-ajax-handler.php:1508
+msgid ""
+"Third-party widgets are automatically detected when you visit the network "
+"dashboard. If you have plugins that add dashboard widgets, visit the "
+"dashboard first, then use the detection controls below."
+msgstr "当您访问网络仪表板时，会自动检测第三方小部件。如果您有添加仪表板小部件的插件，请先访问仪表板，然后使用下面的检测控件。"
+
+#: includes/class-ajax-handler.php:1526 templates/settings-page.php:474
+msgid "Widget Detection Controls"
+msgstr "小部件检测控件"
+
+#: includes/class-ajax-handler.php:1527 templates/settings-page.php:478
+msgid "Use these controls to detect new widgets or refresh the current list."
+msgstr "使用这些控件来检测新的小部件或刷新当前列表。"
+
+#: includes/class-ajax-handler.php:1531 includes/class-ajax-handler.php:1576
+#: templates/settings-page.php:484 templates/settings-page.php:537
+msgid "Visit Network Dashboard"
+msgstr "访问网络仪表板"
+
+#: includes/class-ajax-handler.php:1535 includes/class-ajax-handler.php:1577
+#: templates/settings-page.php:490 templates/settings-page.php:543
+msgid "Refresh Widget Detection"
+msgstr "刷新小工具检测"
+
+#: includes/class-ajax-handler.php:1539 includes/class-ajax-handler.php:1578
+#: templates/settings-page.php:496 templates/settings-page.php:549
+msgid "Force Network Scan"
+msgstr "强制网络扫描"
+
+#: includes/class-ajax-handler.php:1543 includes/class-ajax-handler.php:1579
+#: templates/settings-page.php:502 templates/settings-page.php:555
+msgid "Deep Scan (Include Child Sites)"
+msgstr "深度扫描（包括子站点）"
+
+#: includes/class-ajax-handler.php:1564 includes/class-helpers.php:125
+#: includes/class-plugin-core.php:516 includes/class-user-manager.php:71
 #: includes/class-user-manager.php:426
 msgid "Never"
 msgstr "从不"
 
-#: backup/admin-template.php:131 includes/class-admin-interface.php:133
-#: includes/class-ajax-handler.php:125 includes/class-helpers.php:131
-#: includes/class-helpers.php:320 includes/class-network-data.php:205
-#: includes/class-plugin-core.php:418 includes/class-user-manager.php:189
-#: includes/class-user-manager.php:431
-msgid "Unknown"
-msgstr "未知"
+#: includes/class-ajax-handler.php:1573 templates/settings-page.php:527
+msgid "No system widgets found."
+msgstr "未找到系统小工具。"
 
-#: backup/class-todo-manager.php:465
-msgid "Low"
-msgstr "低"
+#: includes/class-ajax-handler.php:1574 templates/settings-page.php:531
+msgid "Visit the network dashboard to detect available widgets."
+msgstr "访问网络仪表板以检测可用的小工具。"
 
-#: backup/class-todo-manager.php:466
-msgid "Medium"
-msgstr "中"
+#: includes/class-ajax-handler.php:1678
+msgid "Failed to load error logs"
+msgstr "无法加载错误日志"
 
-#: backup/class-todo-manager.php:467
-msgid "High"
-msgstr "高"
+#: includes/class-ajax-handler.php:1705
+msgid "Failed to clear error logs"
+msgstr "无法清除错误日志"
 
-#: backup/contact-info-modal.php:23 templates/admin-modals.php:37
-msgid "Edit Contact Information"
-msgstr "编辑联系信息"
+#: includes/class-ajax-handler.php:1730
+msgid "Failed to load 404 statistics"
+msgstr "无法加载 404 统计信息"
 
-#: backup/contact-info-modal.php:31 templates/admin-modals.php:48
-msgid "Organization Name:"
-msgstr "机构名称："
-
-#: backup/contact-info-modal.php:32 templates/admin-modals.php:54
-msgid "Network Administrator"
-msgstr "网络管理员"
-
-#: backup/contact-info-modal.php:36 templates/admin-modals.php:61
-msgid "Email:"
-msgstr "邮箱："
-
-#: backup/contact-info-modal.php:41 templates/admin-modals.php:71
-msgid "Phone:"
-msgstr "电话："
-
-#: backup/contact-info-modal.php:46 templates/admin-modals.php:81
-msgid "Website:"
-msgstr "网站："
-
-#: backup/contact-info-modal.php:51 templates/admin-modals.php:91
-msgid "Description:"
-msgstr "描述："
-
-#: backup/contact-info-modal.php:52 templates/admin-modals.php:95
-msgid "Brief description or role"
-msgstr "简要描述或角色"
-
-#: backup/contact-info-modal.php:61 templates/admin-modals.php:108
-msgid "QQ:"
-msgstr "QQ："
-
-#: backup/contact-info-modal.php:69 templates/admin-modals.php:119
-msgid "WeChat:"
-msgstr "微信："
-
-#: backup/contact-info-modal.php:79 templates/admin-modals.php:137
-msgid "WhatsApp:"
-msgstr "WhatsApp："
-
-#: backup/contact-info-modal.php:87 templates/admin-modals.php:150
-msgid "Telegram:"
-msgstr "电报："
-
-#: backup/contact-info-modal.php:96 templates/admin-modals.php:164
-msgid "QR Code Image URL:"
-msgstr "二维码图片链接："
-
-#: backup/contact-info-modal.php:99 templates/admin-modals.php:172
-msgid "Select Image"
-msgstr "选择图片"
-
-#: backup/contact-info-modal.php:101 templates/admin-modals.php:177
-msgid "Upload or provide URL for a QR code image (WeChat, contact info, etc.)"
-msgstr "上传或提供二维码图片链接（微信、联系信息等）"
-
-#: backup/contact-info-modal.php:114 includes/class-plugin-core.php:607
-#: templates/admin-modals.php:201
-msgid "Save Contact Info"
-msgstr "保存联系信息"
-
-#: backup/contact-info-modal.php:117 backup/news-sources-modal.php:70
-#: backup/quick-links-modal.php:117 includes/class-plugin-core.php:636
-#: templates/admin-modals.php:204 templates/admin-modals.php:317
-#: templates/admin-modals.php:493
-msgid "Cancel"
-msgstr "取消"
-
-#: backup/news-sources-modal.php:18 templates/admin-modals.php:214
-msgid "Configure News Sources"
-msgstr "配置新闻源"
-
-#: backup/news-sources-modal.php:29 includes/class-plugin-core.php:598
-#: templates/admin-modals.php:228
-msgid "Source Name"
-msgstr "源名称"
-
-#: backup/news-sources-modal.php:34 includes/class-plugin-core.php:599
-#: templates/admin-modals.php:238
-msgid "RSS Feed URL"
-msgstr "RSS 订阅链接"
-
-#: backup/news-sources-modal.php:45 includes/class-plugin-core.php:600
-#: templates/admin-modals.php:256
-msgid "Enabled"
+#: includes/class-ajax-handler.php:1750
+msgid "enabled"
 msgstr "已启用"
 
-#: backup/news-sources-modal.php:49 backup/quick-links-modal.php:49
-#: includes/class-plugin-core.php:597 templates/admin-modals.php:263
-#: templates/admin-modals.php:387
-msgid "Remove"
-msgstr "移除"
+#: includes/class-ajax-handler.php:1750
+msgid "disabled"
+msgstr "残疾人"
 
-#: backup/news-sources-modal.php:60 templates/admin-modals.php:276
-msgid "Add News Source"
-msgstr "添加新闻源"
-
-#: backup/news-sources-modal.php:67 includes/class-plugin-core.php:603
-#: templates/admin-modals.php:314
-msgid "Save News Sources"
-msgstr "保存新闻源"
-
-#: backup/quick-links-modal.php:12 templates/admin-modals.php:327
-msgid "Configure Quick Links"
-msgstr "配置快速链接"
-
-#: backup/quick-links-modal.php:23 includes/class-plugin-core.php:587
-#: templates/admin-modals.php:341
-msgid "Link Title"
-msgstr "链接标题"
-
-#: backup/quick-links-modal.php:36 includes/class-plugin-core.php:590
-#: templates/admin-modals.php:361
-msgid "dashicons-admin-home or 🏠"
-msgstr "dashicons-admin-home 或 🏠"
-
-#: backup/quick-links-modal.php:39 templates/admin-modals.php:369
-msgid "Icon (Dashicon class or emoji)"
-msgstr "图标（Dashicon 类或表情符号）"
-
-#: backup/quick-links-modal.php:45 includes/class-plugin-core.php:594
-#: templates/admin-modals.php:380
-msgid "Open in new tab"
-msgstr "在新标签页打开"
-
-#: backup/quick-links-modal.php:60 templates/admin-modals.php:400
-msgid "Add Link"
-msgstr "添加链接"
-
-#: backup/quick-links-modal.php:65 templates/admin-modals.php:405
-msgid "Icon Options"
-msgstr "图标选项"
-
-#: backup/quick-links-modal.php:69 templates/admin-modals.php:410
-msgid "WordPress Dashicons"
-msgstr "WordPress Dashicons"
-
-#: backup/quick-links-modal.php:74 backup/quick-links-modal.php:90
-#: templates/admin-modals.php:418 templates/admin-modals.php:443
-msgid "Home"
-msgstr "首页"
-
-#: backup/quick-links-modal.php:79 templates/admin-modals.php:426
-msgid "Analytics"
-msgstr "分析"
-
-#: backup/quick-links-modal.php:85 templates/admin-modals.php:435
-msgid "Emojis"
-msgstr "表情符号"
-
-#: backup/quick-links-modal.php:95 includes/class-plugin-core.php:493
-#: templates/admin-modals.php:451
-msgid "Settings"
-msgstr "设置"
-
-#: backup/quick-links-modal.php:102 templates/admin-modals.php:461
-msgid "Dashicons:"
-msgstr "Dashicons："
-
-#: backup/quick-links-modal.php:102 templates/admin-modals.php:464
-msgid "Built into WordPress, always available. Use format:"
-msgstr "内置于 WordPress，始终可用。使用格式："
-
-#: backup/quick-links-modal.php:103 templates/admin-modals.php:468
-msgid "Emojis:"
-msgstr "表情符号："
-
-#: backup/quick-links-modal.php:103 templates/admin-modals.php:471
-msgid "Copy and paste emoji directly. Works on all devices."
-msgstr "直接复制粘贴表情符号。适用于所有设备。"
-
-#: backup/quick-links-modal.php:107 templates/admin-modals.php:479
+#: includes/class-ajax-handler.php:1754
 #, php-format
-msgid "Find more Dashicons at %s"
-msgstr "在 %s 查找更多 Dashicons"
-
-#: backup/quick-links-modal.php:114 includes/class-plugin-core.php:601
-#: templates/admin-modals.php:490
-msgid "Save Links"
-msgstr "保存链接"
-
-#: includes/class-admin-interface.php:29 includes/class-settings-manager.php:21
-#: templates/settings-page.php:17
-msgid "Network Overview"
-msgstr "网络概览"
-
-#: includes/class-admin-interface.php:33 includes/class-settings-manager.php:25
-#: templates/settings-page.php:19
-msgid "Quick Site Management"
-msgstr "快捷网站管理"
-
-#: includes/class-admin-interface.php:37 includes/class-settings-manager.php:29
-#: templates/settings-page.php:22
-msgid "Storage Usage"
-msgstr "储存用量"
-
-#: includes/class-admin-interface.php:41 includes/class-settings-manager.php:33
-#: templates/settings-page.php:23
-msgid "Server Information"
-msgstr "服务器信息"
-
-#: includes/class-admin-interface.php:45 includes/class-settings-manager.php:36
-#: templates/settings-page.php:24
-msgid "Quick Links"
-msgstr "快速链接"
-
-#: includes/class-admin-interface.php:49 includes/class-settings-manager.php:38
-#: templates/settings-page.php:25
-msgid "Version Information"
-msgstr "版本信息"
-
-#: includes/class-admin-interface.php:53 includes/class-settings-manager.php:41
-#: templates/settings-page.php:26
-msgid "Network News"
-msgstr "网络新闻"
-
-#: includes/class-admin-interface.php:57 includes/class-settings-manager.php:43
-#: templates/settings-page.php:27
-msgid "User Management"
-msgstr "用户管理"
-
-#: includes/class-admin-interface.php:61 includes/class-settings-manager.php:47
-#: templates/settings-page.php:28
-msgid "Contact Information"
-msgstr "联系信息"
-
-#: includes/class-admin-interface.php:65 includes/class-settings-manager.php:51
-#: templates/settings-page.php:29
-msgid "Recent Network Activity"
-msgstr "最近网络活动"
-
-#: includes/class-admin-interface.php:69 includes/class-settings-manager.php:54
-#: templates/settings-page.php:30
-msgid "Todo List"
-msgstr "待办事项"
-
-#: includes/class-admin-interface.php:115
-#: includes/class-admin-interface.php:214 includes/class-plugin-core.php:473
-msgid "Refresh"
-msgstr "刷新"
-
-#: includes/class-admin-interface.php:126
-#: includes/class-admin-interface.php:147
-msgid "PHP Version"
-msgstr "PHP 版本"
-
-#: includes/class-admin-interface.php:128
-#: includes/class-admin-interface.php:151
-msgid "MySQL Version"
-msgstr "MySQL 版本"
-
-#: includes/class-admin-interface.php:131
-#: includes/class-admin-interface.php:155
-msgid "Server Software"
-msgstr "服务器软件"
-
-#: includes/class-admin-interface.php:134
-#: includes/class-admin-interface.php:158
-msgid "Server Time"
-msgstr "服务器时间"
-
-#: includes/class-admin-interface.php:137
-#: includes/class-admin-interface.php:160
-msgid "Memory Limit"
-msgstr "内存限制"
-
-#: includes/class-admin-interface.php:140
-#: includes/class-admin-interface.php:164 includes/class-plugin-core.php:462
-msgid "Max Upload Size"
-msgstr "最大上传大小"
-
-#: includes/class-admin-interface.php:228 templates/admin-modals.php:12
-msgid "Network Administrator Contact Information"
-msgstr "网络管理员联系方式"
-
-#: includes/class-admin-interface.php:285
-msgid "WeChat"
-msgstr "微信"
-
-#: includes/class-admin-interface.php:289
-msgid "WhatsApp"
-msgstr "WhatsApp"
-
-#: includes/class-admin-interface.php:293
-msgid "Telegram"
-msgstr "Telegram"
-
-#: includes/class-admin-interface.php:316
-msgid "QR Code"
-msgstr "二维码"
-
-#: includes/class-admin-interface.php:325
-msgid "Edit Contact Info"
-msgstr "编辑联系信息"
-
-#: includes/class-admin-interface.php:350
-msgid "No quick links configured."
-msgstr "未配置快速链接。"
-
-#: includes/class-admin-interface.php:353
-msgid "Add Links"
-msgstr "添加链接"
-
-#: includes/class-admin-interface.php:389
-msgid "Edit Links"
-msgstr "编辑链接"
-
-#: includes/class-ajax-handler.php:72
-msgid "Failed to load network overview"
-msgstr "加载网络概览失败"
-
-#: includes/class-ajax-handler.php:89
-msgid "Failed to load sites"
-msgstr "加载站点失败"
-
-#: includes/class-ajax-handler.php:106
-msgid "Failed to load storage data"
-msgstr "加载存储数据失败"
-
-#: includes/class-ajax-handler.php:180 includes/class-plugin-core.php:514
-msgid "Activity table created"
-msgstr "活动表已创建"
-
-#: includes/class-ajax-handler.php:181 includes/class-plugin-core.php:518
-msgid "Activity table missing"
-msgstr "活动表丢失"
-
-#: includes/class-ajax-handler.php:221
-msgid "Failed to load news"
-msgstr "加载新闻失败"
-
-#: includes/class-ajax-handler.php:238
-msgid "Failed to load network settings"
-msgstr "加载网络设置失败"
-
-#: includes/class-ajax-handler.php:255
-msgid "Failed to load user data"
-msgstr "加载用户数据失败"
-
-#: includes/class-ajax-handler.php:272
-msgid "Failed to load recent activity"
-msgstr "加载最近活动失败"
-
-#: includes/class-ajax-handler.php:294 includes/class-ajax-handler.php:300
-#: includes/class-network-data.php:261 includes/class-network-data.php:289
-#: includes/class-network-data.php:482 includes/class-plugin-core.php:421
-msgid "ago"
-msgstr "前"
-
-#: includes/class-ajax-handler.php:307
-msgid "Failed to load todo items"
-msgstr "加载待办事项失败"
-
-#: includes/class-ajax-handler.php:344 includes/class-plugin-core.php:324
-msgid "News sources saved successfully"
-msgstr "新闻源保存成功"
-
-#: includes/class-ajax-handler.php:373 includes/class-plugin-core.php:320
-msgid "Quick links saved successfully"
-msgstr "快速链接保存成功"
-
-#: includes/class-ajax-handler.php:403 includes/class-plugin-core.php:328
-msgid "Contact information saved successfully"
-msgstr "联系信息保存成功"
-
-#: includes/class-ajax-handler.php:421 includes/class-plugin-core.php:276
-msgid "Title is required"
-msgstr "标题必填"
-
-#: includes/class-ajax-handler.php:454 includes/class-plugin-core.php:332
-msgid "Todo item created"
-msgstr "待办事项已创建"
-
-#: includes/class-ajax-handler.php:460 includes/class-ajax-handler.php:465
-#: includes/class-plugin-core.php:362
-msgid "Failed to create todo item"
-msgstr "创建待办事项失败"
-
-#: includes/class-ajax-handler.php:483 includes/class-plugin-core.php:289
-msgid "ID and title are required"
-msgstr "ID 和标题必填"
-
-#: includes/class-ajax-handler.php:491 includes/class-ajax-handler.php:564
-#: includes/class-ajax-handler.php:625 includes/class-plugin-core.php:382
-msgid "No todos found"
-msgstr "未找到待办事项"
-
-#: includes/class-ajax-handler.php:521 includes/class-plugin-core.php:336
-msgid "Todo item updated"
-msgstr "待办事项已更新"
-
-#: includes/class-ajax-handler.php:528 includes/class-ajax-handler.php:540
-#: includes/class-plugin-core.php:366
-msgid "Failed to update todo item"
-msgstr "更新待办事项失败"
-
-#: includes/class-ajax-handler.php:535 includes/class-ajax-handler.php:596
-#: includes/class-ajax-handler.php:663 includes/class-plugin-core.php:386
-msgid "Todo item not found"
-msgstr "待办事项未找到"
-
-#: includes/class-ajax-handler.php:556 includes/class-ajax-handler.php:617
-#: includes/class-plugin-core.php:287
-msgid "ID is required"
-msgstr "ID 必填"
-
-#: includes/class-ajax-handler.php:582 includes/class-plugin-core.php:340
-msgid "Todo item deleted"
-msgstr "待办事项已删除"
-
-#: includes/class-ajax-handler.php:589 includes/class-ajax-handler.php:601
-#: includes/class-plugin-core.php:370
-msgid "Failed to delete todo item"
-msgstr "删除待办事项失败"
-
-#: includes/class-ajax-handler.php:649 includes/class-plugin-core.php:344
-msgid "Todo status updated"
-msgstr "待办事项状态已更新"
-
-#: includes/class-ajax-handler.php:656 includes/class-ajax-handler.php:668
-#: includes/class-plugin-core.php:374
-msgid "Failed to update todo status"
-msgstr "更新待办事项状态失败"
-
-#: includes/class-ajax-handler.php:682 includes/class-plugin-core.php:293
-msgid "Invalid order data"
-msgstr "无效的排序数据"
-
-#: includes/class-ajax-handler.php:700 includes/class-plugin-core.php:314
-msgid "Links reordered successfully"
-msgstr "链接重新排序成功"
-
-#: includes/class-ajax-handler.php:717 includes/class-plugin-core.php:297
-msgid "Invalid widget ID"
-msgstr "无效的小工具 ID"
-
-#: includes/class-ajax-handler.php:727 includes/class-plugin-core.php:306
-msgid "Widget settings updated"
-msgstr "小工具设置已更新"
-
-#: includes/class-ajax-handler.php:745 includes/class-plugin-core.php:310
-msgid "Cache cleared"
-msgstr "缓存已清除"
-
-#: includes/class-ajax-handler.php:753 includes/class-ajax-handler.php:867
-#: includes/class-ajax-handler.php:900 includes/class-plugin-core.php:394
-#: includes/class-user-manager.php:460 includes/class-user-manager.php:790
-#: includes/class-user-manager.php:809 includes/class-user-manager.php:1025
-msgid "Insufficient permissions"
-msgstr "权限不足"
-
-#: includes/class-ajax-handler.php:763 includes/class-ajax-handler.php:877
-#: includes/class-ajax-handler.php:894 includes/class-plugin-core.php:398
-msgid "Invalid nonce"
-msgstr "无效的随机数"
-
-#: includes/class-ajax-handler.php:786
-msgid "Cache cleared successfully"
-msgstr "缓存清除成功"
-
-#: includes/class-ajax-handler.php:792 includes/class-plugin-core.php:206
-msgid "Failed to clear cache"
-msgstr "清除缓存失败"
-
-#: includes/class-ajax-handler.php:822 includes/class-plugin-core.php:390
-msgid "Failed to perform user action"
-msgstr "执行用户操作失败"
-
-#: includes/class-ajax-handler.php:839 includes/class-ajax-handler.php:856
-msgid "No updates available"
-msgstr "无可用更新"
-
-#: includes/class-ajax-handler.php:885
-msgid "Widget cache cleared successfully"
-msgstr "小工具缓存清除成功"
-
-#: includes/class-helpers.php:314 includes/class-plugin-core.php:428
+msgid "404 monitoring %s successfully"
+msgstr "404 监控%s成功"
+
+#: includes/class-ajax-handler.php:1761
+msgid "Failed to toggle 404 monitoring"
+msgstr "无法切换 404 监控"
+
+#: includes/class-ajax-handler.php:1781
+msgid "404 logs cleared successfully"
+msgstr "404日志清除成功"
+
+#: includes/class-ajax-handler.php:1785 includes/class-ajax-handler.php:1790
+msgid "Failed to clear 404 logs"
+msgstr "清除 404 日志失败"
+
+#: includes/class-ajax-handler.php:1866 includes/class-plugin-core.php:759
+msgid "Failed to export diagnostics"
+msgstr "导出诊断信息失败"
+
+#: includes/class-background-tasks.php:81
+msgid "Every 30 Minutes"
+msgstr "每 30 分钟一班"
+
+#: includes/class-background-tasks.php:86
+msgid "Every 15 Minutes"
+msgstr "每 15 分钟一班"
+
+#: includes/class-error-handler.php:181
+msgid "No error log found"
+msgstr "没有找到错误日志"
+
+#: includes/class-error-handler.php:306
+msgid "Error log cleared successfully"
+msgstr "错误日志清除成功"
+
+#: includes/class-error-log-manager.php:55
+msgid "Debug log file not found or not readable."
+msgstr "调试日志文件未找到或不可读。"
+
+#: includes/class-error-log-manager.php:74
+msgid "Log file is empty."
+msgstr "日志文件为空。"
+
+#: includes/class-error-log-manager.php:289
+msgid "Log file not found or not writable."
+msgstr "日志文件未找到或不可写。"
+
+#: includes/class-error-log-manager.php:299
+msgid "Failed to clear log file."
+msgstr "无法清除日志文件。"
+
+#: includes/class-error-log-manager.php:308
+msgid "Log file cleared successfully."
+msgstr "日志文件清除成功。"
+
+#: includes/class-helpers.php:63 includes/class-plugin-core.php:327
+msgid "Try Again"
+msgstr "重试"
+
+#: includes/class-helpers.php:72 includes/class-plugin-core.php:675
+msgid "Low Priority"
+msgstr "低优先级"
+
+#: includes/class-helpers.php:73 includes/class-plugin-core.php:676
+msgid "Medium Priority"
+msgstr "中优先级"
+
+#: includes/class-helpers.php:74 includes/class-plugin-core.php:680
+msgid "High Priority"
+msgstr "高优先级"
+
+#: includes/class-helpers.php:90 includes/class-helpers.php:316
+#: includes/class-plugin-core.php:527 templates/monitoring-tab.php:33
+#: templates/monitoring-tab.php:152 templates/settings-page.php:244
 msgid "Active"
-msgstr "活跃"
+msgstr "已激活"
 
-#: includes/class-helpers.php:315 includes/class-plugin-core.php:429
-msgid "Recent"
-msgstr "最近活跃"
-
-#: includes/class-helpers.php:316 includes/class-plugin-core.php:430
+#: includes/class-helpers.php:91 includes/class-helpers.php:318
+#: includes/class-plugin-core.php:529 templates/monitoring-tab.php:157
 msgid "Inactive"
 msgstr "不活跃"
 
-#: includes/class-helpers.php:317 includes/class-plugin-core.php:432
+#: includes/class-helpers.php:92
+msgid "Critical"
+msgstr "批判的"
+
+#: includes/class-helpers.php:93 templates/monitoring-tab.php:71
+msgid "Warning"
+msgstr "警告"
+
+#: includes/class-helpers.php:94
+msgid "Good"
+msgstr "好的"
+
+#: includes/class-helpers.php:95
+msgid "Neutral"
+msgstr "中性的"
+
+#: includes/class-helpers.php:317 includes/class-plugin-core.php:528
+msgid "Recent"
+msgstr "最近活跃"
+
+#: includes/class-helpers.php:319 includes/class-plugin-core.php:530
 msgid "Very Inactive"
 msgstr "非常不活跃"
 
-#: includes/class-helpers.php:318 includes/class-plugin-core.php:436
+#: includes/class-helpers.php:320 includes/class-plugin-core.php:534
 msgid "Never Logged In"
 msgstr "从未登录"
 
-#: includes/class-network-data.php:119
+#: includes/class-network-data.php:139
 msgid "Subdomain Installation"
 msgstr "子域名安装"
 
-#: includes/class-network-data.php:120
+#: includes/class-network-data.php:140
 msgid "Subdirectory Installation"
 msgstr "子目录安装"
 
-#: includes/class-network-data.php:199 includes/class-user-manager.php:181
+#: includes/class-network-data.php:219 includes/class-user-manager.php:181
 msgid "Registration disabled"
 msgstr "注册已禁用"
 
-#: includes/class-network-data.php:200
+#: includes/class-network-data.php:220
 msgid "User registration only"
 msgstr "仅用户注册"
 
-#: includes/class-network-data.php:201
+#: includes/class-network-data.php:221
 msgid "Site registration only"
 msgstr "仅站点注册"
 
-#: includes/class-network-data.php:202
+#: includes/class-network-data.php:222
 msgid "User and site registration"
 msgstr "用户和站点注册"
 
-#: includes/class-network-data.php:250
+#: includes/class-network-data.php:270
 msgid "Post"
 msgstr "文章"
 
-#: includes/class-network-data.php:278
+#: includes/class-network-data.php:298
 msgid "Page"
 msgstr "页面"
 
-#: includes/class-network-data.php:436
+#: includes/class-network-data.php:503
 msgid "All systems operating normally"
 msgstr "所有系统运行正常"
 
-#: includes/class-network-data.php:444
+#: includes/class-network-data.php:512
 msgid "No sites found"
 msgstr "未找到站点"
 
-#: includes/class-network-data.php:483
+#: includes/class-network-data.php:551
 msgid "No recent activity"
 msgstr "无最近活动"
 
-#: includes/class-network-data.php:735 includes/class-user-manager.php:359
+#: includes/class-network-data.php:872 includes/class-user-manager.php:359
 msgid "Unknown Site"
 msgstr "未知站点"
 
-#: includes/class-plugin-core.php:111 includes/class-plugin-core.php:112
+#: includes/class-plugin-core.php:126 includes/class-plugin-core.php:127
 msgid "Multisite Settings"
 msgstr "多站点设置"
 
-#: includes/class-plugin-core.php:177
+#: includes/class-plugin-core.php:218
 msgid "Are you sure?"
 msgstr "您确定吗？"
 
-#: includes/class-plugin-core.php:182
+#: includes/class-plugin-core.php:223
 msgid "An error occurred"
 msgstr "发生错误"
 
-#: includes/class-plugin-core.php:186
+#: includes/class-plugin-core.php:227
 msgid "Data refreshed successfully"
 msgstr "数据刷新成功"
 
-#: includes/class-plugin-core.php:190
+#: includes/class-plugin-core.php:231
 msgid "Are you sure you want to delete this item?"
 msgstr "您确定要删除此项目吗？"
 
-#: includes/class-plugin-core.php:194
+#: includes/class-plugin-core.php:235
 msgid "Saved successfully"
 msgstr "保存成功"
 
-#: includes/class-plugin-core.php:198
+#: includes/class-plugin-core.php:239
 msgid "Are you sure you want to clear the cache?"
 msgstr "您确定要清除缓存吗？"
 
-#: includes/class-plugin-core.php:202
+#: includes/class-plugin-core.php:243
 msgid "Cache cleared successfully!"
 msgstr "缓存清除成功！"
 
-#: includes/class-plugin-core.php:210 templates/settings-page.php:327
+#: includes/class-plugin-core.php:251 templates/settings-page.php:976
 msgid "Check for Updates"
 msgstr "检查更新"
 
-#: includes/class-plugin-core.php:214
+#: includes/class-plugin-core.php:255
 msgid "Checking..."
 msgstr "检查中..."
 
-#: includes/class-plugin-core.php:218
+#: includes/class-plugin-core.php:259
 msgid "Version {version} available!"
 msgstr "版本 {version} 已可用！"
 
-#: includes/class-plugin-core.php:221
+#: includes/class-plugin-core.php:263
 msgid "Up to date"
 msgstr "已是最新版本"
 
-#: includes/class-plugin-core.php:223
+#: includes/class-plugin-core.php:264
 msgid "Failed to check for updates"
 msgstr "检查更新失败"
 
-#: includes/class-plugin-core.php:227
+#: includes/class-plugin-core.php:268
 msgid ""
 "Are you sure you want to clear the widget cache? This will refresh the list "
 "of detected widgets."
 msgstr "您确定要清除小工具缓存吗？这将刷新检测到的小工具列表。"
 
-#: includes/class-plugin-core.php:231
+#: includes/class-plugin-core.php:272
 msgid ""
 "Widget cache cleared successfully! Please reload the page to see updated "
 "widgets."
 msgstr "小工具缓存清除成功！请重新加载页面以查看更新的小工具。"
 
-#: includes/class-plugin-core.php:235
+#: includes/class-plugin-core.php:276
 msgid "Failed to clear widget cache"
 msgstr "清除小工具缓存失败"
 
-#: includes/class-plugin-core.php:241
+#: includes/class-plugin-core.php:282
 msgid "No active sites found."
 msgstr "未找到活跃站点。"
 
-#: includes/class-plugin-core.php:245
+#: includes/class-plugin-core.php:286
 msgid "No storage data available."
 msgstr "无可用存储数据。"
 
-#: includes/class-plugin-core.php:249
+#: includes/class-plugin-core.php:290
+msgid "Total Storage"
+msgstr "总存储"
+
+#: includes/class-plugin-core.php:291
+msgid "Files"
+msgstr "文件"
+
+#: includes/class-plugin-core.php:292
+msgid "Database"
+msgstr "数据库"
+
+#: includes/class-plugin-core.php:293
+msgid "Show"
+msgstr "显示"
+
+#: includes/class-plugin-core.php:294
+msgid "All"
+msgstr "全部"
+
+#: includes/class-plugin-core.php:295
+msgid "Sort by"
+msgstr "排序方式"
+
+#: includes/class-plugin-core.php:296
+msgid "Site Name"
+msgstr "站点名称"
+
+#: includes/class-plugin-core.php:297
+msgid "Search sites..."
+msgstr "搜索站点..."
+
+#: includes/class-plugin-core.php:298
+msgid "Sites"
+msgstr "站点"
+
+#: includes/class-plugin-core.php:299
+msgid "Images"
+msgstr "图片"
+
+#: includes/class-plugin-core.php:300
+msgid "Videos"
+msgstr "视频"
+
+#: includes/class-plugin-core.php:301
+msgid "Documents"
+msgstr "文档"
+
+#: includes/class-plugin-core.php:302
+msgid "Other"
+msgstr "其他"
+
+#: includes/class-plugin-core.php:303
 msgid "No recent network activity found."
 msgstr "未找到最近的网络活动。"
 
-#: includes/class-plugin-core.php:253
+#: includes/class-plugin-core.php:307
 msgid "No news items available."
 msgstr "无可用新闻项目。"
 
-#: includes/class-plugin-core.php:257
+#: includes/class-plugin-core.php:311
 msgid "Configure news sources to see updates."
 msgstr "配置新闻源以查看更新。"
 
-#: includes/class-plugin-core.php:261
+#: includes/class-plugin-core.php:315
 msgid "No recent registrations"
 msgstr "无最近注册"
 
-#: includes/class-plugin-core.php:265
+#: includes/class-plugin-core.php:319
 msgid "No todos yet. Click \"Add Todo\" to get started!"
 msgstr "还没有待办事项。点击\"添加待办\"开始！"
 
-#: includes/class-plugin-core.php:269
+#: includes/class-plugin-core.php:323
 msgid "Unable to load data"
 msgstr "无法加载数据"
 
-#: includes/class-plugin-core.php:272
-msgid "Try Again"
-msgstr "重试"
-
-#: includes/class-plugin-core.php:280
+#: includes/class-plugin-core.php:334
 msgid "Please fill in all required fields correctly"
 msgstr "请正确填写所有必填字段"
 
-#: includes/class-plugin-core.php:284
+#: includes/class-plugin-core.php:338
 msgid "Name and email are required"
 msgstr "姓名和邮箱必填"
 
-#: includes/class-plugin-core.php:302
+#: includes/class-plugin-core.php:357
 msgid "Saving..."
 msgstr "保存中..."
 
-#: includes/class-plugin-core.php:303
+#: includes/class-plugin-core.php:358
 msgid "Processing..."
 msgstr "处理中..."
 
-#: includes/class-plugin-core.php:304
+#: includes/class-plugin-core.php:359
 msgid "Refreshing..."
 msgstr "刷新中..."
 
-#: includes/class-plugin-core.php:350
+#: includes/class-plugin-core.php:404
 msgid "Failed to save quick links"
 msgstr "保存快速链接失败"
 
-#: includes/class-plugin-core.php:354
+#: includes/class-plugin-core.php:408
 msgid "Failed to save news sources"
 msgstr "保存新闻源失败"
 
-#: includes/class-plugin-core.php:358
+#: includes/class-plugin-core.php:412
 msgid "Failed to save contact information"
 msgstr "保存联系信息失败"
 
-#: includes/class-plugin-core.php:378
+#: includes/class-plugin-core.php:432
 msgid "Failed to save order"
 msgstr "保存顺序失败"
 
-#: includes/class-plugin-core.php:402
+#: includes/class-plugin-core.php:456
 msgid "Network error occurred"
 msgstr "发生网络错误"
 
-#: includes/class-plugin-core.php:408
+#: includes/class-plugin-core.php:462
 msgid "News cache cleared successfully"
 msgstr "新闻缓存清除成功"
 
-#: includes/class-plugin-core.php:412
+#: includes/class-plugin-core.php:466
 msgid "Failed to clear news cache"
 msgstr "清除新闻缓存失败"
 
-#: includes/class-plugin-core.php:419
+#: includes/class-plugin-core.php:470
+msgid "Failed to detect widgets"
+msgstr "无法检测到小部件"
+
+#: includes/class-plugin-core.php:474
+msgid "Import & Export"
+msgstr "进出口"
+
+#: includes/class-plugin-core.php:478 templates/settings-page.php:646
+#: templates/settings-page.php:662
+msgid "Export Settings"
+msgstr "导出设置"
+
+#: includes/class-plugin-core.php:482 templates/settings-page.php:670
+#: templates/settings-page.php:727
+msgid "Import Settings"
+msgstr "导入设置"
+
+#: includes/class-plugin-core.php:486 templates/settings-page.php:693
+msgid "Choose File"
+msgstr "选择文件"
+
+#: includes/class-plugin-core.php:490 templates/settings-page.php:715
+msgid "Validate File"
+msgstr "验证文件"
+
+#: includes/class-plugin-core.php:498
+msgid "Widget Settings"
+msgstr "小部件设置"
+
+#: includes/class-plugin-core.php:502 templates/settings-page.php:106
+msgid "System Widgets"
+msgstr "系统小部件"
+
+#: includes/class-plugin-core.php:506 templates/settings-page.php:572
+msgid "Cache Management"
+msgstr "缓存管理"
+
+#: includes/class-plugin-core.php:510
+msgid "Plugin Info"
+msgstr "插件信息"
+
+#: includes/class-plugin-core.php:518
 msgid "Yesterday"
 msgstr "昨天"
 
-#: includes/class-plugin-core.php:420
+#: includes/class-plugin-core.php:519
 #, php-format
 msgid "%d days ago"
 msgstr "%d 天前"
 
-#: includes/class-plugin-core.php:424 includes/class-plugin-core.php:713
+#: includes/class-plugin-core.php:523 includes/class-plugin-core.php:832
 msgid "users"
 msgstr "用户"
 
-#: includes/class-plugin-core.php:425 includes/class-plugin-core.php:712
+#: includes/class-plugin-core.php:524 includes/class-plugin-core.php:831
 msgid "sites"
 msgstr "站点"
 
-#: includes/class-plugin-core.php:426
+#: includes/class-plugin-core.php:525
 msgid "total"
 msgstr "总计"
 
-#: includes/class-plugin-core.php:427
+#: includes/class-plugin-core.php:526
 msgid "done"
 msgstr "完成"
 
-#: includes/class-plugin-core.php:439
+#: includes/class-plugin-core.php:538
 msgid "No activity"
 msgstr "无活动"
 
-#: includes/class-plugin-core.php:440
+#: includes/class-plugin-core.php:539
 msgid "low"
 msgstr "低"
 
-#: includes/class-plugin-core.php:441
+#: includes/class-plugin-core.php:540
 msgid "medium"
 msgstr "中"
 
-#: includes/class-plugin-core.php:442
+#: includes/class-plugin-core.php:541
 msgid "high"
 msgstr "高"
 
-#: includes/class-plugin-core.php:446
+#: includes/class-plugin-core.php:544
 msgid "Multisite Configuration"
 msgstr "多站点配置"
 
-#: includes/class-plugin-core.php:450
+#: includes/class-plugin-core.php:548
 msgid "Installation Type"
 msgstr "安装类型"
 
-#: includes/class-plugin-core.php:454
+#: includes/class-plugin-core.php:552
 msgid "Network Admin Email"
 msgstr "网络管理员邮箱"
 
-#: includes/class-plugin-core.php:458
+#: includes/class-plugin-core.php:556
 msgid "Site Upload Quota"
 msgstr "站点上传配额"
 
-#: includes/class-plugin-core.php:466
+#: includes/class-plugin-core.php:564
 msgid "Default Language"
 msgstr "默认语言"
 
-#: includes/class-plugin-core.php:469
+#: includes/class-plugin-core.php:568
 msgid "Registration"
 msgstr "注册"
 
-#: includes/class-plugin-core.php:470
+#: includes/class-plugin-core.php:569
 msgid "Not set"
 msgstr "未设置"
 
-#: includes/class-plugin-core.php:471
+#: includes/class-plugin-core.php:570
 msgid "Posts"
 msgstr "文章"
 
-#: includes/class-plugin-core.php:472
+#: includes/class-plugin-core.php:571
 msgid "Pages"
 msgstr "页面"
 
-#: includes/class-plugin-core.php:474
+#: includes/class-plugin-core.php:573
 msgid "Admin"
 msgstr "管理"
 
-#: includes/class-plugin-core.php:475
+#: includes/class-plugin-core.php:574
 msgid "View"
 msgstr "查看"
 
-#: includes/class-plugin-core.php:476
+#: includes/class-plugin-core.php:575
 msgid "Edit"
 msgstr "编辑"
 
-#: includes/class-plugin-core.php:477
+#: includes/class-plugin-core.php:576
 msgid "View Details"
 msgstr "查看详情"
 
-#: includes/class-plugin-core.php:479
+#: includes/class-plugin-core.php:577
 msgid "Configure Sources"
 msgstr "配置源"
 
-#: includes/class-plugin-core.php:482
+#: includes/class-plugin-core.php:581
 msgid "Add Todo"
 msgstr "添加待办"
 
-#: includes/class-plugin-core.php:483
+#: includes/class-plugin-core.php:582
 msgid "Network"
 msgstr "网络"
 
-#: includes/class-plugin-core.php:484
+#: includes/class-plugin-core.php:583
 msgid "Upload Limit"
 msgstr "上传限制"
 
-#: includes/class-plugin-core.php:486
+#: includes/class-plugin-core.php:584
 msgid "Active Plugins"
 msgstr "已启用插件"
 
-#: includes/class-plugin-core.php:490
+#: includes/class-plugin-core.php:588
 msgid "Network Themes"
 msgstr "网络主题"
 
-#: includes/class-plugin-core.php:494
+#: includes/class-plugin-core.php:592 includes/class-plugin-core.php:757
+#: templates/admin-modals.php:450
+msgid "Settings"
+msgstr "设置"
+
+#: includes/class-plugin-core.php:593
 msgid "Themes"
 msgstr "主题"
 
-#: includes/class-plugin-core.php:495 includes/class-settings-manager.php:156
+#: includes/class-plugin-core.php:594 includes/class-settings-manager.php:322
 msgid "Plugins"
 msgstr "插件"
 
-#: includes/class-plugin-core.php:496
+#: includes/class-plugin-core.php:595
 msgid "Updates"
 msgstr "更新"
 
-#: includes/class-plugin-core.php:497
+#: includes/class-plugin-core.php:596
 msgid "admins"
 msgstr "管理员"
 
-#: includes/class-plugin-core.php:499
+#: includes/class-plugin-core.php:597
 msgid "pending activation(s)"
 msgstr "待激活"
 
-#: includes/class-plugin-core.php:502
+#: includes/class-plugin-core.php:601 templates/settings-page.php:270
 msgid "Activate"
 msgstr "激活"
 
-#: includes/class-plugin-core.php:504
+#: includes/class-plugin-core.php:602
 msgid "Plugin Version"
 msgstr "插件版本"
 
-#: includes/class-plugin-core.php:507
+#: includes/class-plugin-core.php:606
 msgid "Author URI"
 msgstr "作者网址"
 
-#: includes/class-plugin-core.php:508
+#: includes/class-plugin-core.php:607
 msgid "Required PHP"
 msgstr "需要 PHP"
 
-#: includes/class-plugin-core.php:510
+#: includes/class-plugin-core.php:608
 msgid "Database Tables"
 msgstr "数据库表"
 
-#: includes/class-plugin-core.php:522 templates/settings-page.php:43
+#: includes/class-plugin-core.php:620 templates/settings-page.php:84
 msgid "Documentation"
 msgstr "文档"
 
-#: includes/class-plugin-core.php:525 templates/settings-page.php:46
+#: includes/class-plugin-core.php:624 templates/settings-page.php:87
 msgid "Support"
 msgstr "支持"
 
-#: includes/class-plugin-core.php:526
+#: includes/class-plugin-core.php:625
 msgid "GitHub"
 msgstr "GitHub"
 
-#: includes/class-plugin-core.php:528
+#: includes/class-plugin-core.php:626
 msgid "Top 5 sites by storage usage"
 msgstr "按存储使用量排名前 5 的站点"
 
-#: includes/class-plugin-core.php:532
+#: includes/class-plugin-core.php:630
 msgid "Total Network Storage"
 msgstr "网络总存储"
 
-#: includes/class-plugin-core.php:542
+#: includes/class-plugin-core.php:641
 msgid "N/A"
 msgstr "不可用"
 
-#: includes/class-plugin-core.php:543
+#: includes/class-plugin-core.php:642
 msgid "MB"
 msgstr "MB"
 
-#: includes/class-plugin-core.php:544
+#: includes/class-plugin-core.php:643
 msgid "•"
 msgstr "•"
 
-#: includes/class-plugin-core.php:545
+#: includes/class-plugin-core.php:644
 msgid "M"
 msgstr "M"
 
-#: includes/class-plugin-core.php:546
+#: includes/class-plugin-core.php:645
 msgid "K"
 msgstr "K"
 
-#: includes/class-plugin-core.php:549
+#: includes/class-plugin-core.php:647
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: includes/class-plugin-core.php:553
+#: includes/class-plugin-core.php:651
 msgid "due to network error."
 msgstr "由于网络错误。"
 
-#: includes/class-plugin-core.php:559
+#: includes/class-plugin-core.php:657 templates/monitoring-tab.php:38
+#: templates/settings-page.php:892
 msgid "Disabled"
-msgstr "禁用"
+msgstr "已禁用"
 
-#: includes/class-plugin-core.php:563
+#: includes/class-plugin-core.php:661
 msgid "Users Only"
 msgstr "仅用户"
 
-#: includes/class-plugin-core.php:567
+#: includes/class-plugin-core.php:665
 msgid "Sites Only"
 msgstr "仅站点"
 
-#: includes/class-plugin-core.php:571
+#: includes/class-plugin-core.php:669
 msgid "Users & Sites"
 msgstr "用户和站点"
 
-#: includes/class-plugin-core.php:576
-msgid "Low Priority"
-msgstr "低优先级"
+#: includes/class-plugin-core.php:686 templates/admin-modals.php:340
+msgid "Link Title"
+msgstr "链接标题"
 
-#: includes/class-plugin-core.php:578
-msgid "Medium Priority"
-msgstr "中优先级"
+#: includes/class-plugin-core.php:688 templates/admin-modals.php:360
+msgid "dashicons-admin-home or 🏠"
+msgstr "dashicons-admin-home 或 🏠"
 
-#: includes/class-plugin-core.php:582
-msgid "High Priority"
-msgstr "高优先级"
+#: includes/class-plugin-core.php:692 templates/admin-modals.php:379
+msgid "Open in new tab"
+msgstr "在新标签页打开"
 
-#: includes/class-plugin-core.php:611
+#: includes/class-plugin-core.php:696 templates/admin-modals.php:262
+#: templates/admin-modals.php:386
+msgid "Remove"
+msgstr "移除"
+
+#: includes/class-plugin-core.php:697 templates/admin-modals.php:227
+msgid "Source Name"
+msgstr "源名称"
+
+#: includes/class-plugin-core.php:698 templates/admin-modals.php:237
+msgid "RSS Feed URL"
+msgstr "RSS 订阅链接"
+
+#: includes/class-plugin-core.php:699 templates/admin-modals.php:255
+#: templates/settings-page.php:891
+msgid "Enabled"
+msgstr "已启用"
+
+#: includes/class-plugin-core.php:700 templates/admin-modals.php:490
+msgid "Save Links"
+msgstr "保存链接"
+
+#: includes/class-plugin-core.php:701 templates/admin-modals.php:314
+msgid "Save News Sources"
+msgstr "保存新闻源"
+
+#: includes/class-plugin-core.php:705 templates/admin-modals.php:201
+msgid "Save Contact Info"
+msgstr "保存联系信息"
+
+#: includes/class-plugin-core.php:709
 msgid "Select QR Image"
 msgstr "选择图像"
 
-#: includes/class-plugin-core.php:614
+#: includes/class-plugin-core.php:713
 msgid "Use Image"
 msgstr "使用图像"
 
-#: includes/class-plugin-core.php:616
+#: includes/class-plugin-core.php:714
 msgid "Enter QR code image URL:"
 msgstr "输入二维码图片链接："
 
-#: includes/class-plugin-core.php:621
+#: includes/class-plugin-core.php:720
 msgid "Title"
 msgstr "标题"
 
-#: includes/class-plugin-core.php:623
+#: includes/class-plugin-core.php:721
 msgid "Enter todo item title..."
 msgstr "输入待办事项标题…"
 
-#: includes/class-plugin-core.php:627
+#: includes/class-plugin-core.php:725
 msgid "Description (Optional)"
 msgstr "描述 (可选)"
 
-#: includes/class-plugin-core.php:631
+#: includes/class-plugin-core.php:729
 msgid "Additional details..."
 msgstr "添加详情…"
 
-#: includes/class-plugin-core.php:634
+#: includes/class-plugin-core.php:733
 msgid "Priority"
 msgstr "优先级"
 
-#: includes/class-plugin-core.php:635
+#: includes/class-plugin-core.php:734
+msgid "Due Date"
+msgstr "截止日期"
+
+#: includes/class-plugin-core.php:735
+msgid "optional"
+msgstr "可选"
+
+#: includes/class-plugin-core.php:736
 msgid "Save"
 msgstr "保存"
 
-#: includes/class-plugin-core.php:637
+#: includes/class-plugin-core.php:737 templates/admin-modals.php:204
+#: templates/admin-modals.php:317 templates/admin-modals.php:493
+msgid "Cancel"
+msgstr "取消"
+
+#: includes/class-plugin-core.php:738
 msgid "Delete"
 msgstr "删除"
 
-#: includes/class-plugin-core.php:638
+#: includes/class-plugin-core.php:739
 msgid "Action"
 msgstr "操作"
 
-#: includes/class-plugin-core.php:640
+#: includes/class-plugin-core.php:740
 msgid "Action completed successfully"
 msgstr "操作已成功完成"
 
-#: includes/class-plugin-core.php:646
+#: includes/class-plugin-core.php:746
 msgid "MSD Settings loaded with functions"
 msgstr "加载了功能的MSD设置"
 
-#: includes/class-plugin-core.php:690 includes/class-plugin-core.php:735
+#: includes/class-plugin-core.php:752
+msgid "Last Updated"
+msgstr "最后更新"
+
+#: includes/class-plugin-core.php:753
+msgid "Quick Actions"
+msgstr "快速操作"
+
+#: includes/class-plugin-core.php:754
+msgid "Check Updates"
+msgstr "检查更新"
+
+#: includes/class-plugin-core.php:755
+msgid "Clear Cache"
+msgstr "清除缓存"
+
+#: includes/class-plugin-core.php:756
+msgid "Export Info"
+msgstr "导出信息"
+
+#: includes/class-plugin-core.php:758
+msgid "Diagnostics exported successfully"
+msgstr "诊断信息导出成功"
+
+#: includes/class-plugin-core.php:802 includes/class-plugin-core.php:854
 msgid "Add New Plugin"
 msgstr "添加新插件"
 
-#: includes/class-plugin-core.php:695
+#: includes/class-plugin-core.php:807
 msgid "Manage Plugins"
 msgstr "管理插件"
 
-#: includes/class-plugin-core.php:714
+#: includes/class-plugin-core.php:833
 msgid "themes"
 msgstr "主题"
 
-#: includes/class-plugin-core.php:715
+#: includes/class-plugin-core.php:834
 msgid "plugins"
 msgstr "插件"
 
-#: includes/class-plugin-core.php:716
+#: includes/class-plugin-core.php:835
 msgid "You have"
 msgstr "您有"
 
-#: includes/class-settings-manager.php:140
+#: includes/class-plugin-core.php:1084
+msgid "WooCommerce Status"
+msgstr "WooCommerce 状态"
+
+#: includes/class-plugin-core.php:1092
+msgid "Yoast SEO Posts Overview"
+msgstr "Yoast SEO 帖子概述"
+
+#: includes/class-plugin-core.php:1100
+msgid "Site Stats"
+msgstr "站点统计"
+
+#: includes/class-plugin-core.php:1108
+msgid "bbPress Forum Summary"
+msgstr "bbPress 论坛摘要"
+
+#: includes/class-settings-manager.php:306
 msgid "Right Now"
 msgstr "现在"
 
-#: includes/class-settings-manager.php:148
+#: includes/class-settings-manager.php:314
 msgid "Activity"
 msgstr "动态"
 
-#: includes/class-settings-manager.php:165
+#: includes/class-settings-manager.php:330
 msgid "WordPress Events and News"
 msgstr "WordPress活动和新闻"
 
-#: includes/class-settings-manager.php:175
+#: includes/class-settings-manager.php:341
 msgid "Other WordPress News"
 msgstr "其他 WordPress 新闻"
 
-#: includes/class-settings-manager.php:227
+#: includes/class-settings-manager.php:392
 msgid "Network statistics and multisite configuration information"
 msgstr "网络统计和多站点配置信息"
 
-#: includes/class-settings-manager.php:231
+#: includes/class-settings-manager.php:396
 msgid "Quick access to recently active sites with favicons"
 msgstr "带网站图标的最近活跃站点快速访问"
 
-#: includes/class-settings-manager.php:235
+#: includes/class-settings-manager.php:400
 msgid "Top 5 sites by storage usage and performance insights"
 msgstr "按存储使用情况排名前 5 的站点和性能洞察"
 
-#: includes/class-settings-manager.php:239
+#: includes/class-settings-manager.php:404
 msgid "Server specifications and WordPress environment details"
 msgstr "服务器规格和 WordPress 环境详情"
 
-#: includes/class-settings-manager.php:243
+#: includes/class-settings-manager.php:408
 msgid ""
 "Customizable quick access links for common tasks with drag-and-drop "
 "reordering"
 msgstr "可自定义的常用任务快速访问链接，支持拖放重新排序"
 
-#: includes/class-settings-manager.php:247
+#: includes/class-settings-manager.php:412
 msgid "Plugin version and system information with help links"
 msgstr "插件版本和系统信息及帮助链接"
 
-#: includes/class-settings-manager.php:251
+#: includes/class-settings-manager.php:416
 msgid "Custom news sources and updates"
 msgstr "自定义新闻源和更新"
 
-#: includes/class-settings-manager.php:255
+#: includes/class-settings-manager.php:420
 msgid "Network configuration and settings overview"
 msgstr "网络配置和设置概览"
 
-#: includes/class-settings-manager.php:259
+#: includes/class-settings-manager.php:424
 msgid "Recent user registrations and user management tools"
 msgstr "最近用户注册和用户管理工具"
 
-#: includes/class-settings-manager.php:263
+#: includes/class-settings-manager.php:428
 msgid ""
-"Network administrator contact information with instant messaging and QR code "
-"support"
+"Network administrator contact information with instant messaging and QR code"
+" support"
 msgstr "网络管理员联系信息，支持即时消息和二维码"
 
-#: includes/class-settings-manager.php:267
+#: includes/class-settings-manager.php:432
 msgid "Recent posts, pages, and content activity across the network"
 msgstr "整个网络的最近文章、页面和内容活动"
 
-#: includes/class-settings-manager.php:271
+#: includes/class-settings-manager.php:436
 msgid "Simple todo list for network administrators with priority levels"
 msgstr "网络管理员的简单待办事项列表，带优先级"
+
+#: includes/class-settings-manager.php:440
+msgid "Monitor PHP error logs with filtering and search capabilities"
+msgstr "通过过滤和搜索功能监控 PHP 错误日志"
+
+#: includes/class-settings-manager.php:444
+msgid "Track 404 errors to identify broken links and improve SEO"
+msgstr "跟踪 404 错误以识别损坏的链接并改进 SEO"
+
+#: includes/class-settings-manager.php:448
+msgid ""
+"Network-wide domain mapping statistics, health monitoring, and quick access "
+"to domain management (requires WP Domain Mapping plugin)"
+msgstr "网络级域名映射统计、健康监控和快速域名管理访问（需要 WP 域名映射插件）"
 
 #: includes/class-user-manager.php:167
 msgid "Edit User"
@@ -1254,23 +1596,10 @@ msgstr "用户角色已更改"
 msgid "A password reset has been requested for your account on %s."
 msgstr "您在 %s 上的账户已请求密码重置。"
 
-#: includes/class-user-manager.php:741
-#, php-format
-msgid "Username: %s"
-msgstr "用户名：%s"
-
-#: includes/class-user-manager.php:742
-msgid "To reset your password, visit the following address:"
-msgstr "要重置您的密码，请访问以下地址："
-
-#: includes/class-user-manager.php:744
-msgid "This link will expire in 24 hours."
-msgstr "此链接将在 24 小时后过期。"
-
 #: includes/class-user-manager.php:746
 #, php-format
 msgid "[%s] Password Reset"
-msgstr "[%s] 密码重置"
+msgstr "[%s]密码重置"
 
 #: includes/class-user-manager.php:751
 msgid "Failed to send password reset email"
@@ -1316,482 +1645,719 @@ msgstr "无法降级最后一个超级管理员"
 msgid "User demoted from super admin"
 msgstr "用户已从超级管理员降级"
 
-#: includes/class-user-manager.php:1002
+#: includes/class-user-manager.php:1008
 #, php-format
 msgid "Bulk %s performed on %d users: %d successful, %d failed"
 msgstr "批量 %s 已对 %d 个用户执行：%d 成功，%d 失败"
 
-#: includes/class-user-manager.php:1041
+#: includes/class-user-manager.php:1051
 #, php-format
 msgid "%d users would be deleted"
 msgstr "将删除 %d 个用户"
 
-#: includes/class-user-manager.php:1057
+#: includes/class-user-manager.php:1067
 #, php-format
 msgid "%d inactive users deleted"
 msgstr "已删除 %d 个非活跃用户"
+
+#: includes/integrations/class-domain-mapping-integration.php:286
+msgid "Total Domains"
+msgstr "域名总数"
+
+#: includes/integrations/class-domain-mapping-integration.php:297
+msgid "Active Sites"
+msgstr "活跃站点"
+
+#: includes/integrations/class-domain-mapping-integration.php:308
+#: includes/integrations/class-domain-mapping-integration.php:458
+msgid "Primary"
+msgstr "主域名"
+
+#: includes/integrations/class-domain-mapping-integration.php:319
+msgid "Secondary"
+msgstr "次域名"
+
+#: includes/integrations/class-domain-mapping-integration.php:330
+msgid "Health Status"
+msgstr "健康状态"
+
+#: includes/integrations/class-domain-mapping-integration.php:353
+#: includes/integrations/class-domain-mapping-integration.php:403
+#, php-format
+msgid "%d Healthy"
+msgstr "%d 健康"
+
+#: includes/integrations/class-domain-mapping-integration.php:365
+#: includes/integrations/class-domain-mapping-integration.php:411
+#, php-format
+msgid "%d Warnings"
+msgstr "%d 警告"
+
+#: includes/integrations/class-domain-mapping-integration.php:377
+#: includes/integrations/class-domain-mapping-integration.php:420
+#, php-format
+msgid "%d Errors"
+msgstr "%d 错误"
+
+#: includes/integrations/class-domain-mapping-integration.php:389
+#: includes/integrations/class-domain-mapping-integration.php:429
+#, php-format
+msgid "%d Unchecked"
+msgstr "%d 未检查"
+
+#: includes/integrations/class-domain-mapping-integration.php:444
+msgid "Recently Added Domains"
+msgstr "最近添加的域名"
+
+#: includes/integrations/class-domain-mapping-integration.php:478
+msgid "Recent Activity"
+msgstr "最近活动"
+
+#: includes/integrations/class-domain-mapping-integration.php:492
+#, php-format
+msgid "by %s %s ago"
+msgstr "由 %s 于 %s 前"
+
+#: includes/integrations/class-domain-mapping-integration.php:513
+msgid "Manage All Domains"
+msgstr "管理所有域名"
+
+#: includes/integrations/class-domain-mapping-integration.php:517
+msgid "Refresh Health"
+msgstr "刷新健康状态"
+
+#: includes/integrations/class-domain-mapping-integration.php:583
+msgid "Health check completed"
+msgstr "健康检查已完成"
+
+#: includes/integrations/class-domain-mapping-integration.php:600
+msgid "WP Domain Mapping Integration"
+msgstr "WP 域名映射集成"
+
+#: includes/integrations/class-domain-mapping-integration.php:604
+msgid ""
+"Install WP Domain Mapping plugin to enable the Domain Mapping Overview "
+"widget. This widget provides network-wide domain mapping statistics, health "
+"monitoring, and quick access to domain management."
+msgstr "安装 WP 域名映射插件以启用域名映射概览小工具。此小工具提供网络级域名映射统计、健康监控和快速域名管理访问。"
+
+#: includes/integrations/class-domain-mapping-integration.php:610
+msgid "Network-wide domain statistics"
+msgstr "网络级域名统计"
+
+#: includes/integrations/class-domain-mapping-integration.php:614
+msgid "Domain health monitoring"
+msgstr "域名健康监控"
+
+#: includes/integrations/class-domain-mapping-integration.php:618
+msgid "Recent activity tracking"
+msgstr "最近活动跟踪"
+
+#: includes/integrations/class-domain-mapping-integration.php:622
+msgid "Quick domain management access"
+msgstr "快速域名管理访问"
+
+#: includes/integrations/class-domain-mapping-integration.php:632
+msgid "Install WP Domain Mapping"
+msgstr "安装 WP 域名映射"
+
+#: includes/integrations/class-domain-mapping-integration.php:638
+#: templates/settings-page.php:279
+msgid "Learn More"
+msgstr "了解更多"
 
 #: templates/admin-modals.php:24
 msgid "WordPress News"
 msgstr "WordPress 新闻"
 
-#: templates/admin-modals.php:126
+#: templates/admin-modals.php:36
+msgid "Edit Contact Information"
+msgstr "编辑联系信息"
+
+#: templates/admin-modals.php:47
+msgid "Organization Name:"
+msgstr "机构名称："
+
+#: templates/admin-modals.php:53
+msgid "Network Administrator"
+msgstr "网络管理员"
+
+#: templates/admin-modals.php:60
+msgid "Email:"
+msgstr "邮箱："
+
+#: templates/admin-modals.php:70
+msgid "Phone:"
+msgstr "电话："
+
+#: templates/admin-modals.php:80
+msgid "Website:"
+msgstr "网站："
+
+#: templates/admin-modals.php:90
+msgid "Description:"
+msgstr "描述："
+
+#: templates/admin-modals.php:94
+msgid "Brief description or role"
+msgstr "简要描述或角色"
+
+#: templates/admin-modals.php:108
+msgid "QQ:"
+msgstr "QQ："
+
+#: templates/admin-modals.php:118
+msgid "WeChat:"
+msgstr "微信："
+
+#: templates/admin-modals.php:125
 msgid "WeChat ID"
 msgstr "微信号"
 
-#: templates/admin-modals.php:189
+#: templates/admin-modals.php:136
+msgid "WhatsApp:"
+msgstr "WhatsApp："
+
+#: templates/admin-modals.php:149
+msgid "Telegram:"
+msgstr "电报："
+
+#: templates/admin-modals.php:163
+msgid "QR Code Image URL:"
+msgstr "二维码图片链接："
+
+#: templates/admin-modals.php:171
+msgid "Select Image"
+msgstr "选择图片"
+
+#: templates/admin-modals.php:176
+msgid "Upload or provide URL for a QR code image (WeChat, contact info, etc.)"
+msgstr "上传或提供二维码图片链接（微信、联系信息等）"
+
+#: templates/admin-modals.php:188
 msgid "QR Code Preview"
 msgstr "二维码预览"
 
-#: templates/admin-modals.php:282
+#: templates/admin-modals.php:213
+msgid "Configure News Sources"
+msgstr "配置新闻源"
+
+#: templates/admin-modals.php:276
+msgid "Add News Source"
+msgstr "添加新闻源"
+
+#: templates/admin-modals.php:281
 msgid "Popular RSS Feeds"
 msgstr "热门 RSS 源"
 
-#: templates/admin-modals.php:288
+#: templates/admin-modals.php:287
 msgid "WenPai.org News"
 msgstr "文派开源新闻"
 
-#: templates/admin-modals.php:293
+#: templates/admin-modals.php:292
 msgid "Official WenPai.org news and updates"
 msgstr "文派开源官方新闻和更新"
 
-#: templates/admin-modals.php:299
+#: templates/admin-modals.php:298
 msgid "WP TEA"
 msgstr "文派茶馆（WP TEA）"
 
-#: templates/admin-modals.php:304
+#: templates/admin-modals.php:303
 msgid "WordPress China community news and insights"
 msgstr "WordPress 中国社区新闻和统计"
 
-#: templates/settings-page.php:8
+#: templates/admin-modals.php:326
+msgid "Configure Quick Links"
+msgstr "配置快速链接"
+
+#: templates/admin-modals.php:368
+msgid "Icon (Dashicon class or emoji)"
+msgstr "图标（Dashicon 类或表情符号）"
+
+#: templates/admin-modals.php:400
+msgid "Add Link"
+msgstr "添加链接"
+
+#: templates/admin-modals.php:405
+msgid "Icon Options"
+msgstr "图标选项"
+
+#: templates/admin-modals.php:409
+msgid "WordPress Dashicons"
+msgstr "WordPress Dashicons"
+
+#: templates/admin-modals.php:417 templates/admin-modals.php:442
+msgid "Home"
+msgstr "首页"
+
+#: templates/admin-modals.php:425
+msgid "Analytics"
+msgstr "分析"
+
+#: templates/admin-modals.php:434
+msgid "Emojis"
+msgstr "表情符号"
+
+#: templates/admin-modals.php:460
+msgid "Dashicons:"
+msgstr "Dashicons："
+
+#: templates/admin-modals.php:463
+msgid "Built into WordPress, always available. Use format:"
+msgstr "内置于 WordPress，始终可用。使用格式："
+
+#: templates/admin-modals.php:467
+msgid "Emojis:"
+msgstr "表情符号："
+
+#: templates/admin-modals.php:470
+msgid "Copy and paste emoji directly. Works on all devices."
+msgstr "直接复制粘贴表情符号。适用于所有设备。"
+
+#: templates/admin-modals.php:478
+#, php-format
+msgid "Find more Dashicons at %s"
+msgstr "在 %s 查找更多 Dashicons"
+
+#: templates/monitoring-tab.php:17
+msgid "Site Monitoring"
+msgstr "现场监控"
+
+#: templates/monitoring-tab.php:18
+msgid "Monitor PHP errors and 404 pages across your network."
+msgstr "监控网络中的 PHP 错误和 404 页面。"
+
+#: templates/monitoring-tab.php:27
+msgid "PHP Error Log Viewer"
+msgstr "PHP 错误日志查看器"
+
+#: templates/monitoring-tab.php:48
+msgid "Debug logging is not enabled."
+msgstr "未启用调试日志记录。"
+
+#: templates/monitoring-tab.php:52
+msgid "To enable: Set WP_DEBUG and WP_DEBUG_LOG to true in wp-config.php"
+msgstr "启用：在 wp-config.php 中将 WP_DEBUG 和 WP_DEBUG_LOG 设置为 true"
+
+#: templates/monitoring-tab.php:63
+msgid "All Types"
+msgstr "所有类型"
+
+#: templates/monitoring-tab.php:67 templates/monitoring-tab.php:113
+msgid "Fatal"
+msgstr "致命的"
+
+#: templates/monitoring-tab.php:75
+msgid "Notice"
+msgstr "注意"
+
+#: templates/monitoring-tab.php:79
+msgid "Deprecated"
+msgstr "已弃用"
+
+#: templates/monitoring-tab.php:87
+msgid "Search errors..."
+msgstr "搜索错误..."
+
+#: templates/monitoring-tab.php:95
+msgid "Load Errors"
+msgstr "加载错误"
+
+#: templates/monitoring-tab.php:98 templates/monitoring-tab.php:193
+msgid "Clear Logs"
+msgstr "清除日志"
+
+#: templates/monitoring-tab.php:106
+msgid "Total"
+msgstr "全部的"
+
+#: templates/monitoring-tab.php:120
+msgid "Warnings"
+msgstr "警告"
+
+#: templates/monitoring-tab.php:127
+msgid "Notices"
+msgstr "通知"
+
+#: templates/monitoring-tab.php:135
+msgid "Click \"Load Errors\" to view recent PHP errors."
+msgstr "单击“加载错误”查看最近的 PHP 错误。"
+
+#: templates/monitoring-tab.php:146
+msgid "404 Error Monitor"
+msgstr "404错误监视器"
+
+#: templates/monitoring-tab.php:171
+msgid "Enable 404 Monitoring"
+msgstr "启用 404 监控"
+
+#: templates/monitoring-tab.php:178
+msgid "Track 404 errors to identify broken links and improve SEO."
+msgstr "跟踪 404 错误以识别损坏的链接并改进 SEO。"
+
+#: templates/monitoring-tab.php:190
+msgid "Load Statistics"
+msgstr "负载统计"
+
+#: templates/monitoring-tab.php:198
+msgid "Click \"Load Statistics\" to view 404 error data."
+msgstr "点击“加载统计”即可查看404错误数据。"
+
+#: templates/monitoring-tab.php:207
+msgid ""
+"404 monitoring is currently disabled. Enable it above to start tracking."
+msgstr "404 监控当前已禁用。启用上面的功能即可开始跟踪。"
+
+#: templates/settings-page.php:9
 msgid "Settings saved successfully!"
 msgstr "设置保存成功！"
 
+#: templates/settings-page.php:15
+msgid "Settings imported successfully!"
+msgstr "设置导入成功！"
+
+#: templates/settings-page.php:21
+msgid "File upload error. Please try again."
+msgstr "文件上传错误。请再试一次。"
+
+#: templates/settings-page.php:25
+msgid "Invalid JSON format. Please check your file."
+msgstr "JSON 格式无效。请检查您的文件。"
+
+#: templates/settings-page.php:29
+msgid "Invalid file format. Please use a valid export file."
+msgstr "文件格式无效。请使用有效的导出文件。"
+
 #: templates/settings-page.php:38
+msgid "Import failed. Please try again."
+msgstr "导入失败。请再试一次。"
+
+#: templates/settings-page.php:79
 #, php-format
 msgid "Version: %s"
 msgstr "版本：%s"
 
-#: templates/settings-page.php:52
-msgid "Plugin Widget Configuration"
-msgstr "插件小工具配置"
+#: templates/settings-page.php:100
+msgid "Widgets"
+msgstr "小工具"
 
-#: templates/settings-page.php:56
-msgid "Enable or disable custom dashboard widgets provided by this plugin."
-msgstr "启用或禁用此插件提供的自定义仪表板小工具。"
+#: templates/settings-page.php:112
+msgid "Cache"
+msgstr "缓存"
 
-#: templates/settings-page.php:92
+#: templates/settings-page.php:118
+msgid "Import/Export"
+msgstr "导入/导出"
+
+#: templates/settings-page.php:124
+msgid "Performance"
+msgstr "表现"
+
+#: templates/settings-page.php:130
+msgid "Monitoring"
+msgstr "监控"
+
+#: templates/settings-page.php:136
+msgid "Info"
+msgstr "信息"
+
+#: templates/settings-page.php:145
+msgid "Widget Configuration"
+msgstr "小工具配置"
+
+#: templates/settings-page.php:149
+msgid ""
+"Enable or disable dashboard widgets. Integration widgets require their "
+"corresponding plugins to be installed and activated."
+msgstr "启用或禁用仪表板小工具。集成小工具需要安装并激活其对应的插件。"
+
+#: templates/settings-page.php:162
+msgid "Built-in Widgets"
+msgstr "内置小工具"
+
+#: templates/settings-page.php:163
+msgid "Core dashboard widgets provided by WP Multisite Dashboard."
+msgstr "由 WP 多站点仪表板提供的核心仪表板小工具。"
+
+#: templates/settings-page.php:199
+msgid "Integration Widgets"
+msgstr "集成小工具"
+
+#: templates/settings-page.php:200
+msgid ""
+"Widgets that integrate with other plugins. These widgets are only available "
+"when the required plugins are installed and activated."
+msgstr "与其他插件集成的小工具。这些小工具仅在安装并激活所需插件后可用。"
+
+#: templates/settings-page.php:211
+msgid ""
+"Network-wide domain mapping statistics, health monitoring, and quick access "
+"to domain management"
+msgstr "全网域映射统计、健康监控、快速访问域管理"
+
+#: templates/settings-page.php:247
+msgid "Not Activated"
+msgstr "未激活"
+
+#: templates/settings-page.php:250
+msgid "Not Installed"
+msgstr "未安装"
+
+#: templates/settings-page.php:262
+#, php-format
+msgid "Requires: %s"
+msgstr "需要：%s"
+
+#: templates/settings-page.php:275
+msgid "Install"
+msgstr "安装"
+
+#: templates/settings-page.php:291 templates/settings-page.php:513
+msgid "Save Widget Settings"
+msgstr "保存小工具设置"
+
+#: templates/settings-page.php:304
 msgid "System & Third-Party Widgets"
 msgstr "系统和第三方小工具"
 
-#: templates/settings-page.php:96
+#: templates/settings-page.php:308
 msgid ""
 "Control the display of WordPress system widgets and widgets from other "
 "plugins."
 msgstr "控制 WordPress 系统小工具和其他插件小工具的显示。"
 
-#: templates/settings-page.php:129
-msgid "WordPress System Widgets"
-msgstr "WordPress 系统小工具"
+#: templates/settings-page.php:452
+msgid ""
+"Found third-party widgets above. You can rescan to detect new widgets or "
+"refresh the list."
+msgstr "在上面找到了第三方小部件。您可以重新扫描以检测新的小部件或刷新列表。"
 
-#: templates/settings-page.php:166 templates/settings-page.php:203
-msgid "Third-Party Plugin Widgets"
-msgstr "第三方插件小工具"
-
-#: templates/settings-page.php:208
-msgid "No third-party widgets detected yet."
-msgstr "尚未检测到第三方小工具。"
-
-#: templates/settings-page.php:212
+#: templates/settings-page.php:464
 msgid ""
 "Third-party widgets are automatically detected when you visit the network "
 "dashboard. If you have plugins that add dashboard widgets, visit the "
 "dashboard first, then return here to see them."
-msgstr ""
-"当您访问网络仪表板时，会自动检测第三方小工具。如果您有添加仪表板小工具的插"
-"件，请先访问仪表板，然后返回此处查看它们。"
+msgstr "当您访问网络仪表板时，会自动检测第三方小工具。如果您有添加仪表板小工具的插件，请先访问仪表板，然后返回此处查看它们。"
 
-#: templates/settings-page.php:218 templates/settings-page.php:246
-msgid "Visit Network Dashboard"
-msgstr "访问网络仪表板"
+#: templates/settings-page.php:573
+msgid ""
+"Clear cached data to refresh dashboard widgets and improve performance."
+msgstr "清除缓存的数据以刷新仪表板小部件并提高性能。"
 
-#: templates/settings-page.php:224 templates/settings-page.php:252
-msgid "Refresh Widget Detection"
-msgstr "刷新小工具检测"
+#: templates/settings-page.php:579
+msgid "Cache Status"
+msgstr "缓存状态"
 
-#: templates/settings-page.php:236
-msgid "No system widgets found."
-msgstr "未找到系统小工具。"
+#: templates/settings-page.php:581
+msgid "Click \"Check Cache Status\" to view current cache information."
+msgstr "点击“检查缓存状态”可以查看当前缓存信息。"
 
-#: templates/settings-page.php:240
-msgid "Visit the network dashboard to detect available widgets."
-msgstr "访问网络仪表板以检测可用的小工具。"
+#: templates/settings-page.php:588
+msgid "Check Cache Status"
+msgstr "检查缓存状态"
 
-#: templates/settings-page.php:263
-msgid "Save Widget Settings"
-msgstr "保存小工具设置"
+#: templates/settings-page.php:597
+msgid "Cache Operations"
+msgstr "缓存操作"
 
-#: templates/settings-page.php:273
-msgid "Cache Management"
-msgstr "缓存管理"
+#: templates/settings-page.php:602
+msgid ""
+"Clearing caches will force the dashboard widgets to reload fresh data on the"
+" next page visit. Widget cache contains the list of detected third-party "
+"widgets."
+msgstr "清除缓存将强制仪表板小工具在下次访问页面时重新加载新数据。小工具缓存包含检测到的第三方小工具列表。"
 
-#: templates/settings-page.php:275
-msgid "Clear cached data to refresh dashboard widgets."
-msgstr "清除缓存数据以刷新仪表板小工具。"
-
-#: templates/settings-page.php:281
+#: templates/settings-page.php:610
 msgid "Clear All Caches"
 msgstr "清除所有缓存"
 
-#: templates/settings-page.php:285
+#: templates/settings-page.php:616
 msgid "Clear Network Data"
 msgstr "清除网络数据"
 
-#: templates/settings-page.php:289
+#: templates/settings-page.php:622
 msgid "Clear Widget Cache"
 msgstr "清除小工具缓存"
 
-#: templates/settings-page.php:295
-msgid ""
-"Clearing caches will force the dashboard widgets to reload fresh data on the "
-"next page visit. Widget cache contains the list of detected third-party "
-"widgets."
-msgstr ""
-"清除缓存将强制仪表板小工具在下次访问页面时重新加载新数据。小工具缓存包含检测"
-"到的第三方小工具列表。"
+#: templates/settings-page.php:635
+msgid "Import & Export Settings"
+msgstr "导入和导出设置"
 
-#: templates/settings-page.php:302
+#: templates/settings-page.php:639
+msgid ""
+"Backup and restore your dashboard configuration, widget settings, and custom"
+" data."
+msgstr "备份和恢复您的仪表板配置、小部件设置和自定义数据。"
+
+#: templates/settings-page.php:650
+msgid "Download all plugin settings as a JSON file for backup or migration."
+msgstr "将所有插件设置下载为 JSON 文件以进行备份或迁移。"
+
+#: templates/settings-page.php:674
+msgid "Upload a previously exported settings file to restore configuration."
+msgstr "上传之前导出的设置文件以恢复配置。"
+
+#: templates/settings-page.php:702
+msgid "Import Preview"
+msgstr "导入预览"
+
+#: templates/settings-page.php:736
+msgid "Warning:"
+msgstr "警告："
+
+#: templates/settings-page.php:740
+msgid ""
+"Importing settings will overwrite your current configuration. Make sure to "
+"export your current settings first as a backup."
+msgstr "导入设置将覆盖您当前的配置。确保首先导出当前设置作为备份。"
+
+#: templates/settings-page.php:753
+msgid "Performance Monitoring"
+msgstr "性能监控"
+
+#: templates/settings-page.php:757
+msgid ""
+"Monitor plugin performance, cache efficiency, and system resource usage."
+msgstr "监控插件性能、缓存效率和系统资源使用情况。"
+
+#: templates/settings-page.php:764
+msgid "Cache Performance"
+msgstr "缓存性能"
+
+#: templates/settings-page.php:769
+msgid "Click \\\"Check Performance\\\" to view cache statistics."
+msgstr "单击“检查性能”可查看缓存统计信息。"
+
+#: templates/settings-page.php:776
+msgid "Check Performance"
+msgstr "检查性能"
+
+#: templates/settings-page.php:782
+msgid "Optimize Cache"
+msgstr "优化缓存"
+
+#: templates/settings-page.php:791
+msgid "Memory Usage"
+msgstr "内存使用情况"
+
+#: templates/settings-page.php:798
+msgid "Current Usage:"
+msgstr "当前使用情况："
+
+#: templates/settings-page.php:807
+msgid "Peak Usage:"
+msgstr "高峰使用量："
+
+#: templates/settings-page.php:816
+msgid "Memory Limit:"
+msgstr "内存限制："
+
+#: templates/settings-page.php:828
+msgid "Refresh Stats"
+msgstr "刷新统计数据"
+
+#: templates/settings-page.php:837
+msgid "Database Performance"
+msgstr "数据库性能"
+
+#: templates/settings-page.php:842
+msgid "Click \\\"Analyze Database\\\" to check query performance."
+msgstr "单击“分析数据库”以检查查询性能。"
+
+#: templates/settings-page.php:849
+msgid "Analyze Database"
+msgstr "分析数据库"
+
+#: templates/settings-page.php:855
+msgid "Optimize Tables"
+msgstr "优化表"
+
+#: templates/settings-page.php:864
+msgid "System Information"
+msgstr "系统信息"
+
+#: templates/settings-page.php:870
+msgid "PHP Version:"
+msgstr "PHP 版本："
+
+#: templates/settings-page.php:877
+msgid "WordPress Version:"
+msgstr "WordPress 版本："
+
+#: templates/settings-page.php:886
+msgid "Object Cache:"
+msgstr "对象缓存："
+
+#: templates/settings-page.php:898
+msgid "Multisite Sites:"
+msgstr "多站点站点："
+
+#: templates/settings-page.php:916
+msgid "Performance Recommendations"
+msgstr "性能建议"
+
+#: templates/settings-page.php:922
+msgid ""
+"Enable object caching (Redis/Memcached) for better performance in large "
+"networks."
+msgstr "启用对象缓存 (Redis/Memcached) 以在大型网络中获得更好的性能。"
+
+#: templates/settings-page.php:928
+msgid "Regularly clear old transients and optimize database tables."
+msgstr "定期清除旧的瞬态并优化数据库表。"
+
+#: templates/settings-page.php:934
+msgid "Monitor memory usage and increase PHP memory limit if needed."
+msgstr "监视内存使用情况并根据需要增加 PHP 内存限制。"
+
+#: templates/settings-page.php:949
 msgid "Plugin Information"
 msgstr "插件信息"
 
-#: templates/settings-page.php:304
+#: templates/settings-page.php:953
 msgid "Current plugin status and update information."
 msgstr "当前插件状态和更新信息。"
 
-#: templates/settings-page.php:311
+#: templates/settings-page.php:960
 msgid "Current Version:"
 msgstr "当前版本："
 
-#: templates/settings-page.php:321
+#: templates/settings-page.php:970
 msgid "Update Status:"
 msgstr "更新状态："
 
-#: wp-multisite-dashboard.php:52
+#: templates/settings-page.php:985
+msgid "Documentation:"
+msgstr "文档："
+
+#: templates/settings-page.php:991
+msgid "View Documentation ↗"
+msgstr "查看文档 ↗"
+
+#: templates/settings-page.php:1000
+msgid "Support:"
+msgstr "支持："
+
+#: templates/settings-page.php:1006
+msgid "Get Support ↗"
+msgstr "获得支持 ↗"
+
+#: templates/settings-page.php:1015
+msgid "GitHub Repository:"
+msgstr "GitHub 存储库："
+
+#: templates/settings-page.php:1021
+msgid "View on GitHub ↗"
+msgstr "在 GitHub 上查看 ↗"
+
+#: wp-multisite-dashboard.php:105
 msgid "WP Multisite Dashboard requires WordPress Multisite to be enabled."
 msgstr "文派多站点仪表板需要启用 WordPress 多站点。"
 
-#: wp-multisite-dashboard.php:65
+#: wp-multisite-dashboard.php:118
 msgid "This plugin requires WordPress Multisite to be enabled."
 msgstr "此插件需要启用 WordPress 多站点。"
 
-#: wp-multisite-dashboard.php:84
+#: wp-multisite-dashboard.php:140
 msgid "WP Multisite Dashboard has been activated successfully!"
 msgstr "文派多站点仪表板已成功激活！"
-
-#. Plugin Name of the plugin/theme
-msgid "WP Multisite Dashboard"
-msgstr "文派多站点仪表板"
-
-#. Plugin URI of the plugin/theme
-msgid "https://wpmultisite.com/plugins/wp-multisite-dashboard"
-msgstr "https://wpmultisite.com/plugins/wp-multisite-dashboard"
-
-#. Description of the plugin/theme
-msgid "Essential dashboard widgets for WordPress multisite administrators"
-msgstr "文派 WordPress 多站点管理员的必备仪表板小工具"
-
-#. Author of the plugin/theme
-msgid "WPMultisite.com"
-msgstr "WPMultisite.com"
-
-#. Author URI of the plugin/theme
-msgid "https://WPMultisite.com"
-msgstr "https://WPMultisite.com"
-
-# Domain Mapping Integration Translations
-#: includes/integrations/class-domain-mapping-integration.php
-#: includes/class-admin-interface.php
-msgid "Domain Mapping Overview"
-msgstr "域名映射概览"
-
-msgid "Total Domains"
-msgstr "域名总数"
-
-msgid "Active Sites"
-msgstr "活跃站点"
-
-msgid "Primary"
-msgstr "主域名"
-
-msgid "Secondary"
-msgstr "次域名"
-
-msgid "Health Status"
-msgstr "健康状态"
-
-#, php-format
-msgid "%d Healthy"
-msgstr "%d 健康"
-
-#, php-format
-msgid "%d Warnings"
-msgstr "%d 警告"
-
-#, php-format
-msgid "%d Errors"
-msgstr "%d 错误"
-
-#, php-format
-msgid "%d Unchecked"
-msgstr "%d 未检查"
-
-msgid "Recently Added Domains"
-msgstr "最近添加的域名"
-
-msgid "Recent Activity"
-msgstr "最近活动"
-
-#, php-format
-msgid "by %s %s ago"
-msgstr "由 %s 于 %s 前"
-
-msgid "Manage All Domains"
-msgstr "管理所有域名"
-
-msgid "Refresh Health"
-msgstr "刷新健康状态"
-
-msgid "Health check completed"
-msgstr "健康检查已完成"
-
-msgid "WP Domain Mapping Integration"
-msgstr "WP 域名映射集成"
-
-msgid "Install WP Domain Mapping plugin to enable the Domain Mapping Overview widget. This widget provides network-wide domain mapping statistics, health monitoring, and quick access to domain management."
-msgstr "安装 WP 域名映射插件以启用域名映射概览小工具。此小工具提供网络级域名映射统计、健康监控和快速域名管理访问。"
-
-msgid "Network-wide domain statistics"
-msgstr "网络级域名统计"
-
-msgid "Domain health monitoring"
-msgstr "域名健康监控"
-
-msgid "Recent activity tracking"
-msgstr "最近活动跟踪"
-
-msgid "Quick domain management access"
-msgstr "快速域名管理访问"
-
-msgid "Install WP Domain Mapping"
-msgstr "安装 WP 域名映射"
-
-msgid "Learn More"
-msgstr "了解更多"
-
-msgid "WP Domain Mapping plugin is not active."
-msgstr "WP 域名映射插件未激活。"
-
-msgid "Install Plugin"
-msgstr "安装插件"
-
-msgid "Available Integrations"
-msgstr "可用集成"
-
-msgid "Network-wide domain mapping statistics, health monitoring, and quick access to domain management (requires WP Domain Mapping plugin)"
-msgstr "网络级域名映射统计、健康监控和快速域名管理访问（需要 WP 域名映射插件）"
-
-msgid "Unknown"
-msgstr "未知"
-
-# Integration Widgets Management Translations
-msgid "Integration Widgets"
-msgstr "集成小工具"
-
-msgid "Manage widgets that integrate with other plugins. These widgets are only available when the required plugins are installed and activated."
-msgstr "管理与其他插件集成的小工具。这些小工具仅在安装并激活所需插件后可用。"
-
-msgid "Active"
-msgstr "已激活"
-
-msgid "Installed (Not Activated)"
-msgstr "已安装（未激活）"
-
-msgid "Not Installed"
-msgstr "未安装"
-
-#, php-format
-msgid "Requires: %s"
-msgstr "需要：%s"
-
-msgid "Enabled"
-msgstr "已启用"
-
-msgid "Disabled"
-msgstr "已禁用"
-
-msgid "Activate Plugin"
-msgstr "激活插件"
-
-msgid "About Integration Widgets"
-msgstr "关于集成小工具"
-
-msgid "Integration widgets extend the functionality of WP Multisite Dashboard by connecting with other plugins. Each integration widget requires its corresponding plugin to be installed and activated."
-msgstr "集成小工具通过连接其他插件来扩展 WP 多站点仪表板的功能。每个集成小工具都需要安装并激活其对应的插件。"
-
-msgid "Install the required plugin from the WordPress plugin directory"
-msgstr "从 WordPress 插件目录安装所需插件"
-
-msgid "Activate the plugin on your network"
-msgstr "在您的网络上激活插件"
-
-msgid "Enable the integration widget from this page"
-msgstr "从此页面启用集成小工具"
-
-msgid "The widget will appear on your network dashboard"
-msgstr "小工具将出现在您的网络仪表板上"
-
-msgid "WP Domain Mapping plugin is installed but not activated. Activate it to enable the Domain Mapping Overview widget with network-wide domain mapping statistics, health monitoring, and quick access to domain management."
-msgstr "WP 域名映射插件已安装但未激活。激活它以启用域名映射概览小工具，包括网络级域名映射统计、健康监控和快速域名管理访问。"
-
-# Merged Widgets Tab Translations
-msgid "Widgets"
-msgstr "小工具"
-
-msgid "Widget Configuration"
-msgstr "小工具配置"
-
-msgid "Enable or disable dashboard widgets. Integration widgets require their corresponding plugins to be installed and activated."
-msgstr "启用或禁用仪表板小工具。集成小工具需要安装并激活其对应的插件。"
-
-msgid "Built-in Widgets"
-msgstr "内置小工具"
-
-msgid "Core dashboard widgets provided by WP Multisite Dashboard."
-msgstr "由 WP 多站点仪表板提供的核心仪表板小工具。"
-
-msgid "Widgets that integrate with other plugins. These widgets are only available when the required plugins are installed and activated."
-msgstr "与其他插件集成的小工具。这些小工具仅在安装并激活所需插件后可用。"
-
-# Simplified Integration Widgets Translations
-msgid "Plugin Active"
-msgstr "插件已激活"
-
-msgid "Plugin Not Activated"
-msgstr "插件未激活"
-
-msgid "Plugin Not Installed"
-msgstr "插件未安装"
-
-msgid "Activate"
-msgstr "激活"
-
-msgid "Install"
-msgstr "安装"
-
-#: includes/class-plugin-core.php
-msgid "Last Updated"
-msgstr "最后更新"
-
-#: includes/class-plugin-core.php
-msgid "Quick Actions"
-msgstr "快速操作"
-
-#: includes/class-plugin-core.php
-msgid "Check Updates"
-msgstr "检查更新"
-
-#: includes/class-plugin-core.php
-msgid "Clear Cache"
-msgstr "清除缓存"
-
-#: includes/class-plugin-core.php
-msgid "Export Info"
-msgstr "导出信息"
-
-#: includes/class-plugin-core.php
-msgid "Settings"
-msgstr "设置"
-
-#: includes/class-plugin-core.php
-msgid "Diagnostics exported successfully"
-msgstr "诊断信息导出成功"
-
-#: includes/class-plugin-core.php
-msgid "Failed to export diagnostics"
-msgstr "导出诊断信息失败"
-
-#: includes/class-ajax-handler.php
-msgid "Failed to clear 404 logs"
-msgstr "清除 404 日志失败"
-
-#: includes/class-plugin-core.php
-msgid "Due Date"
-msgstr "截止日期"
-
-#: includes/class-plugin-core.php
-msgid "optional"
-msgstr "可选"
-
-#: includes/class-ajax-handler.php
-msgid "Overdue by %d days"
-msgstr "已过期 %d 天"
-
-#: includes/class-ajax-handler.php
-msgid "Due today"
-msgstr "今天到期"
-
-#: includes/class-ajax-handler.php
-msgid "%d days remaining"
-msgstr "还有 %d 天"
-
-#: includes/class-plugin-core.php
-msgid "Total Storage"
-msgstr "总存储"
-
-#: includes/class-plugin-core.php
-msgid "Files"
-msgstr "文件"
-
-#: includes/class-plugin-core.php
-msgid "Database"
-msgstr "数据库"
-
-#: includes/class-plugin-core.php
-msgid "Show"
-msgstr "显示"
-
-#: includes/class-plugin-core.php
-msgid "All"
-msgstr "全部"
-
-#: includes/class-plugin-core.php
-msgid "Sort by"
-msgstr "排序方式"
-
-#: includes/class-plugin-core.php
-msgid "Site Name"
-msgstr "站点名称"
-
-#: includes/class-plugin-core.php
-msgid "Search sites..."
-msgstr "搜索站点..."
-
-#: includes/class-plugin-core.php
-msgid "Sites"
-msgstr "站点"
-
-#: includes/class-plugin-core.php
-msgid "Images"
-msgstr "图片"
-
-#: includes/class-plugin-core.php
-msgid "Videos"
-msgstr "视频"
-
-#: includes/class-plugin-core.php
-msgid "Documents"
-msgstr "文档"
-
-#: includes/class-plugin-core.php
-msgid "Other"
-msgstr "其他"
