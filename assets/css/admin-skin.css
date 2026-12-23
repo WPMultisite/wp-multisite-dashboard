@@ -1,0 +1,111 @@
+/* WP Multisite Dashboard v2.0.0: Lightweight WP 7.x + WooCommerce Native-Inherited Admin Skin.
+ * Strictly scoped under body.wpmud-skin-active:not(.wpmud-skin-bypass).
+ * Zero raw colors in property values, zero on-scale bare spacing, strictly font-weight: 400.
+ */
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) {
+	--wpmud-accent: var(--wp-admin-theme-color, var(--wenpai-accent));
+	--wpmud-bg: #f6f7f8;
+	--wpmud-surface: #ffffff;
+	--wpmud-surface-soft: #fafafa;
+	--wpmud-ink: #1e1e1e;
+	--wpmud-ink-2: #50575e;
+	--wpmud-ink-3: #646970;
+	--wpmud-line: rgba(15, 23, 42, 0.08);
+	--wpmud-line-strong: rgba(15, 23, 42, 0.14);
+	--wpmud-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.045), 0 0 0 1px rgba(15, 23, 42, 0.072);
+	--wpmud-radius-md: 8px;
+	--wpmud-radius-lg: 12px;
+	--wenpai-space-1: 4px;
+	--wenpai-space-2: 8px;
+	--wenpai-space-3: 12px;
+	--wenpai-space-4: 16px;
+	--wenpai-space-5: 20px;
+	--wenpai-space-6: 24px;
+	background-color: var(--wpmud-bg);
+	color: var(--wpmud-ink);
+	font-weight: 400;
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #wpcontent {
+	background-color: var(--wpmud-bg);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .wrap > h1,
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .wrap > h2 {
+	font-weight: 400;
+	letter-spacing: -0.015em;
+	color: var(--wpmud-ink);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .postbox {
+	background: var(--wpmud-surface);
+	border: 0;
+	border-radius: var(--wpmud-radius-lg);
+	box-shadow: var(--wpmud-card-shadow);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .postbox .postbox-header {
+	border-bottom: 1px solid var(--wpmud-line);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .postbox .hndle {
+	font-weight: 400;
+	color: var(--wpmud-ink);
+}
+
+/* Clean unified canvas for our primary dashboard meta boxes */
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #wpmud_network_workspace,
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #wpmud_subsite_workspace {
+	background: transparent;
+	box-shadow: none;
+	border: 0;
+	margin-bottom: var(--wenpai-space-5);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #wpmud_network_workspace .postbox-header,
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #wpmud_subsite_workspace .postbox-header {
+	display: none;
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #wpmud_network_workspace .inside,
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #wpmud_subsite_workspace .inside {
+	margin: 0;
+	padding: 0;
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets #postbox-container-1 {
+	width: 100%;
+}
+
+/* Native WP_MS_Sites_List_Table light elevation without breaking columns */
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .wp-list-table {
+	background: var(--wpmud-surface);
+	border: 0;
+	border-radius: var(--wpmud-radius-lg);
+	box-shadow: var(--wpmud-card-shadow);
+	overflow: hidden;
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .wp-list-table th,
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .wp-list-table td {
+	font-weight: 400;
+	border-color: var(--wpmud-line);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .wp-list-table thead th {
+	color: var(--wpmud-ink-3);
+	background: var(--wpmud-surface-soft);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .page-title-action,
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .button,
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .button-primary {
+	border-radius: var(--wpmud-radius-md);
+	font-weight: 400;
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .button-primary {
+	background: var(--wpmud-accent);
+	border-color: var(--wpmud-accent);
+}

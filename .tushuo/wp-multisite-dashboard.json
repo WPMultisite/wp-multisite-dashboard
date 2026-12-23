@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "slug": "wp-multisite-dashboard",
+  "name": "文派多站点仪表盘",
+  "site_bed": "wenpai-showcase-ms",
+  "locale": "zh_CN",
+  "sidebar": "expanded",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "device_scale_factor": 2
+  },
+  "shots": [
+    {
+      "id": "01-network-dashboard",
+      "title": "网络仪表盘总览",
+      "url": "/wp-admin/network/index.php",
+      "wait_for": "[data-wpmud-scope='network']",
+      "full_page": true
+    },
+    {
+      "id": "02-site-inspector",
+      "title": "站点侧栏速览抽屉",
+      "url": "/wp-admin/network/index.php",
+      "wait_for": "[data-wpmud-scope='network']",
+      "click": "[data-wpmud-inspect]",
+      "wait_after_ms": 500
+    },
+    {
+      "id": "03-site-switcher",
+      "title": "顶栏搜索式快速切站器",
+      "url": "/wp-admin/network/index.php",
+      "wait_for": "[data-wpmud-scope='network']",
+      "click": "[data-wpmud-open-switcher]",
+      "wait_after_ms": 500
+    },
+    {
+      "id": "04-network-sites",
+      "title": "站点管理与速览入口",
+      "url": "/wp-admin/network/sites.php",
+      "wait_for": ".wp-list-table"
+    },
+    {
+      "id": "05-subsite-workspace",
+      "title": "子站工作台视图",
+      "url": "/shop/wp-admin/index.php",
+      "wait_for": "[data-wpmud-scope='subsite']",
+      "full_page": true
+    },
+    {
+      "id": "06-settings-appearance",
+      "title": "外观与白标实时预览",
+      "url": "/wp-admin/network/settings.php?page=wpmud-settings&tab=appearance",
+      "wait_for": "[data-wpmud-mini-admin]",
+      "full_page": true
+    },
+    {
+      "id": "07-settings-widgets",
+      "title": "挂件拼装与版本预设",
+      "url": "/wp-admin/network/settings.php?page=wpmud-settings&tab=widgets",
+      "wait_for": "[data-wpmud-sortable='network']",
+      "full_page": true
+    }
+  ]
+}

@@ -236,3 +236,19 @@ function get_sites( array $args = array() ) {
 }
 function get_plugins(): array { return array( 'wp-multisite-dashboard/wp-multisite-dashboard.php' => array() ); }
 function wp_json_encode( $data, int $flags = 0 ): string { return (string) json_encode( $data, $flags ); }
+function __( string $text, string $domain = 'default' ): string { return $text; }
+function esc_html( string $text ): string { return htmlspecialchars( $text, ENT_QUOTES, 'UTF-8' ); }
+function esc_attr( string $text ): string { return htmlspecialchars( $text, ENT_QUOTES, 'UTF-8' ); }
+function esc_textarea( string $text ): string { return htmlspecialchars( $text, ENT_QUOTES, 'UTF-8' ); }
+function esc_url( string $url ): string { return htmlspecialchars( $url, ENT_QUOTES, 'UTF-8' ); }
+function esc_html__( string $text, string $domain = 'default' ): string { return esc_html( $text ); }
+function esc_attr__( string $text, string $domain = 'default' ): string { return esc_attr( $text ); }
+function esc_html_e( string $text, string $domain = 'default' ): void { echo esc_html( $text ); }
+function esc_attr_e( string $text, string $domain = 'default' ): void { echo esc_attr( $text ); }
+function sanitize_key( string $key ): string { return (string) preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $key ) ); }
+function wp_unslash( $value ) { return $value; }
+function network_admin_url( string $path = '' ): string { return 'https://main.example.com/wp-admin/network/' . ltrim( $path, '/' ); }
+function admin_url( string $path = '' ): string { return 'https://main.example.com/wp-admin/' . ltrim( $path, '/' ); }
+function home_url( string $path = '' ): string { return 'https://main.example.com/' . ltrim( $path, '/' ); }
+function get_bloginfo( string $show = '' ): string { return 'name' === $show ? 'Test Site' : ''; }
+function is_network_admin(): bool { return false; }
