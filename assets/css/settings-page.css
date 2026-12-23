@@ -1,0 +1,405 @@
+/* WP Multisite Dashboard v2.0.0: Settings Console styles scoped strictly under .wenpai-app.
+ * Consumes ONLY var(--wenpai-*) tokens (zero raw colors, zero on-scale bare spacing, 400 weight).
+ */
+
+.wenpai-app .wpmud-set-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-4);
+}
+
+.wenpai-app .wpmud-flash {
+	padding: var(--wenpai-space-3) var(--wenpai-space-4);
+	margin-bottom: var(--wenpai-space-4);
+	border-radius: var(--wenpai-radius-md);
+	background: var(--wenpai-ok-soft);
+	color: var(--wenpai-ok-ink);
+	font-size: var(--wenpai-text-meta);
+	font-weight: var(--wenpai-weight-regular);
+}
+
+.wenpai-app .wpmud-set-card {
+	background: var(--wenpai-card);
+	border: 1px solid var(--wenpai-line-card);
+	border-radius: var(--wenpai-radius);
+	padding: var(--wenpai-space-5);
+	box-shadow: var(--wenpai-shadow);
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-4);
+}
+
+.wenpai-app .wpmud-set-card-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--wenpai-space-3);
+}
+
+.wenpai-app .wpmud-set-title {
+	margin: 0;
+	font-size: var(--wenpai-text-title);
+	line-height: var(--wenpai-leading-title);
+	font-weight: var(--wenpai-weight-regular);
+	color: var(--wenpai-ink);
+}
+
+.wenpai-app .wpmud-set-desc {
+	margin: var(--wenpai-space-1) 0 0;
+	font-size: var(--wenpai-text-meta);
+	color: var(--wenpai-ink-3);
+}
+
+.wenpai-app .wpmud-set-notice {
+	margin: 0;
+	padding: var(--wenpai-space-3) var(--wenpai-space-3-5);
+	border-radius: var(--wenpai-radius-md);
+	background: var(--wenpai-surface-soft);
+	color: var(--wenpai-ink-2);
+	font-size: var(--wenpai-text-meta);
+}
+
+.wenpai-app .wpmud-set-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: var(--wenpai-space-0-5) var(--wenpai-space-2-5);
+	border-radius: var(--wenpai-radius-xl);
+	font-size: var(--wenpai-text-caption);
+	white-space: nowrap;
+}
+
+.wenpai-app .wpmud-set-pill.is-ok { background: var(--wenpai-ok-soft); color: var(--wenpai-ok-ink); }
+.wenpai-app .wpmud-set-pill.is-accent { background: var(--wenpai-accent-soft); color: var(--wenpai-accent); }
+.wenpai-app .wpmud-set-pill.is-mute { background: var(--wenpai-mute-soft); color: var(--wenpai-mute); }
+
+.wenpai-app .wpmud-set-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--wenpai-size-control);
+	padding: 0 var(--wenpai-space-4);
+	border-radius: var(--wenpai-radius-md);
+	border: 1px solid var(--wenpai-control-line);
+	background: var(--wenpai-card);
+	color: var(--wenpai-ink);
+	font-size: var(--wenpai-text-meta);
+	font-weight: var(--wenpai-weight-regular);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.wenpai-app .wpmud-set-btn.is-primary {
+	background: var(--wenpai-accent);
+	border-color: var(--wenpai-accent);
+	color: var(--wenpai-on-accent);
+}
+
+.wenpai-app .wpmud-set-btn.is-primary:hover {
+	background: var(--wenpai-accent-hover);
+}
+
+/* Live interactive Mini-Admin Previewer */
+.wenpai-app .wpmud-preview-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(260px, 1fr);
+	gap: var(--wenpai-space-5);
+	align-items: start;
+}
+
+.wenpai-app .wpmud-preview-controls {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-3-5);
+}
+
+.wenpai-app .wpmud-toggle-row {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--wenpai-space-2-5);
+	cursor: pointer;
+}
+
+.wenpai-app .wpmud-field-label {
+	display: block;
+	font-size: var(--wenpai-text-body);
+	color: var(--wenpai-ink);
+	font-weight: var(--wenpai-weight-regular);
+}
+
+.wenpai-app .wpmud-field-help {
+	display: block;
+	margin-top: var(--wenpai-space-0-5);
+	font-size: var(--wenpai-text-caption);
+	color: var(--wenpai-ink-3);
+}
+
+.wenpai-app .wpmud-bypass-note {
+	padding: var(--wenpai-space-3);
+	border-radius: var(--wenpai-radius-md);
+	background: var(--wenpai-surface-soft);
+}
+
+.wenpai-app .wpmud-mini-admin {
+	border: 1px solid var(--wenpai-line);
+	border-radius: var(--wenpai-radius-lg);
+	overflow: hidden;
+	background: var(--wenpai-bg);
+}
+
+.wenpai-app .wpmud-mini-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--wenpai-space-2) var(--wenpai-space-3);
+	background: var(--wenpai-ink);
+	color: var(--wenpai-on-accent);
+	font-size: var(--wenpai-text-caption);
+}
+
+.wenpai-app .wpmud-mini-kbd {
+	padding: var(--wenpai-space-0-5) var(--wenpai-space-1-5);
+	border-radius: var(--wenpai-radius-sm);
+	background: var(--wenpai-ink-2);
+	font-size: 10px;
+}
+
+.wenpai-app .wpmud-mini-body {
+	display: grid;
+	grid-template-columns: 52px 1fr;
+	min-height: 132px;
+}
+
+.wenpai-app .wpmud-mini-nav {
+	background: var(--wenpai-ink);
+	padding: var(--wenpai-space-2-5) var(--wenpai-space-2);
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-1-5);
+}
+
+.wenpai-app .wpmud-mini-nav span {
+	height: 8px;
+	border-radius: var(--wenpai-radius-sm);
+	background: var(--wenpai-ink-2);
+}
+
+.wenpai-app .wpmud-mini-nav span.is-active {
+	background: var(--wenpai-accent);
+}
+
+.wenpai-app .wpmud-mini-canvas {
+	padding: var(--wenpai-space-3);
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-2);
+}
+
+.wenpai-app .wpmud-mini-kpis {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--wenpai-space-1-5);
+}
+
+.wenpai-app .wpmud-mini-kpis span,
+.wenpai-app .wpmud-mini-cards span {
+	display: block;
+	height: 24px;
+	border-radius: var(--wenpai-radius-sm);
+	background: var(--wenpai-card);
+	border: 1px solid var(--wenpai-line-card);
+}
+
+.wenpai-app .wpmud-mini-cards {
+	display: grid;
+	grid-template-columns: 1.5fr 1fr;
+	gap: var(--wenpai-space-1-5);
+}
+
+.wenpai-app .wpmud-mini-cards span { height: 56px; }
+.wenpai-app .wpmud-mini-admin[data-skin="off"] .wpmud-mini-kpis span,
+.wenpai-app .wpmud-mini-admin[data-skin="off"] .wpmud-mini-cards span { border-radius: 0; }
+
+/* Fields & Presets */
+.wenpai-app .wpmud-field-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--wenpai-space-3-5);
+}
+
+.wenpai-app .wpmud-col-full { grid-column: span 2; }
+
+.wenpai-app .wpmud-field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-1-5);
+}
+
+.wenpai-app .wpmud-field input,
+.wenpai-app .wpmud-field textarea {
+	width: 100%;
+	padding: var(--wenpai-space-2) var(--wenpai-space-3);
+	border: 1px solid var(--wenpai-control-line);
+	border-radius: var(--wenpai-radius-sm);
+	background: var(--wenpai-card);
+	color: var(--wenpai-ink);
+	font-size: var(--wenpai-text-body);
+}
+
+.wenpai-app .wpmud-preset-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--wenpai-space-3);
+}
+
+.wenpai-app .wpmud-preset-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-2);
+	padding: var(--wenpai-space-4);
+	border-radius: var(--wenpai-radius-lg);
+	border: 1px solid var(--wenpai-line-card);
+	background: var(--wenpai-card);
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.wenpai-app .wpmud-preset-card:hover:not(:disabled) {
+	border-color: var(--wenpai-accent);
+}
+
+.wenpai-app .wpmud-preset-card.is-selected {
+	border-color: var(--wenpai-accent);
+	background: var(--wenpai-accent-soft);
+}
+
+.wenpai-app .wpmud-preset-card.is-locked {
+	opacity: 0.72;
+	background: var(--wenpai-surface-soft);
+	cursor: not-allowed;
+}
+
+.wenpai-app .wpmud-preset-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wenpai-space-2);
+}
+
+.wenpai-app .wpmud-preset-name {
+	font-size: var(--wenpai-text-body);
+	color: var(--wenpai-ink);
+}
+
+.wenpai-app .wpmud-preset-desc {
+	font-size: var(--wenpai-text-caption);
+	line-height: var(--wenpai-leading-caption);
+	color: var(--wenpai-ink-3);
+}
+
+/* Widget Composer */
+.wenpai-app .wpmud-composer-cols {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--wenpai-space-5);
+}
+
+.wenpai-app .wpmud-sub-heading {
+	margin: 0 0 var(--wenpai-space-2-5);
+	font-size: var(--wenpai-text-meta);
+	color: var(--wenpai-ink-2);
+	font-weight: var(--wenpai-weight-regular);
+}
+
+.wenpai-app .wpmud-widget-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--wenpai-line-card);
+	border-radius: var(--wenpai-radius-md);
+	overflow: hidden;
+}
+
+.wenpai-app .wpmud-widget-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wenpai-space-3);
+	padding: var(--wenpai-space-3);
+	border-bottom: 1px solid var(--wenpai-line-soft);
+	background: var(--wenpai-card);
+}
+
+.wenpai-app .wpmud-widget-item:last-child { border-bottom: 0; }
+.wenpai-app .wpmud-widget-check { display: flex; align-items: flex-start; gap: var(--wenpai-space-2-5); flex: 1; cursor: pointer; }
+.wenpai-app .wpmud-order-btns { display: inline-flex; gap: var(--wenpai-space-1); }
+
+.wenpai-app .wpmud-ord-btn {
+	width: 26px;
+	height: 26px;
+	border: 1px solid var(--wenpai-control-line);
+	border-radius: var(--wenpai-radius-sm);
+	background: var(--wenpai-card);
+	color: var(--wenpai-ink-2);
+	cursor: pointer;
+}
+
+.wenpai-app .wpmud-recipe-pre {
+	margin: 0;
+	padding: var(--wenpai-space-3);
+	border-radius: var(--wenpai-radius-md);
+	background: var(--wenpai-surface-soft);
+	font-family: var(--wenpai-font-mono);
+	font-size: var(--wenpai-text-caption);
+	color: var(--wenpai-ink-2);
+	overflow-x: auto;
+}
+
+.wenpai-app .wpmud-check-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wenpai-space-4);
+}
+
+.wenpai-app .wpmud-inline-check {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wenpai-space-1-5);
+	font-size: var(--wenpai-text-meta);
+	color: var(--wenpai-ink);
+}
+
+.wenpai-app .wpmud-eco-list {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--wenpai-line-card);
+	border-radius: var(--wenpai-radius-md);
+	overflow: hidden;
+}
+
+.wenpai-app .wpmud-eco-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wenpai-space-3);
+	padding: var(--wenpai-space-3) var(--wenpai-space-4);
+	border-bottom: 1px solid var(--wenpai-line-soft);
+	font-size: var(--wenpai-text-meta);
+}
+
+.wenpai-app .wpmud-eco-row:last-child { border-bottom: 0; }
+.wenpai-app .wpmud-tool-row { display: flex; flex-wrap: wrap; gap: var(--wenpai-space-3); }
+.wenpai-app .wpmud-import-form { display: flex; flex-direction: column; gap: var(--wenpai-space-3); }
+.wenpai-app .wpmud-env-strip { display: flex; flex-wrap: wrap; gap: var(--wenpai-space-4); font-size: var(--wenpai-text-caption); color: var(--wenpai-ink-3); }
+.wenpai-app .wpmud-set-actions { display: flex; justify-content: flex-end; }
+
+@media (max-width: 900px) {
+	.wenpai-app .wpmud-preview-layout,
+	.wenpai-app .wpmud-preset-grid,
+	.wenpai-app .wpmud-composer-cols,
+	.wenpai-app .wpmud-field-grid {
+		grid-template-columns: 1fr;
+	}
+	.wenpai-app .wpmud-col-full { grid-column: span 1; }
+}

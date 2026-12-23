@@ -1,0 +1,21 @@
+# 文派多站点仪表盘（WP Multisite Dashboard）Forgejo CI 工程与套件门禁
+name: wenpai-admin-ui 门禁
+
+on:
+  push:
+    branches: ['main', 'master']
+  pull_request:
+    branches: ['main', 'master']
+
+jobs:
+  wenpai-admin-ui:
+    uses: WenPai-org/ci-workflows/.forgejo/workflows/plugin-standard.yml@main
+    with:
+      plugin_slug: wp-multisite-dashboard
+      kit_version: 'auto'
+      strict_colors: true
+      strict_spacing: true
+      run_phpcs: false
+      run_phpstan: false
+      runs_on: linux-arm64
+      test_command: "php tests/run.php && msgfmt -c -o /dev/null languages/wp-multisite-dashboard-zh_CN.po"

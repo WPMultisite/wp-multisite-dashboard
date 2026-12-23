@@ -1,0 +1,234 @@
+<?php
+/**
+ * Lightweight WordPress 7.x + WooCommerce native-inherited admin skin & asset loader.
+ *
+ * Strictly governed by BypassGuard: never loads on independent console pages, WooCommerce, Elementor,
+ * Bisheng editor, Gutenberg block editor, Customizer, or users who opted out.
+ * Out-of-shell surfaces load ONLY `wenpai-embed.css` (`full => false`) + scoped `.wpmud-*` CSS.
+ *
+ * @package WPMU_Dashboard\Admin
+ * @since   2.0.0
+ */
+
+namespace WPMU_Dashboard\Admin;
+
+use WPMU_Dashboard\Core\Options;
+use WPMU_Dashboard\Core\UserPreferences;
+use WPMU_Dashboard\Ecosystem\AccountGate;
+use WPMU_Dashboard\Skin\BypassGuard;
+
+if ( ! defined( 'ABSPATH' ) && ! defined( 'WPMUD_UNIT_TEST' ) ) {
+	exit;
+}
+
+/**
+ * Coordinates scoped admin skin styles, dashboard scripts, per-user opt-out, and white-label tokens.
+ */
+final class AdminSkin {
+
+	private BypassGuard $bypass_guard;
+	private AccountGate $account_gate;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param BypassGuard $bypass_guard Deterministic page bypass guard.
+	 * @param AccountGate $account_gate Brand identity resolver.
+	 */
+	public function __construct( BypassGuard $bypass_guard, AccountGate $account_gate ) {
+		$this->bypass_guard = $bypass_guard;
+		$this->account_gate = $account_gate;
+	}
+
+	/**
+	 * Registers admin skin, per-user profile opt-out, and footer white-label hooks.
+	 *
+	 * @return void
+	 */
+	public function register_hooks(): void {
+		if ( ! function_exists( 'add_action' ) ) {
+			return;
+		}
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ), 20 );
+		add_action( 'show_user_profile', array( $this, 'render_profile_toggle' ) );
+		add_action( 'edit_user_profile', array( $this, 'render_profile_toggle' ) );
+		add_action( 'personal_options_update', array( $this, 'save_profile_toggle' ) );
+		add_action( 'edit_user_profile_update', array( $this, 'save_profile_toggle' ) );
+		add_action( 'network_admin_notices', array( $this, 'render_upgrade_notice' ) );
+		add_action( 'admin_init', array( $this, 'track_recent_site' ) );
+
+		if ( function_exists( 'add_filter' ) ) {
+			add_filter( 'admin_footer_text', array( $this, 'filter_admin_footer_text' ), 99 );
+		}
+	}
+
+	/**
+	 * Records current blog visit into per-user recent sites list.
+	 *
+	 * @return void
+	 */
+	public function track_recent_site(): void {
+		if ( function_exists( 'is_network_admin' ) && is_network_admin() ) {
+			return;
+		}
+		if ( function_exists( 'get_current_blog_id' ) ) {
+			$bid = (int) get_current_blog_id();
+			if ( $bid > 0 ) {
+				UserPreferences::record_recent_site( $bid );
+			}
+		}
+	}
+
+	/**
+	 * Enqueues strictly scoped CSS/JS assets per screen and BypassGuard decision.
+	 *
+	 * @param string $hook_suffix Current wp-admin page hook suffix.
+	 * @return void
+	 */
+	public function enqueue_admin_assets( string $hook_suffix ): void {
+		if ( ! defined( 'WP_MSD_PLUGIN_URL' ) || ! defined( 'WP_MSD_VERSION' ) ) {
+			return;
+		}
+
+		// 1. Lightweight WP 7.x native-inherited skin ONLY when BypassGuard explicitly approves.
+		if ( ! $this->bypass_guard->should_bypass() ) {
+			wp_enqueue_style(
+				'wpmud-admin-skin',
+				WP_MSD_PLUGIN_URL . 'assets/css/admin-skin.css',
+				array(),
+				WP_MSD_VERSION
+			);
+			$brand = $this->account_gate->get_brand_identity();
+			if ( ! empty( $brand['whitelabel_active'] ) && '' !== $brand['accent_color'] ) {
+				$hex = $brand['accent_color'];
+				if ( 1 === preg_match( '/^#[0-9a-fA-F]{6}$/', $hex ) ) {
+					$css = 'body.wpmud-skin-active:not(.wpmud-skin-bypass), .wpmud-scope { --wp-admin-theme-color: ' . $hex . '; --wpmud-accent: ' . $hex . '; }';
+					wp_add_inline_style( 'wpmud-admin-skin', $css );
+				}
+			}
+		}
+
+		// 2. Scoped dashboard widgets & sites.php enhancement assets ONLY on index.php / sites.php.
+		if ( in_array( $hook_suffix, array( 'index.php', 'sites.php' ), true ) ) {
+			if ( class_exists( '\\Wenpai_Admin_Loader', false ) ) {
+				\Wenpai_Admin_Loader::enqueue( array( 'full' => false ) );
+			}
+			wp_enqueue_style(
+				'wpmud-dashboard-embed',
+				WP_MSD_PLUGIN_URL . 'assets/css/dashboard-embed.css',
+				array(),
+				WP_MSD_VERSION
+			);
+			wp_enqueue_script(
+				'wpmud-dashboard',
+				WP_MSD_PLUGIN_URL . 'assets/js/dashboard.js',
+				array(),
+				WP_MSD_VERSION,
+				true
+			);
+			wp_localize_script(
+				'wpmud-dashboard',
+				'wpmudDashboardConfig',
+				array(
+					'restUrl' => function_exists( 'rest_url' ) ? esc_url_raw( rest_url( 'wpmud/v1' ) ) : '',
+					'nonce'   => function_exists( 'wp_create_nonce' ) ? wp_create_nonce( 'wp_rest' ) : '',
+					'i18n'    => array(
+						'loading'      => __( '正在加载站点信息...', 'wp-multisite-dashboard' ),
+						'error'        => __( '加载失败，请稍后重试。', 'wp-multisite-dashboard' ),
+						'refreshing'   => __( '正在刷新快照...', 'wp-multisite-dashboard' ),
+						'refreshed'    => __( '快照已更新', 'wp-multisite-dashboard' ),
+						'enterAdmin'   => __( '进入站点后台', 'wp-multisite-dashboard' ),
+						'visitFront'   => __( '访问前台', 'wp-multisite-dashboard' ),
+						'editSiteInfo' => __( '站点设置', 'wp-multisite-dashboard' ),
+						'status'       => __( '当前状态', 'wp-multisite-dashboard' ),
+						'blogId'       => __( '站点编号', 'wp-multisite-dashboard' ),
+						'domain'       => __( '域名路径', 'wp-multisite-dashboard' ),
+						'registered'   => __( '创建时间', 'wp-multisite-dashboard' ),
+					),
+				)
+			);
+		}
+	}
+
+	/**
+	 * Renders per-user opt-out checkbox on WordPress Profile screen.
+	 *
+	 * @param \WP_User $user Target user object.
+	 * @return void
+	 */
+	public function render_profile_toggle( $user ): void {
+		if ( ! is_object( $user ) || empty( $user->ID ) ) {
+			return;
+		}
+		$disabled = Options::is_skin_disabled_for_user( (int) $user->ID );
+		$brand    = $this->account_gate->get_brand_identity();
+		?>
+		<h2><?php echo esc_html( $brand['brand_name'] ); ?></h2>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><?php esc_html_e( '现代后台外观', 'wp-multisite-dashboard' ); ?></th>
+				<td>
+					<label for="wpmud_disable_skin">
+						<input name="wpmud_disable_skin" type="checkbox" id="wpmud_disable_skin" value="1" <?php checked( $disabled ); ?> />
+						<?php esc_html_e( '仅为我的账号停用现代外观，恢复默认 WordPress 后台界面', 'wp-multisite-dashboard' ); ?>
+					</label>
+					<?php wp_nonce_field( 'wpmud_profile_skin_toggle', '_wpmud_profile_nonce' ); ?>
+				</td>
+			</tr>
+		</table>
+		<?php
+	}
+
+	/**
+	 * Saves per-user skin opt-out preference safely.
+	 *
+	 * @param int $user_id Updated user ID.
+	 * @return void
+	 */
+	public function save_profile_toggle( int $user_id ): void {
+		if ( ! function_exists( 'current_user_can' ) || ! current_user_can( 'edit_user', $user_id ) ) {
+			return;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via wp_verify_nonce immediately below.
+		$nonce = isset( $_POST['_wpmud_profile_nonce'] ) && is_string( $_POST['_wpmud_profile_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpmud_profile_nonce'] ) ) : '';
+		if ( '' === $nonce || ! function_exists( 'wp_verify_nonce' ) || ! wp_verify_nonce( $nonce, 'wpmud_profile_skin_toggle' ) ) {
+			return;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified above.
+		$disabled = ! empty( $_POST['wpmud_disable_skin'] );
+		Options::set_skin_disabled_for_user( $user_id, $disabled );
+	}
+
+	/**
+	 * Renders a single dismissible banner for v1->v2 upgraders with skin_enabled=false.
+	 *
+	 * @return void
+	 */
+	public function render_upgrade_notice(): void {
+		if ( ! Options::get( 'upgrade_skin_banner', false ) || Options::get( 'skin_enabled', true ) ) {
+			return;
+		}
+		if ( UserPreferences::is_upgrade_banner_dismissed() ) {
+			return;
+		}
+		$url = function_exists( 'network_admin_url' ) ? (string) network_admin_url( 'settings.php?page=wpmud-settings' ) : '#';
+		echo '<div class="notice notice-info is-dismissible wpmud-upgrade-banner" data-wpmud-upgrade-banner="1"><p>';
+		echo esc_html__( '多站点仪表盘已升级至 2.0 现代工作台，原生外观当前保持关闭以兼容旧版习惯。', 'wp-multisite-dashboard' ) . ' ';
+		echo '<a href="' . esc_url( $url ) . '">' . esc_html__( '前往外观设置体验新版', 'wp-multisite-dashboard' ) . '</a>';
+		echo '</p></div>';
+	}
+
+	/**
+	 * Applies custom white-label footer text ONLY when WPCY S2 white-label is active.
+	 *
+	 * @param string $text Existing WordPress admin footer text.
+	 * @return string
+	 */
+	public function filter_admin_footer_text( string $text ): string {
+		$brand = $this->account_gate->get_brand_identity();
+		if ( ! empty( $brand['whitelabel_active'] ) && '' !== $brand['footer_text'] ) {
+			return esc_html( $brand['footer_text'] );
+		}
+		return $text;
+	}
+}

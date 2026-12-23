@@ -2,149 +2,113 @@
 /**
  * Plugin Name: WP Multisite Dashboard
  * Plugin URI: https://wpmultisite.com/plugins/wp-multisite-dashboard
- * Description: Essential dashboard widgets for WordPress multisite administrators
- * Version: 1.5.0
+ * Description: Modern WordPress Multisite dashboard foundation, site switcher, role isolation, and WPMultisite Core bridge.
+ * Version: 2.0.0-alpha.1
  * Author: WPMultisite.com
- * Author URI: https://WPMultisite.com
+ * Author URI: https://wpmultisite.com
  * License: GPLv2+
  * Text Domain: wp-multisite-dashboard
  * Domain Path: /languages
- * Update URI: https://updates.wenpai.net
+ * Network: true
+ * Requires at least: 6.2
+ * Tested up to: 7.2
  * Requires PHP: 7.4
+ * Update URI: https://updates.wenpai.net
+ *
+ * @package WPMU_Dashboard
  */
 
-if (!defined("ABSPATH")) {
-    exit();
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-// AJAX output management - aggressive cleanup for MSD requests
-if (defined('DOING_AJAX') && DOING_AJAX && isset($_POST['action']) && strpos($_POST['action'], 'msd_') === 0) {
-    // Ultra-early cleanup
-    while (ob_get_level()) {
-        ob_end_clean();
-    }
-    ob_start();
-    
-    // Additional cleanup hooks as backup
-    add_action('init', function() {
-        while (ob_get_level()) {
-            ob_end_clean();
-        }
-        ob_start();
-    }, 1);
-    
-    add_action('admin_init', function() {
-        while (ob_get_level()) {
-            ob_end_clean();
-        }
-        ob_start();
-    }, 1);
+if ( ! defined( 'WP_MSD_VERSION' ) ) {
+	define( 'WP_MSD_VERSION', '2.0.0-alpha.1' );
+}
+if ( ! defined( 'WP_MSD_MIN_PHP' ) ) {
+	define( 'WP_MSD_MIN_PHP', '7.4' );
+}
+if ( ! defined( 'WP_MSD_PLUGIN_FILE' ) ) {
+	define( 'WP_MSD_PLUGIN_FILE', __FILE__ );
+}
+if ( ! defined( 'WP_MSD_PLUGIN_DIR' ) ) {
+	define( 'WP_MSD_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+}
+if ( ! defined( 'WP_MSD_PLUGIN_URL' ) ) {
+	define( 'WP_MSD_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 }
 
-// Also handle regular form submissions for settings
-if (isset($_POST['submit']) && isset($_POST['msd_settings_nonce'])) {
-    add_action('init', function() {
-        while (ob_get_level()) {
-            ob_end_clean();
-        }
-        ob_start();
-    }, 1);
+if ( version_compare( PHP_VERSION, WP_MSD_MIN_PHP, '<' ) ) {
+	add_action(
+		'admin_notices',
+		static function (): void {
+			echo '<div class="notice notice-error"><p>';
+			echo esc_html(
+				sprintf(
+					/* translators: %s: minimum PHP version */
+					__( 'WP Multisite Dashboard requires PHP %s or higher.', 'wp-multisite-dashboard' ),
+					WP_MSD_MIN_PHP
+				)
+			);
+			echo '</p></div>';
+		}
+	);
+	return;
 }
 
-define("WP_MSD_VERSION", "1.5.0");
-define("WP_MSD_PLUGIN_DIR", plugin_dir_path(__FILE__));
-define("WP_MSD_PLUGIN_URL", plugin_dir_url(__FILE__));
-
-require_once WP_MSD_PLUGIN_DIR . "includes/class-error-handler.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-performance-manager.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-background-tasks.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-helpers.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-network-data.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-user-manager.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-ajax-handler.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-admin-interface.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-settings-manager.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-error-log-manager.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-404-monitor.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-plugin-core.php";
-require_once WP_MSD_PLUGIN_DIR . "includes/class-wenpai-updater.php";
-new WP_Multisite_Dashboard_Updater( plugin_basename( __FILE__ ), WP_MSD_VERSION );
-
-// Load integrations
-require_once WP_MSD_PLUGIN_DIR . "includes/integrations/class-domain-mapping-integration.php";
-
-function wp_msd_init()
-{
-    // Clean any output that might have been generated during plugin loading
-    if (is_admin() && (defined('DOING_AJAX') && DOING_AJAX || isset($_POST['submit']))) {
-        while (ob_get_level()) {
-            ob_end_clean();
-        }
-        ob_start();
-    }
-    
-    if (!is_multisite()) {
-        add_action("admin_notices", "wp_msd_multisite_required_notice");
-        return;
-    }
-
-    WP_MSD_Plugin_Core::get_instance();
-    WP_MSD_Background_Tasks::get_instance();
+// Top-level dual-kernel candidate registration ONLY (kit + bundled core).
+// Never boot plugin core early here so plugins_loaded@0/1 arbitrates cleanly.
+$wpmud_kit_loader = WP_MSD_PLUGIN_DIR . 'lib/wenpai-admin-ui/php/load.php';
+if ( is_readable( $wpmud_kit_loader ) ) {
+	require_once $wpmud_kit_loader;
 }
+unset( $wpmud_kit_loader );
 
-function wp_msd_multisite_load_textdomain()
-{
-    $plugin_rel_path = dirname(plugin_basename(__FILE__)) . "/languages/";
-    load_plugin_textdomain("wp-multisite-dashboard", false, $plugin_rel_path);
+require_once WP_MSD_PLUGIN_DIR . 'includes/Autoloader.php';
+\WPMU_Dashboard\Autoloader::register();
+
+require_once WP_MSD_PLUGIN_DIR . 'includes/class-wenpai-updater.php';
+
+/**
+ * Loads plugin textdomain strictly on init@1 (zero WP 6.7+ JIT translation notices).
+ *
+ * @return void
+ */
+function wp_msd_load_textdomain(): void {
+	load_plugin_textdomain(
+		'wp-multisite-dashboard',
+		false,
+		dirname( plugin_basename( WP_MSD_PLUGIN_FILE ) ) . '/languages'
+	);
 }
-add_action("plugins_loaded", "wp_msd_multisite_load_textdomain");
+add_action( 'init', 'wp_msd_load_textdomain', 1 );
 
-function wp_msd_multisite_required_notice()
-{
-    echo '<div class="notice notice-error"><p>';
-    echo __(
-        "WP Multisite Dashboard requires WordPress Multisite to be enabled.",
-        "wp-multisite-dashboard"
-    );
-    echo "</p></div>";
+/**
+ * Activation handler enforcing multisite mode and running v2 migration.
+ *
+ * @return void
+ */
+function wp_msd_activate(): void {
+	if ( ! is_multisite() ) {
+		if ( function_exists( 'deactivate_plugins' ) ) {
+			deactivate_plugins( plugin_basename( WP_MSD_PLUGIN_FILE ) );
+		}
+		wp_die(
+			esc_html__( 'WP Multisite Dashboard requires WordPress Multisite to be enabled.', 'wp-multisite-dashboard' )
+		);
+	}
+
+	\WPMU_Dashboard\Core\Migration::run( false );
+	\WPMU_Dashboard\Core\Plugin::instance()->snapshot_runner()->schedule_refresh();
 }
+register_activation_hook( __FILE__, 'wp_msd_activate' );
 
-register_activation_hook(__FILE__, "wp_msd_activation");
-function wp_msd_activation()
-{
-    if (!is_multisite()) {
-        deactivate_plugins(plugin_basename(__FILE__));
-        wp_die(
-            __(
-                "This plugin requires WordPress Multisite to be enabled.",
-                "wp-multisite-dashboard"
-            )
-        );
-    }
-
-    $network_data = new WP_MSD_Network_Data();
-    $network_data->create_activity_log_table();
-    
-    // Create 404 monitor table
-    WP_MSD_404_Monitor::create_table();
-
-    set_site_transient("msd_activation_notice", true, 30);
+/**
+ * Boots plugin backend services on plugins_loaded@12 (strictly after dual-kernel arbitration).
+ *
+ * @return void
+ */
+function wp_msd_boot(): void {
+	\WPMU_Dashboard\Core\Plugin::instance()->boot();
 }
-
-add_action("network_admin_notices", "wp_msd_activation_notice");
-function wp_msd_activation_notice()
-{
-    if (get_site_transient("msd_activation_notice")) {
-        echo '<div class="notice notice-success is-dismissible">';
-        echo "<p>" .
-            __(
-                "WP Multisite Dashboard has been activated successfully!",
-                "wp-multisite-dashboard"
-            ) .
-            "</p>";
-        echo "</div>";
-        delete_site_transient("msd_activation_notice");
-    }
-}
-
-add_action("plugins_loaded", "wp_msd_init");
+add_action( 'plugins_loaded', 'wp_msd_boot', 12 );
