@@ -1600,18 +1600,12 @@ msgstr "可用集成"
 msgid "Network-wide domain mapping statistics, health monitoring, and quick access to domain management (requires WP Domain Mapping plugin)"
 msgstr "网络级域名映射统计、健康监控和快速域名管理访问（需要 WP 域名映射插件）"
 
-msgid "Unknown"
-msgstr "未知"
-
 # Integration Widgets Management Translations
 msgid "Integration Widgets"
 msgstr "集成小工具"
 
 msgid "Manage widgets that integrate with other plugins. These widgets are only available when the required plugins are installed and activated."
 msgstr "管理与其他插件集成的小工具。这些小工具仅在安装并激活所需插件后可用。"
-
-msgid "Active"
-msgstr "已激活"
 
 msgid "Installed (Not Activated)"
 msgstr "已安装（未激活）"
@@ -1622,12 +1616,6 @@ msgstr "未安装"
 #, php-format
 msgid "Requires: %s"
 msgstr "需要：%s"
-
-msgid "Enabled"
-msgstr "已启用"
-
-msgid "Disabled"
-msgstr "已禁用"
 
 msgid "Activate Plugin"
 msgstr "激活插件"
@@ -1682,9 +1670,6 @@ msgstr "插件未激活"
 msgid "Plugin Not Installed"
 msgstr "插件未安装"
 
-msgid "Activate"
-msgstr "激活"
-
 msgid "Install"
 msgstr "安装"
 
@@ -1707,10 +1692,6 @@ msgstr "清除缓存"
 #: includes/class-plugin-core.php
 msgid "Export Info"
 msgstr "导出信息"
-
-#: includes/class-plugin-core.php
-msgid "Settings"
-msgstr "设置"
 
 #: includes/class-plugin-core.php
 msgid "Diagnostics exported successfully"
