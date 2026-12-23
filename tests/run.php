@@ -1,6 +1,6 @@
 <?php
 /**
- * Offline unit test runner for WP Multisite Dashboard v2.0.0 Phase 1A.
+ * Offline unit test runner for WP Multisite Dashboard v2.0.0.
  *
  * Usage: php tests/run.php
  *
@@ -22,6 +22,7 @@ require_once dirname( __DIR__ ) . '/includes/Autoloader.php';
 
 require_once __DIR__ . '/cases-core.php';
 require_once __DIR__ . '/cases-security-and-static.php';
+require_once __DIR__ . '/cases-phase2.php';
 
 $passed = 0;
 $failed = 0;
@@ -41,8 +42,12 @@ wpmud_test_bypass_guard( $assert );
 wpmud_test_suite_integration( $assert );
 wpmud_test_export_import_security( $assert );
 wpmud_test_abilities_and_uninstall( $assert );
+wpmud_test_phase2_presets_and_account_gate( $assert );
+wpmud_test_phase2_widget_registry_and_zero_load( $assert );
+wpmud_test_phase2_rest_auth_and_idor( $assert );
+wpmud_test_phase2_whitelabel_charts_and_surfaces( $assert );
 wpmud_test_static_compliance( $assert );
 
 $total = $passed + $failed;
-echo "WPMU Dashboard v2.0.0 Phase 1A unit tests: {$passed}/{$total} assertions passed, {$failed} failed.\n";
+echo "WPMU Dashboard v2.0.0 unit tests: {$passed}/{$total} assertions passed, {$failed} failed.\n";
 exit( $failed > 0 ? 1 : 0 );

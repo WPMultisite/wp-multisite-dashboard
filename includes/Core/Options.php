@@ -55,6 +55,12 @@ final class Options {
 				'footer_text'  => '',
 			),
 			'ai_brief_enabled'         => false,
+			'active_preset'            => 'standard',
+			'widget_layout'            => array(
+				'network' => array(),
+				'subsite' => array(),
+			),
+			'client_hidden_menus'      => array( 'tools.php', 'options-general.php', 'plugins.php', 'themes.php' ),
 			'delete_data_on_uninstall' => false,
 			'_network_locked'          => array(),
 		);
@@ -192,6 +198,34 @@ final class Options {
 				$out[ $list_key ] = self::sanitize_key_list( $input[ $list_key ] );
 			}
 		}
+		if ( isset( $input['active_preset'] ) && is_string( $input['active_preset'] ) ) {
+			$preset = (string) preg_replace( '/[^a-z0-9_-]/', '', strtolower( trim( $input['active_preset'] ) ) );
+			if ( '' !== $preset ) {
+				$out['active_preset'] = $preset;
+			}
+		}
+		if ( isset( $input['widget_layout'] ) && is_array( $input['widget_layout'] ) ) {
+			$wl_out = array(
+				'network' => isset( $out['widget_layout']['network'] ) && is_array( $out['widget_layout']['network'] ) ? $out['widget_layout']['network'] : array(),
+				'subsite' => isset( $out['widget_layout']['subsite'] ) && is_array( $out['widget_layout']['subsite'] ) ? $out['widget_layout']['subsite'] : array(),
+			);
+			foreach ( array( 'network', 'subsite' ) as $scope_key ) {
+				if ( isset( $input['widget_layout'][ $scope_key ] ) && is_array( $input['widget_layout'][ $scope_key ] ) ) {
+					$wl_out[ $scope_key ] = self::sanitize_key_list( $input['widget_layout'][ $scope_key ] );
+				}
+			}
+			$out['widget_layout'] = $wl_out;
+		}
+		if ( isset( $input['client_hidden_menus'] ) && is_array( $input['client_hidden_menus'] ) ) {
+			$menus = array();
+			foreach ( $input['client_hidden_menus'] as $menu_slug ) {
+				$clean = (string) preg_replace( '/[^a-z0-9_.\-]/i', '', trim( (string) $menu_slug ) );
+				if ( '' !== $clean ) {
+					$menus[ $clean ] = $clean;
+				}
+			}
+			$out['client_hidden_menus'] = array_values( $menus );
+		}
 		if ( isset( $input['quick_links'] ) && is_array( $input['quick_links'] ) ) {
 			$out['quick_links'] = self::sanitize_quick_links( $input['quick_links'] );
 		}
@@ -293,7 +327,7 @@ final class Options {
 
 	private static function merge_with_defaults( array $raw, array $defaults ): array {
 		$merged = array_merge( $defaults, $raw );
-		foreach ( array( 'contact_info', 'announcement', 'whitelabel' ) as $nested ) {
+		foreach ( array( 'contact_info', 'announcement', 'whitelabel', 'widget_layout' ) as $nested ) {
 			if ( isset( $raw[ $nested ] ) && is_array( $raw[ $nested ] ) ) {
 				$merged[ $nested ] = array_merge( $defaults[ $nested ], $raw[ $nested ] );
 			}
