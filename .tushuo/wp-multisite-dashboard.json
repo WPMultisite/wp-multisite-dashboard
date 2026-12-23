@@ -1,65 +1,164 @@
 {
-  "schema_version": "1.0",
-  "slug": "wp-multisite-dashboard",
-  "name": "文派多站点仪表盘",
-  "site_bed": "wenpai-showcase-ms",
-  "locale": "zh_CN",
-  "sidebar": "expanded",
-  "viewport": {
-    "width": 1440,
-    "height": 900,
-    "device_scale_factor": 2
-  },
+  "name": "wp-multisite-dashboard",
+  "title": "文派多站点仪表盘（WP Multisite Dashboard）配置与使用教程",
+  "plugin": "wp-multisite-dashboard",
+  "preset": "tutorial",
+  "wpAdminPath": "network/index.php",
+  "readyWait": 800,
+  "setup": [
+    {
+      "waitFor": "[data-wpmud-scope=\"network\"]",
+      "timeout": 15000
+    }
+  ],
   "shots": [
     {
-      "id": "01-network-dashboard",
-      "title": "网络仪表盘总览",
-      "url": "/wp-admin/network/index.php",
-      "wait_for": "[data-wpmud-scope='network']",
-      "full_page": true
+      "name": "network-overview",
+      "title": "网络仪表盘总览与实时健康脉搏",
+      "caption": "进入 WordPress 多站点网络仪表盘，可在首屏一屏掌握全网站点数、活跃趋势曲线、24 站点健康脉搏与站点快捷启动台。",
+      "do": [
+        {
+          "waitFor": "[data-wpmud-widget=\"kpi_strip\"]",
+          "timeout": 10000
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": ".wpmud-subhead",
+          "label": "网络工作台操作栏：支持快速切站、刷新快照、挂件拼装与新建站点"
+        },
+        {
+          "n": 2,
+          "sel": "[data-wpmud-widget=\"kpi_strip\"]",
+          "label": "全网关键指标带：实时展示站点数、待关注站点、用户与网络插件概览"
+        },
+        {
+          "n": 3,
+          "sel": "[data-wpmud-widget=\"network_activity_chart\"]",
+          "label": "活跃趋势折线与站点脉搏条：点击任一刻度即可侧栏速览该子站"
+        },
+        {
+          "n": 4,
+          "sel": "[data-wpmud-widget=\"site_launchpad\"]",
+          "label": "站点快捷启动台：一键收藏星标站点、直达子站后台或打开侧栏速览"
+        }
+      ]
     },
     {
-      "id": "02-site-inspector",
-      "title": "站点侧栏速览抽屉",
-      "url": "/wp-admin/network/index.php",
-      "wait_for": "[data-wpmud-scope='network']",
-      "click": "[data-wpmud-inspect]",
-      "wait_after_ms": 500
+      "name": "site-inspector",
+      "title": "不离开仪表盘的 420px 侧栏速览抽屉",
+      "caption": "点击任意站点的「侧栏速览」或健康脉搏刻度，右侧滑出抽屉展示站点编号、域名路径、运行状态与快捷入口。",
+      "do": [
+        {
+          "click": "[data-wpmud-inspect]"
+        },
+        {
+          "waitFor": "#wpmud-site-inspector:not([hidden])",
+          "timeout": 10000
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "#wpmud-site-inspector",
+          "label": "右侧站点速览抽屉：实时拉取子站状态并提供后台、前台与设置直达"
+        }
+      ]
     },
     {
-      "id": "03-site-switcher",
-      "title": "顶栏搜索式快速切站器",
-      "url": "/wp-admin/network/index.php",
-      "wait_for": "[data-wpmud-scope='network']",
-      "click": "[data-wpmud-open-switcher]",
-      "wait_after_ms": 500
+      "name": "site-switcher",
+      "title": "顶栏搜索式快速切站器（Ctrl/Cmd + K）",
+      "caption": "在后台任意页面点击顶栏切站入口或按下 Ctrl/Cmd + K，即可按站点名、域名或路径模糊搜索，并按星标或最近访问筛选。",
+      "do": [
+        {
+          "click": "[data-wpmud-drawer-close]"
+        },
+        {
+          "wait": 200
+        },
+        {
+          "click": "[data-wpmud-open-switcher]"
+        },
+        {
+          "waitFor": "#wpmud-switcher-panel:not([hidden])",
+          "timeout": 10000
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "#wpmud-switcher-panel",
+          "label": "全网多站点搜索切站浮层，支持星标收藏、最近访问与快捷跳转"
+        }
+      ]
     },
     {
-      "id": "04-network-sites",
-      "title": "站点管理与速览入口",
-      "url": "/wp-admin/network/sites.php",
-      "wait_for": ".wp-list-table"
+      "name": "settings-appearance",
+      "title": "外观与品牌白标设置及实时迷你预览",
+      "caption": "进入网络设置下的多站点仪表盘，可开关轻量原生继承外观、配置第三方页面自动旁路保护，并在连接文派叶子后开启完整白标。",
+      "wpAdminPath": "network/settings.php?page=wpmud-settings&tab=appearance",
+      "do": [
+        {
+          "waitFor": "[data-wpmud-mini-admin]",
+          "timeout": 10000
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "[data-wpmud-mini-admin]",
+          "label": "实时迷你后台预览器：调整外观开关、品牌名与主色即时反映"
+        },
+        {
+          "n": 2,
+          "sel": ".wpmud-bypass-note",
+          "label": "自动旁路保护：WooCommerce、Elementor 与区块编辑器零样式冲突"
+        }
+      ]
     },
     {
-      "id": "05-subsite-workspace",
-      "title": "子站工作台视图",
-      "url": "/shop/wp-admin/index.php",
-      "wait_for": "[data-wpmud-scope='subsite']",
-      "full_page": true
-    },
-    {
-      "id": "06-settings-appearance",
-      "title": "外观与白标实时预览",
-      "url": "/wp-admin/network/settings.php?page=wpmud-settings&tab=appearance",
-      "wait_for": "[data-wpmud-mini-admin]",
-      "full_page": true
-    },
-    {
-      "id": "07-settings-widgets",
-      "title": "挂件拼装与版本预设",
-      "url": "/wp-admin/network/settings.php?page=wpmud-settings&tab=widgets",
-      "wait_for": "[data-wpmud-sortable='network']",
-      "full_page": true
+      "name": "settings-widgets",
+      "title": "挂件自由拼装与版本预设组合",
+      "caption": "默认提供文派多站点开源预设与全量挂件自由拼装排序；连接 weixiaoduo.com 账号后可进一步解锁薇晓朵站群商业版本预设。",
+      "do": [
+        {
+          "click": "a[href*=\"tab=widgets\"]"
+        },
+        {
+          "waitFor": "[data-wpmud-sortable=\"network\"]",
+          "timeout": 10000
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": ".wpmud-set-card:nth-of-type(1) .wpmud-preset-grid",
+          "label": "文派多站点开源预设：默认可用，按已装组件自动推荐"
+        },
+        {
+          "n": 2,
+          "sel": ".wpmud-set-card:nth-of-type(2) .wpmud-preset-grid",
+          "label": "薇晓朵站群商业预设：连接 weixiaoduo.com 账号后解锁"
+        },
+        {
+          "n": 3,
+          "sel": ".wpmud-composer-cols",
+          "label": "网络与子站挂件自由勾选与上下排序，关闭挂件零查询零渲染"
+        }
+      ]
     }
   ]
 }
