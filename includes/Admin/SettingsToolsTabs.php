@@ -239,7 +239,7 @@ final class SettingsToolsTabs {
 					\Wenpai_Admin_UI::card_close();
 				}
 				if ( method_exists( '\\Wenpai_Admin_UI', 'partner_plugins_html' ) ) {
-					echo \Wenpai_Admin_UI::partner_plugins_html( array( 'current_slug' => SuiteIntegration::SLUG, 'title' => __( '配套运维通知服务', 'wp-multisite-dashboard' ), 'only' => array( 'feimail-smtp' ), 'whitelabel' => false, 'synergies' => array( 'feimail-smtp' => __( '承接多站点新站开通、管理员通知与异常告警事务发信。', 'wp-multisite-dashboard' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo \Wenpai_Admin_UI::partner_plugins_html( array( 'current_slug' => SuiteIntegration::SLUG, 'title' => __( '配套运维通知服务', 'wp-multisite-dashboard' ), 'sub' => __( '按需接入事务邮件服务，保障全网告警与开站通知稳定送达。', 'wp-multisite-dashboard' ), 'only' => array( 'feimail-smtp' ), 'whitelabel' => false, 'synergies' => array( 'feimail-smtp' => __( '承接多站点新站开通、管理员通知与异常告警事务发信。', 'wp-multisite-dashboard' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 			}
 		}
