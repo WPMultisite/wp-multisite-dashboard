@@ -278,9 +278,16 @@ final class AccountGate {
 			);
 		}
 
+		$terminology = new BrandTerminology( $this );
+		$ctx         = $terminology->get_context();
+
 		return array(
 			'whitelabel_active' => false,
-			'brand_name'        => __( '文派多站点', 'wp-multisite-dashboard' ),
+			'edition'           => (string) ( $ctx['edition'] ?? 'open_source' ),
+			'commercial'        => ! empty( $ctx['commercial'] ),
+			'brand_name'        => (string) ( $ctx['brand_name'] ?? __( '文派多站点', 'wp-multisite-dashboard' ) ),
+			'suite_term'        => (string) ( $ctx['suite_term'] ?? __( '多站点', 'wp-multisite-dashboard' ) ),
+			'commerce_term'     => (string) ( $ctx['commerce_term'] ?? __( '多店铺', 'wp-multisite-dashboard' ) ),
 			'logo_url'          => '',
 			'accent_color'      => '',
 			'footer_text'       => '',

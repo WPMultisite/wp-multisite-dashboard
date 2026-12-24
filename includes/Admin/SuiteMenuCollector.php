@@ -220,11 +220,13 @@ final class SuiteMenuCollector {
 				}
 				unset( $submenu[ $parent ][ $idx ] );
 				if ( ! isset( $existing[ $slug ] ) ) {
+					$comm_lbl          = \WPMU_Dashboard\Ecosystem\BrandTerminology::commercial_menu_label( $slug );
+					$menu_lbl          = '' !== $comm_lbl ? $comm_lbl : (string) ( $item[0] ?? $slug );
 					$submenu[ $hub ][] = array(
-						(string) ( $item[0] ?? $slug ),
+						$menu_lbl,
 						(string) ( $item[1] ?? 'manage_network_options' ),
 						$slug,
-						(string) ( $item[3] ?? $item[0] ?? $slug ),
+						'' !== $comm_lbl ? $comm_lbl : (string) ( $item[3] ?? $item[0] ?? $slug ),
 					);
 					$existing[ $slug ] = true;
 				}
