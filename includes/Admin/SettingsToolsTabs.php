@@ -122,7 +122,7 @@ final class SettingsToolsTabs {
 
 		$dl_btn     = '<button type="button" class="btn btn-secondary btn-sm" data-wenpai-ecosvc-allowlist data-filename="wenpai-allowlist-wp-multisite-dashboard.txt">' . $dl_svg . esc_html__( '导出防火墙白名单', 'wp-multisite-dashboard' ) . '</button>';
 
-		echo '<div class="wenpai-stack">';
+		echo '<div class="wenpai-stack wenpai-measure-wide">';
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			\Wenpai_Admin_UI::card_open( array(
 				'title' => __( '生态服务', 'wp-multisite-dashboard' ), 'sub' => __( '按需逐项管理外部连接。插件承载的服务须先启用对应插件并完成配置后才可开启，停用时保留本地配置。', 'wp-multisite-dashboard' ),
@@ -207,7 +207,7 @@ final class SettingsToolsTabs {
 		$post_url   = function_exists( 'admin_url' ) ? (string) admin_url( 'admin-post.php' ) : '';
 		$ai_ready   = ! empty( $ai_gate['gateway_configured'] );
 
-		echo '<div class="wenpai-stack">';
+		echo '<div class="wenpai-stack wenpai-measure-wide">';
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			$commercial  = ! $hide_wl && ! empty( $brand['commercial'] );
 			$suite_title = $hide_wl ? __( '多站点套件', 'wp-multisite-dashboard' ) : ( $commercial ? __( '薇晓朵站群套件', 'wp-multisite-dashboard' ) : __( '文派多站点套件', 'wp-multisite-dashboard' ) );
@@ -230,9 +230,17 @@ final class SettingsToolsTabs {
 			\Wenpai_Admin_UI::card_close();
 			echo '</form>';
 			if ( ! $hide_wl ) {
-				\Wenpai_Admin_UI::card_open( array( 'title' => __( '关联生态插件', 'wp-multisite-dashboard' ), 'tile' => false ) );
-				self::render_plugin_group_rows( $eco_list, false, false );
-				\Wenpai_Admin_UI::card_close();
+				$synergies = array( 'wp-china-yes' => __( '解锁全网品牌白标定制、国内加速镜像与统一站点通行证。', 'wp-multisite-dashboard' ), 'wpmind' => __( '配置多模型 AI 网关后，解锁网络仪表盘每日巡检简报。', 'wp-multisite-dashboard' ), 'wpbee' => __( '多站点集中托管、健康巡检与远程运维配对。', 'wp-multisite-dashboard' ), 'wpcaptcha' => __( '为多站点登录、新站注册与表单提供人机校验防护。', 'wp-multisite-dashboard' ) );
+				if ( method_exists( '\\Wenpai_Admin_UI', 'affiliated_plugins' ) ) {
+					\Wenpai_Admin_UI::affiliated_plugins( array( 'current_slug' => SuiteIntegration::SLUG, 'title' => __( '关联生态插件', 'wp-multisite-dashboard' ), 'only' => array_keys( $synergies ), 'whitelabel' => false, 'synergies' => $synergies ) );
+				} else {
+					\Wenpai_Admin_UI::card_open( array( 'title' => __( '关联生态插件', 'wp-multisite-dashboard' ), 'tile' => false ) );
+					self::render_plugin_group_rows( $eco_list, false, false );
+					\Wenpai_Admin_UI::card_close();
+				}
+				if ( method_exists( '\\Wenpai_Admin_UI', 'partner_plugins_html' ) ) {
+					echo \Wenpai_Admin_UI::partner_plugins_html( array( 'current_slug' => SuiteIntegration::SLUG, 'title' => __( '配套运维通知服务', 'wp-multisite-dashboard' ), 'only' => array( 'feimail-smtp' ), 'whitelabel' => false, 'synergies' => array( 'feimail-smtp' => __( '承接多站点新站开通、管理员通知与异常告警事务发信。', 'wp-multisite-dashboard' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				}
 			}
 		}
 		echo '</div>';
@@ -278,7 +286,7 @@ final class SettingsToolsTabs {
 		$rst_n    = function_exists( 'wp_create_nonce' ) ? (string) wp_create_nonce( SettingsPage::RESET_NONCE ) : '';
 		$ref_n    = function_exists( 'wp_create_nonce' ) ? (string) wp_create_nonce( 'wpmud_refresh_snapshot' ) : '';
 
-		echo '<div class="wenpai-stack">';
+		echo '<div class="wenpai-stack wenpai-measure-wide">';
 		if ( ! class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			echo '</div>';
 			return;
@@ -293,12 +301,12 @@ final class SettingsToolsTabs {
 			'sub'   => __( '控制全网统计快照缓存时长，并可按需触发一轮增量统计刷新。', 'wp-multisite-dashboard' ),
 			'tile'  => false,
 		) );
-		?>
-		<div class="field wenpai-field--center">
-			<label class="field-label" for="wpmud-snapshot-ttl"><?php esc_html_e( '快照缓存周期（秒）', 'wp-multisite-dashboard' ); ?><?php echo \Wenpai_Admin_UI::tip_html( __( '建议保持在 900 秒以上，避免多站点后台高频扫库。', 'wp-multisite-dashboard' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
-			<div class="field-ctl"><input id="wpmud-snapshot-ttl" type="number" class="wpmud-num-input" name="snapshot_ttl" min="300" max="86400" value="<?php echo esc_attr( (string) ( $opts['snapshot_ttl'] ?? 900 ) ); ?>" /></div>
-		</div>
-		<?php
+		\Wenpai_Admin_UI::row( array(
+			'icon'         => 'cog',
+			'title'        => __( '快照缓存周期（秒）', 'wp-multisite-dashboard' ),
+			'tip'          => __( '建议保持在 900 秒以上，避免多站点后台高频扫库。', 'wp-multisite-dashboard' ),
+			'control_html' => '<input id="wpmud-snapshot-ttl" type="number" class="wpmud-num-input" name="snapshot_ttl" min="300" max="86400" value="' . esc_attr( (string) ( $opts['snapshot_ttl'] ?? 900 ) ) . '" aria-label="' . esc_attr__( '快照缓存周期（秒）', 'wp-multisite-dashboard' ) . '" />',
+		) );
 		\Wenpai_Admin_UI::row( array(
 			'icon'         => 'tools',
 			'title'        => __( '卸载插件时清理所有配置与快照缓存', 'wp-multisite-dashboard' ),
@@ -337,8 +345,8 @@ final class SettingsToolsTabs {
 			'attrs' => array( 'id' => 'wenpai-tools-import' ),
 		) );
 		echo '<form method="post" action="' . esc_url( $post_url ) . '" enctype="multipart/form-data"><input type="hidden" name="action" value="wpmud_import_settings" /><input type="hidden" name="_wpnonce" value="' . esc_attr( $imp_n ) . '" />';
-		echo '<div class="field wenpai-field--center"><label class="field-label" for="wenpai-tools-import-file">' . esc_html__( '选择配置文件', 'wp-multisite-dashboard' ) . '</label><div class="field-ctl"><input id="wenpai-tools-import-file" type="file" name="wenpai_settings_file" accept=".json,application/json" /></div></div>';
-		echo \Wenpai_Admin_UI::gate_html( array( 'name' => 'wenpai_confirm', 'label' => __( '我已确认使用该备份文件覆盖当前网络设置', 'wp-multisite-dashboard' ), 'text_id' => 'wenpai-tools-import-gate' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		\Wenpai_Admin_UI::row( array( 'class' => 'wpmud-tool-file-row', 'title' => __( '选择配置文件', 'wp-multisite-dashboard' ), 'control_html' => '<input id="wenpai-tools-import-file" class="wpmud-file-input" type="file" name="wenpai_settings_file" accept=".json,application/json" aria-label="' . esc_attr__( '选择配置文件', 'wp-multisite-dashboard' ) . '" />' ) );
+		echo self::confirm_gate_switch_html( 'wenpai-tools-import-gate', __( '我已确认使用该备份文件覆盖当前网络设置', 'wp-multisite-dashboard' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		\Wenpai_Admin_UI::card_foot( array( 'actions' => array( array( 'label' => __( '导入设置', 'wp-multisite-dashboard' ), 'type' => 'submit', 'variant' => 'secondary', 'need_apply' => true, 'attrs' => array( 'aria-describedby' => 'wenpai-tools-import-gate' ) ) ) ) );
 		echo '</form>';
 		\Wenpai_Admin_UI::card_close();
@@ -353,7 +361,7 @@ final class SettingsToolsTabs {
 			'attrs' => array( 'id' => 'wenpai-tools-reset' ),
 		) );
 		echo '<form method="post" action="' . esc_url( $post_url ) . '"><input type="hidden" name="action" value="wpmud_reset_settings" /><input type="hidden" name="_wpnonce" value="' . esc_attr( $rst_n ) . '" />';
-		echo \Wenpai_Admin_UI::gate_html( array( 'name' => 'wenpai_confirm', 'label' => __( '我已确认要把当前网络设置恢复为默认值', 'wp-multisite-dashboard' ), 'text_id' => 'wenpai-tools-reset-gate' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo self::confirm_gate_switch_html( 'wenpai-tools-reset-gate', __( '我已确认要把当前网络设置恢复为默认值', 'wp-multisite-dashboard' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		\Wenpai_Admin_UI::card_foot( array( 'actions' => array( array( 'label' => __( '恢复默认', 'wp-multisite-dashboard' ), 'type' => 'submit', 'variant' => 'danger', 'need_apply' => true, 'attrs' => array( 'aria-describedby' => 'wenpai-tools-reset-gate' ) ) ) ) );
 		echo '</form>';
 		\Wenpai_Admin_UI::card_close();
@@ -376,5 +384,9 @@ final class SettingsToolsTabs {
 			'control_html' => \Wenpai_Admin_UI::copy_button_html( array( 'text' => implode( "\n", $copy_lines ), 'label' => __( '复制环境信息', 'wp-multisite-dashboard' ), 'variant' => 'secondary', 'class' => 'btn-sm' ) ),
 		) );
 		echo '</div>';
+	}
+
+	private static function confirm_gate_switch_html( string $text_id, string $label ): string {
+		return '<div class="wenpai-gate wpmud-gate-switch"><label class="wpmud-gate-label"><span class="wenpai-switch"><input type="checkbox" role="switch" name="wenpai_confirm" value="1" class="wenpai-switch__input" aria-labelledby="' . esc_attr( $text_id ) . '" /><span class="wenpai-switch__track" aria-hidden="true"></span></span><span id="' . esc_attr( $text_id ) . '">' . esc_html( $label ) . '</span></label></div>';
 	}
 }
