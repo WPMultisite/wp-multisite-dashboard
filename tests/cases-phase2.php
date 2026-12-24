@@ -380,4 +380,9 @@ function wpmud_test_phase2_whitelabel_charts_and_surfaces( callable $assert ): v
 	$ops_preset = \WPMU_Dashboard\Widgets\WidgetCatalog::built_in_presets( array(), array() )['ops']['network_widgets'] ?? array();
 	$assert( ! in_array( 'server_environment', $ops_preset, true ) && ! in_array( 'storage_quota_overview', $ops_preset, true ), 'Default ops preset omits server_environment and storage_quota_overview already in KPI envbar' );
 	$assert( '' !== \WPMU_Dashboard\Icons\GutenbergIcons::svg( 'shield', 16 ), 'GutenbergIcons provides shield outline icon for wpmultisite-core widget' );
+	$st_css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/settings-page.css' );
+	$assert( false !== strpos( $st_css, '.wpmud-row-input' ) && false !== strpos( $st_css, '.wpmud-gate-switch' ) && false !== strpos( $st_css, '.wpmud-tool-file-row' ), 'R3Audit: settings-page.css defines right-aligned row inputs, file row, and capsule gate switch' );
+	$tabs_src = (string) file_get_contents( dirname( __DIR__ ) . '/includes/Admin/SettingsTabs.php' );
+	$tools_src = (string) file_get_contents( dirname( __DIR__ ) . '/includes/Admin/SettingsToolsTabs.php' );
+	$assert( false !== strpos( $tabs_src, 'wenpai-measure-wide' ) && false !== strpos( $tabs_src, 'wpmud-row-input' ) && false !== strpos( $tools_src, 'wenpai-measure-wide' ) && false !== strpos( $tools_src, 'affiliated_plugins' ) && false !== strpos( $tools_src, 'wpmud-gate-switch' ), 'R3Audit: dashboard tabs adopt wenpai-measure-wide, right-aligned inputs, capsule gates, and v0.18.3 affiliated_plugins' );
 }

@@ -123,7 +123,7 @@ final class SettingsTabs {
 
 	private function open_form( string $tab ): void {
 		$action = function_exists( 'admin_url' ) ? (string) admin_url( 'admin-post.php' ) : '';
-		echo '<form method="post" action="' . esc_url( $action ) . '" class="wenpai-stack">';
+		echo '<form method="post" action="' . esc_url( $action ) . '" class="wenpai-stack wenpai-measure-wide">';
 		echo '<input type="hidden" name="action" value="wpmud_save_settings" />';
 		echo '<input type="hidden" name="wpmud_tab" value="' . esc_attr( $tab ) . '" />';
 		if ( function_exists( 'wp_nonce_field' ) ) {
@@ -146,7 +146,7 @@ final class SettingsTabs {
 		$companions = EcosystemServices::companion_plugins();
 		$wpcy_inst  = isset( $companions['wp-china-yes'] ) && 'installed' === $companions['wp-china-yes']['status'];
 
-		echo '<div class="wenpai-stack">';
+		echo '<div class="wenpai-stack wenpai-measure-wide">';
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) && method_exists( '\\Wenpai_Admin_UI', 'stat_hub' ) ) {
 			\Wenpai_Admin_UI::stat_hub( array( 'stats' => array(
 				array( 'label' => __( '全网站点', 'wp-multisite-dashboard' ), 'value' => (string) (int) ( $kpi['total_sites'] ?? 0 ) ),
@@ -359,11 +359,20 @@ final class SettingsTabs {
 			<div class="field wenpai-field--center"><label class="field-label" for="wpmud-ann-title"><?php esc_html_e( '公告标题', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><input id="wpmud-ann-title" type="text" name="announcement[title]" value="<?php echo esc_attr( (string) ( $ann['title'] ?? '' ) ); ?>" placeholder="<?php esc_attr_e( '例如：本周五凌晨系统例行维护通知', 'wp-multisite-dashboard' ); ?>" /></div></div>
 			<div class="field"><label class="field-label" for="wpmud-ann-body"><?php esc_html_e( '公告正文', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><textarea id="wpmud-ann-body" name="announcement[body]" rows="3"><?php echo esc_textarea( (string) ( $ann['body'] ?? '' ) ); ?></textarea></div></div>
 		</div>
-		<div class="field wenpai-field--center"><label class="field-label" for="wpmud-ct-name"><?php esc_html_e( '专属顾问 / 服务团队', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><input id="wpmud-ct-name" type="text" name="contact_info[name]" value="<?php echo esc_attr( (string) ( $contact['name'] ?? '' ) ); ?>" /></div></div>
-		<div class="field wenpai-field--center"><label class="field-label" for="wpmud-ct-email"><?php esc_html_e( '支持邮箱', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><input id="wpmud-ct-email" type="email" name="contact_info[email]" value="<?php echo esc_attr( (string) ( $contact['email'] ?? '' ) ); ?>" /></div></div>
-		<div class="field wenpai-field--center"><label class="field-label" for="wpmud-ct-phone"><?php esc_html_e( '联系电话', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><input id="wpmud-ct-phone" type="text" name="contact_info[phone]" value="<?php echo esc_attr( (string) ( $contact['phone'] ?? '' ) ); ?>" /></div></div>
-		<div class="field wenpai-field--center"><label class="field-label" for="wpmud-ct-wechat"><?php esc_html_e( '微信联系', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><input id="wpmud-ct-wechat" type="text" name="contact_info[wechat]" value="<?php echo esc_attr( (string) ( $contact['wechat'] ?? '' ) ); ?>" /></div></div>
 		<?php
+		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
+			foreach ( array(
+				array( 'wpmud-ct-name', 'text', 'name', __( '专属顾问 / 服务团队', 'wp-multisite-dashboard' ) ),
+				array( 'wpmud-ct-email', 'email', 'email', __( '支持邮箱', 'wp-multisite-dashboard' ) ),
+				array( 'wpmud-ct-phone', 'text', 'phone', __( '联系电话', 'wp-multisite-dashboard' ) ),
+				array( 'wpmud-ct-wechat', 'text', 'wechat', __( '微信联系', 'wp-multisite-dashboard' ) ),
+			) as $cf ) {
+				\Wenpai_Admin_UI::row( array(
+					'title'        => $cf[3],
+					'control_html' => '<input id="' . esc_attr( $cf[0] ) . '" class="wpmud-row-input" type="' . esc_attr( $cf[1] ) . '" name="contact_info[' . esc_attr( $cf[2] ) . ']" value="' . esc_attr( (string) ( $contact[ $cf[2] ] ?? '' ) ) . '" aria-label="' . esc_attr( $cf[3] ) . '" />',
+				) );
+			}
+		}
 		self::primary_save_foot();
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) { \Wenpai_Admin_UI::card_close(); }
 		echo '</form>';

@@ -346,7 +346,7 @@ final class SettingsPage {
 			if ( ! $hide_wl ) {
 				$faq[] = array( 'title' => __( '为何薇晓朵站群预设显示未解锁？', 'wp-multisite-dashboard' ), 'body' => __( '默认提供文派多站点开源预设与全部挂件自由拼装；连接薇晓朵账号后可解锁薇晓朵站群预设。', 'wp-multisite-dashboard' ) );
 			}
-			echo '<div class="wenpai-stack">';
+			echo '<div class="wenpai-stack wenpai-measure-wide">';
 			\Wenpai_Admin_UI::help_page( array(
 				'whitelabel'  => $hide_wl,
 				'quick_links' => array(
