@@ -1357,7 +1357,7 @@ msgstr "文派开源官方新闻和更新"
 
 #: templates/admin-modals.php:299
 msgid "WP TEA"
-msgstr "文派茶馆（WP TEA）"
+msgstr "文派茶馆"
 
 #: templates/admin-modals.php:304
 msgid "WordPress China community news and insights"

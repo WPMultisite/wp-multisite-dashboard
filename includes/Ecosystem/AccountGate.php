@@ -226,7 +226,7 @@ final class AccountGate {
 				return array( 'preset_id' => 'multicity', 'reason' => __( '当前网络站点规模较大，推荐使用多城市与区域分站版布局。', 'wp-multisite-dashboard' ), 'tier' => 'weixiaoduo' );
 			}
 			if ( in_array( 'enterprise', $allowed, true ) ) {
-				return array( 'preset_id' => 'enterprise', 'reason' => __( '已连接 Weixiaoduo.com 账号，推荐使用企业站群版工作台组合。', 'wp-multisite-dashboard' ), 'tier' => 'weixiaoduo' );
+				return array( 'preset_id' => 'enterprise', 'reason' => __( '已连接薇晓朵账号，推荐使用企业站群版工作台组合。', 'wp-multisite-dashboard' ), 'tier' => 'weixiaoduo' );
 			}
 		}
 		if ( $has_ops ) {

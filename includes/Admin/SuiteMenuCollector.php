@@ -111,7 +111,7 @@ final class SuiteMenuCollector {
 	 */
 	public static function register_hub_menu( array $brand, callable $callback ): string {
 		$label = __( '主控', 'wp-multisite-dashboard' );
-		$title = ! empty( $brand['whitelabel_active'] )
+		$title = ! empty( $brand['brand_name'] )
 			? (string) $brand['brand_name']
 			: __( '文派多站点', 'wp-multisite-dashboard' );
 
@@ -248,11 +248,13 @@ final class SuiteMenuCollector {
 				}
 				unset( $menu[ $pos ] );
 				if ( ! isset( $existing[ $slug ] ) ) {
+					$comm_lbl          = \WPMU_Dashboard\Ecosystem\BrandTerminology::commercial_menu_label( $slug );
+					$menu_lbl          = '' !== $comm_lbl ? $comm_lbl : (string) ( $item[0] ?? $slug );
 					$submenu[ $hub ][] = array(
-						(string) ( $item[0] ?? $slug ),
+						$menu_lbl,
 						(string) ( $item[1] ?? 'manage_network_options' ),
 						$slug,
-						(string) ( $item[3] ?? $item[0] ?? $slug ),
+						'' !== $comm_lbl ? $comm_lbl : (string) ( $item[3] ?? $item[0] ?? $slug ),
 					);
 					$existing[ $slug ] = true;
 				}

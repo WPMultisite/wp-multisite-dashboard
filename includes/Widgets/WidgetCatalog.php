@@ -30,7 +30,7 @@ final class WidgetCatalog {
 	public static function built_in_presets( array $allowed_commercial, array $account ): array {
 		$lock_msg = ! empty( $account['connected'] )
 			? __( '当前账号未开放此预设', 'wp-multisite-dashboard' )
-			: __( '需连接 Weixiaoduo.com 账号', 'wp-multisite-dashboard' );
+			: __( '需连接薇晓朵账号', 'wp-multisite-dashboard' );
 
 		return array(
 			'standard'   => array(
@@ -50,7 +50,7 @@ final class WidgetCatalog {
 				'name'            => __( '运维增强版', 'wp-multisite-dashboard' ),
 				'group_label'     => __( '文派多站点', 'wp-multisite-dashboard' ),
 				'description'     => __( '强化异常站点告警、运行环境、运维待办与生态服务诊断，面向多站点运维团队。', 'wp-multisite-dashboard' ),
-				'network_widgets' => array( 'kpi_strip', 'health_ring_anomalies', 'network_activity_chart', 'site_launchpad', 'network_todo', 'server_environment', 'storage_quota_overview', 'recent_jobs', 'ecosystem_status' ),
+				'network_widgets' => array( 'kpi_strip', 'health_ring_anomalies', 'network_activity_chart', 'site_launchpad', 'network_todo', 'recent_jobs', 'ecosystem_status' ),
 				'subsite_widgets' => array( 'store_kpi_strip', 'pending_queue', 'quick_shortcuts', 'hq_notice_support' ),
 				'unlocked'        => true,
 				'lock_reason'     => '',
@@ -134,7 +134,7 @@ final class WidgetCatalog {
 				'id'          => 'ai_daily_brief',
 				'scope'       => 'network',
 				'title'       => __( '每日巡检简报', 'wp-multisite-dashboard' ),
-				'description' => __( '连接文派心思或 WordPress AI Client 自动汇总全网异常与建议。', 'wp-multisite-dashboard' ),
+				'description' => __( '连接文派心思或 WordPress AI 连接器，自动汇总全网异常与建议。', 'wp-multisite-dashboard' ),
 				'category'    => 'intelligence',
 				'span'        => 'narrow',
 			),

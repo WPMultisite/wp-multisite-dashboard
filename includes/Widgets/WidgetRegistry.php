@@ -211,8 +211,8 @@ final class WidgetRegistry {
 				'allowed' => false,
 				'code'    => $account['connected'] ? 'wpmud_edition_not_allowed' : 'wpmud_account_required',
 				'message' => $account['connected']
-					? __( '当前账号版本尚未开放该站群预设。', 'wp-multisite-dashboard' )
-					: __( 'Weixiaoduo 站群预设仅在连接 Weixiaoduo.com 账号后可选。', 'wp-multisite-dashboard' ),
+					? __( '当前账号版本尚未开放该薇晓朵站群预设。', 'wp-multisite-dashboard' )
+					: __( '薇晓朵站群预设仅在连接薇晓朵账号后可选。', 'wp-multisite-dashboard' ),
 			);
 		}
 		return array( 'allowed' => true, 'code' => 'ok', 'message' => '' );

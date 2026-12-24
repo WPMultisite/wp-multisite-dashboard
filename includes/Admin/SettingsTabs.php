@@ -63,7 +63,8 @@ final class SettingsTabs {
 		} elseif ( 'workspace' === $tab ) {
 			$this->render_workspace_tab( $opts );
 		} elseif ( 'services' === $tab ) {
-			SettingsToolsTabs::render_services_tab( $this->suite, $opts );
+			$brand = $this->account_gate->get_brand_identity();
+			SettingsToolsTabs::render_services_tab( $this->suite, $opts, ! empty( $brand['hide_vendor_links'] ) );
 		} elseif ( 'plugins' === $tab ) {
 			SettingsToolsTabs::render_plugins_tab( $this->suite, $this->account_gate, $opts );
 		} else {
@@ -164,7 +165,7 @@ final class SettingsTabs {
 			) );
 			\Wenpai_Admin_UI::row( array(
 				'icon'         => 'layout',
-				'title'        => __( '全局统一顶栏与侧边栏外观', 'wp-multisite-dashboard' ),
+				'title'        => __( '现代顶栏与侧栏外观', 'wp-multisite-dashboard' ),
 				'tip'          => __( '在全部后台页面应用统一顶栏与侧栏行距，第三方插件内容区自动旁路保持原样；任一用户可在个人资料单独退回原生外观。', 'wp-multisite-dashboard' ),
 				'control_html' => self::switch_control( 'wpmud-skin-enabled', 'skin_enabled', ! empty( $opts['skin_enabled'] ) ),
 			) );
@@ -194,7 +195,7 @@ final class SettingsTabs {
 			<div id="wpmud-wl-fields"<?php echo $wl_on ? '' : ' hidden'; ?>>
 				<div class="field wenpai-field--center"><label class="field-label" for="wpmud-wl-brand"><?php esc_html_e( '自定义品牌名称', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><input id="wpmud-wl-brand" type="text" name="whitelabel[brand_name]" value="<?php echo esc_attr( (string) ( $wl['brand_name'] ?? '' ) ); ?>" placeholder="<?php esc_attr_e( '例如：星云多站点平台', 'wp-multisite-dashboard' ); ?>" /></div></div>
 				<div class="field wenpai-field--center"><label class="field-label" for="wpmud-wl-accent"><?php esc_html_e( '自定义品牌主色', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><input id="wpmud-wl-accent" type="text" name="whitelabel[accent_color]" value="<?php echo esc_attr( (string) ( $wl['accent_color'] ?? '' ) ); ?>" placeholder="#3858e9" /></div></div>
-				<div class="field wenpai-field--center"><label class="field-label" for="wpmud-wl-logo"><?php esc_html_e( '品牌标志图片地址', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><input id="wpmud-wl-logo" type="url" name="whitelabel[logo_url]" value="<?php echo esc_attr( (string) ( $wl['logo_url'] ?? '' ) ); ?>" placeholder="https://example.com/logo.png" /></div></div>
+				<div class="field wenpai-field--center"><label class="field-label" for="wpmud-wl-logo"><?php esc_html_e( '品牌标志图片地址', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><input id="wpmud-wl-logo" type="url" name="whitelabel[logo_url]" value="<?php echo esc_attr( (string) ( $wl['logo_url'] ?? '' ) ); ?>" placeholder="https://wpmultisite.com/logo.png" /></div></div>
 				<div class="field wenpai-field--center"><label class="field-label" for="wpmud-wl-footer"><?php esc_html_e( '后台页脚品牌文字', 'wp-multisite-dashboard' ); ?></label><div class="field-ctl"><input id="wpmud-wl-footer" type="text" name="whitelabel[footer_text]" value="<?php echo esc_attr( (string) ( $wl['footer_text'] ?? '' ) ); ?>" placeholder="<?php esc_attr_e( '由企业数字化中心维护', 'wp-multisite-dashboard' ); ?>" /></div></div>
 			</div>
 			<?php
@@ -237,6 +238,8 @@ final class SettingsTabs {
 		$presets     = $this->registry->get_presets();
 		$active_id   = $this->registry->get_active_preset_id();
 		$account     = $this->account_gate->get_wxd_account_status();
+		$brand       = $this->account_gate->get_brand_identity();
+		$hide_wl     = ! empty( $brand['hide_vendor_links'] );
 		$suite_match = $this->account_gate->detect_suite_edition();
 		$net_all     = $this->registry->get_widgets( 'network' );
 		$sub_all     = $this->registry->get_widgets( 'subsite' );
@@ -260,13 +263,13 @@ final class SettingsTabs {
 			}
 		}
 		echo '</div></div>';
-		WeixiaoduoAuthSection::render_row_and_cards( $presets, $active_id, $account, $suite_match );
+		WeixiaoduoAuthSection::render_row_and_cards( $presets, $active_id, $account, $suite_match, $hide_wl );
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) { \Wenpai_Admin_UI::card_close(); }
 
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			$scope_seg = '<div class="wpmud-scope-tabs" role="tablist">'
-				. '<button type="button" class="wpmud-scope-tab on" data-wpmud-scope-tab="network">' . esc_html__( '网络仪表盘', 'wp-multisite-dashboard' ) . '</button>'
-				. '<button type="button" class="wpmud-scope-tab" data-wpmud-scope-tab="subsite">' . esc_html__( '子站工作台', 'wp-multisite-dashboard' ) . '</button>'
+				. '<button type="button" role="tab" aria-selected="true" class="wpmud-scope-tab on" data-wpmud-scope-tab="network">' . esc_html__( '网络仪表盘', 'wp-multisite-dashboard' ) . '</button>'
+				. '<button type="button" role="tab" aria-selected="false" class="wpmud-scope-tab" data-wpmud-scope-tab="subsite">' . esc_html__( '子站工作台', 'wp-multisite-dashboard' ) . '</button>'
 				. '</div>';
 			\Wenpai_Admin_UI::card_open( array(
 				'title'             => __( '启用挂件与显示顺序', 'wp-multisite-dashboard' ),
@@ -283,7 +286,7 @@ final class SettingsTabs {
 		self::primary_save_foot();
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) { \Wenpai_Admin_UI::card_close(); }
 		echo '</form>';
-		WeixiaoduoAuthSection::render_hidden_forms();
+		if ( ! $hide_wl ) { WeixiaoduoAuthSection::render_hidden_forms(); }
 	}
 
 	private function render_widget_rows( array $all, array $enabled, string $input_name ): void {
@@ -293,7 +296,7 @@ final class SettingsTabs {
 		foreach ( $ordered as $id => $w ) {
 			$checked = in_array( $id, $enabled, true );
 			$tip     = class_exists( '\\Wenpai_Admin_UI', false ) ? \Wenpai_Admin_UI::tip_html( (string) $w['description'] ) : '';
-			$sw      = '<span class="wenpai-switch"><input type="checkbox" role="switch" class="wenpai-switch__input" name="' . esc_attr( $input_name ) . '" value="' . esc_attr( (string) $id ) . '"' . checked( $checked, true, false ) . '><span class="wenpai-switch__track" aria-hidden="true"></span></span>';
+			$sw      = '<span class="wenpai-switch"><input type="checkbox" role="switch" class="wenpai-switch__input" name="' . esc_attr( $input_name ) . '" value="' . esc_attr( (string) $id ) . '" aria-label="' . esc_attr( (string) $w['title'] ) . '"' . checked( $checked, true, false ) . '><span class="wenpai-switch__track" aria-hidden="true"></span></span>';
 			echo '<li class="wpmud-kit-list-item" data-widget-id="' . esc_attr( (string) $id ) . '">';
 			echo '<div class="wpmud-kit-list-title"><span>' . esc_html( (string) $w['title'] ) . '</span>' . $tip . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<div class="wpmud-kit-list-ctrl"><span class="wpmud-order-btns"><button type="button" class="btn btn-ghost btn-sm" data-wpmud-move="up" aria-label="' . esc_attr__( '上移', 'wp-multisite-dashboard' ) . '">↑</button><button type="button" class="btn btn-ghost btn-sm" data-wpmud-move="down" aria-label="' . esc_attr__( '下移', 'wp-multisite-dashboard' ) . '">↓</button></span>' . $sw . '</div></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -341,8 +344,8 @@ final class SettingsTabs {
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			\Wenpai_Admin_UI::card_close();
 			\Wenpai_Admin_UI::card_open( array(
-				'title' => __( '总部公告与专属支持', 'wp-multisite-dashboard' ),
-				'sub'   => __( '配置后会统一展示在子站工作台的「总部通知与服务支持」卡片中。', 'wp-multisite-dashboard' ),
+				'title' => __( '总部公告与专属顾问', 'wp-multisite-dashboard' ),
+				'sub'   => __( '配置后会统一展示在子站工作台的「总部公告与专属顾问」卡片中。', 'wp-multisite-dashboard' ),
 				'tile'  => false,
 			) );
 			\Wenpai_Admin_UI::row( array(

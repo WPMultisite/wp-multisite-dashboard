@@ -46,7 +46,7 @@ if ( version_compare( PHP_VERSION, WP_MSD_MIN_PHP, '<' ) ) {
 			echo esc_html(
 				sprintf(
 					/* translators: %s: minimum PHP version */
-					__( 'WP Multisite Dashboard requires PHP %s or higher.', 'wp-multisite-dashboard' ),
+					__( '文派多站点仪表盘需要 PHP %s 或更高版本。', 'wp-multisite-dashboard' ),
 					WP_MSD_MIN_PHP
 				)
 			);
@@ -92,7 +92,7 @@ function wp_msd_activate(): void {
 			deactivate_plugins( plugin_basename( WP_MSD_PLUGIN_FILE ) );
 		}
 		wp_die(
-			esc_html__( 'WP Multisite Dashboard requires WordPress Multisite to be enabled.', 'wp-multisite-dashboard' )
+			esc_html__( '文派多站点仪表盘需要在 WordPress 多站点模式下运行。', 'wp-multisite-dashboard' )
 		);
 	}
 

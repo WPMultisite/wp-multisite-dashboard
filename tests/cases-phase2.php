@@ -322,7 +322,7 @@ function wpmud_test_phase2_whitelabel_charts_and_surfaces( callable $assert ): v
 	$assert(
 		false !== strpos( $eco_wl, '多站点核心桥接' )
 		&& false !== strpos( $eco_wl, '多站点域名绑定' )
-		&& false !== strpos( $eco_wl, '站群远程运维连接器' )
+		&& false !== strpos( $eco_wl, '多站点远程运维连接器' )
 		&& false === strpos( $eco_wl, '文派' ),
 		'Ecosystem status card neutralizes all 5 labels under white-label mode'
 	);
@@ -368,4 +368,16 @@ function wpmud_test_phase2_whitelabel_charts_and_surfaces( callable $assert ): v
 	Plugin::reset();
 	$p = Plugin::instance();
 	$assert( $p->widget_registry() instanceof WidgetRegistry && $p->settings_page() instanceof SettingsPage, 'Plugin wires Phase 2 services cleanly' );
+
+	// UI/UX, copy, white-label, and CSS polish regressions.
+	$sw_css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/switcher.css' );
+	$assert( false === strpos( $sw_css, '--wenpai-surface)' ) && false === strpos( $sw_css, '--wenpai-border' ) && false !== strpos( $sw_css, '--wenpai-card' ) && false !== strpos( $sw_css, '.wpmud-drawer-close' ) && false !== strpos( $sw_css, 'overscroll-behavior: contain' ), 'switcher.css uses valid wenpai tokens, standalone drawer classes, and scroll containment' );
+	$jobs_html = \WPMU_Dashboard\Widgets\NetworkExtraWidgets::render_recent_jobs_body( array( array( 'label' => '测试任务', 'status' => 'completed', 'processed' => 3 ), array( 'label' => '失败任务', 'status' => 'failed', 'processed' => 1 ) ) );
+	$assert( false !== strpos( $jobs_html, '已完成' ) && false !== strpos( $jobs_html, '失败' ) && false !== strpos( $jobs_html, 'is-ok' ) && false !== strpos( $jobs_html, 'is-bad' ), 'Recent jobs widget renders localized Chinese statuses and matching state pills' );
+	ob_start();
+	\WPMU_Dashboard\Admin\WeixiaoduoAuthSection::render_row_and_cards( array(), 'ops', array( 'connected' => false ), array(), true );
+	$assert( '' === trim( (string) ob_get_clean() ), 'WeixiaoduoAuthSection renders nothing under enterprise white-label mode' );
+	$ops_preset = \WPMU_Dashboard\Widgets\WidgetCatalog::built_in_presets( array(), array() )['ops']['network_widgets'] ?? array();
+	$assert( ! in_array( 'server_environment', $ops_preset, true ) && ! in_array( 'storage_quota_overview', $ops_preset, true ), 'Default ops preset omits server_environment and storage_quota_overview already in KPI envbar' );
+	$assert( '' !== \WPMU_Dashboard\Icons\GutenbergIcons::svg( 'shield', 16 ), 'GutenbergIcons provides shield outline icon for wpmultisite-core widget' );
 }

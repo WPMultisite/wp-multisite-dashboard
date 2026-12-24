@@ -108,7 +108,7 @@ final class SettingsToolsTabs {
 	/**
 	 * Tab 4: ARCH-STD-2026-12 v1.2 per-service governance panel (zero 3-tier presets, 4-state WP carrier loop).
 	 */
-	public static function render_services_tab( SuiteIntegration $suite, array $opts ): void {
+	public static function render_services_tab( SuiteIntegration $suite, array $opts, bool $hide_wl = false ): void {
 		$items      = EcosystemServices::build_panel_services( $suite );
 		$allow_txt  = EcosystemServices::format_allowlist_text( $suite );
 		$offline    = EcosystemServices::is_offline_mode_forced();
@@ -150,7 +150,7 @@ final class SettingsToolsTabs {
 			echo '<td class="num"><div class="wenpai-ecosvc-ctl">';
 			if ( 'missing' === $state ) {
 				echo SettingsTabs::pill_badge( __( '未安装', 'wp-multisite-dashboard' ), 'mute' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				if ( '' !== (string) $it['carrier_url'] ) {
+				if ( ! $hide_wl && '' !== (string) $it['carrier_url'] ) {
 					echo WeixiaoduoAuthSection::external_link_html( (string) $it['carrier_url'], __( '安装', 'wp-multisite-dashboard' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 			} elseif ( 'installed' === $state ) {
@@ -209,45 +209,31 @@ final class SettingsToolsTabs {
 
 		echo '<div class="wenpai-stack">';
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
-			// 1. WPMultisite Core & Suite plugins.
-			\Wenpai_Admin_UI::card_open( array(
-				'title' => __( '文派多站点套件', 'wp-multisite-dashboard' ),
-				'sub'   => __( '与多站点核心、域名绑定、蓝图、跨站同步及多站点电商模块自动协同。', 'wp-multisite-dashboard' ),
-				'tile'  => false,
-			) );
-			self::render_plugin_group_rows( $suite_list, $hide_wl );
+			$commercial  = ! $hide_wl && ! empty( $brand['commercial'] );
+			$suite_title = $hide_wl ? __( '多站点套件', 'wp-multisite-dashboard' ) : ( $commercial ? __( '薇晓朵站群套件', 'wp-multisite-dashboard' ) : __( '文派多站点套件', 'wp-multisite-dashboard' ) );
+			\Wenpai_Admin_UI::card_open( array( 'title' => $suite_title, 'sub' => __( '与多站点核心、域名绑定、蓝图、跨站同步及多站点电商模块自动协同。', 'wp-multisite-dashboard' ), 'tile' => false ) );
+			self::render_plugin_group_rows( $suite_list, $hide_wl, $commercial );
 			\Wenpai_Admin_UI::card_close();
-
-			// 2. AI Daily Brief (strictly requires an actually configured AI gateway).
-			echo '<form method="post" action="' . esc_url( $post_url ) . '">';
-			echo '<input type="hidden" name="action" value="wpmud_save_settings" /><input type="hidden" name="wpmud_tab" value="plugins" />';
+			echo '<form method="post" action="' . esc_url( $post_url ) . '"><input type="hidden" name="action" value="wpmud_save_settings" /><input type="hidden" name="wpmud_tab" value="plugins" />';
 			if ( function_exists( 'wp_nonce_field' ) ) { wp_nonce_field( SettingsPage::NONCE_ACTION ); }
-			\Wenpai_Admin_UI::card_open( array(
-				'title' => __( '智能巡检简报', 'wp-multisite-dashboard' ),
-				'sub'   => $ai_ready
-					? sprintf( __( '已检测到可用 AI 网关（%s），开启后在网络仪表盘生成每日巡检摘要。', 'wp-multisite-dashboard' ), (string) $ai_gate['provider_name'] )
-					: __( '需先启用文派心思并配置模型网关，或在 WordPress 中配置 AI 连接器后才可开启。', 'wp-multisite-dashboard' ),
-				'tile'  => false,
-			) );
-			\Wenpai_Admin_UI::row( array(
-				'icon'         => 'wpmind',
-				'title'        => __( '网络仪表盘每日巡检简报', 'wp-multisite-dashboard' ),
-				'pill'         => $ai_ready ? array( 'text' => __( '已就绪', 'wp-multisite-dashboard' ), 'state' => 'ok' ) : array( 'text' => __( '未配置', 'wp-multisite-dashboard' ), 'state' => 'mute' ),
-				'control_html' => SettingsTabs::switch_control( 'wpmud-ai-brief', 'ai_brief_enabled', $ai_ready && ! empty( $opts['ai_brief_enabled'] ), ! $ai_ready ),
-			) );
+			$ai_sub = $ai_ready ? sprintf( __( '已检测到可用 AI 网关（%s），开启后在网络仪表盘生成每日巡检摘要。', 'wp-multisite-dashboard' ), (string) $ai_gate['provider_name'] ) : ( $hide_wl ? __( '配置可用的 AI 模型网关后才可开启每日巡检简报。', 'wp-multisite-dashboard' ) : __( '需先启用文派心思并配置模型网关，或在 WordPress 中配置 AI 连接器后才可开启。', 'wp-multisite-dashboard' ) );
+			\Wenpai_Admin_UI::card_open( array( 'title' => __( '智能巡检简报', 'wp-multisite-dashboard' ), 'sub' => $ai_sub, 'tile' => false ) );
+			$ai_row = array( 'icon' => 'wpmind', 'title' => __( '网络仪表盘每日巡检简报', 'wp-multisite-dashboard' ) );
 			if ( $ai_ready ) {
-				SettingsTabs::primary_save_foot();
+				$ai_row['control_html'] = SettingsTabs::switch_control( 'wpmud-ai-brief', 'ai_brief_enabled', ! empty( $opts['ai_brief_enabled'] ) );
+			} else {
+				$ai_row['pill'] = array( 'text' => __( '未配置', 'wp-multisite-dashboard' ), 'state' => 'mute' );
+				if ( ! empty( $ai_gate['wpmind_active'] ) && function_exists( 'network_admin_url' ) ) { $ai_row['control_html'] = '<a class="btn btn-secondary btn-sm" href="' . esc_url( (string) network_admin_url( 'settings.php?page=wpmind-network' ) ) . '">' . esc_html__( '打开设置', 'wp-multisite-dashboard' ) . '</a>'; }
 			}
+			\Wenpai_Admin_UI::row( $ai_row );
+			if ( $ai_ready ) { SettingsTabs::primary_save_foot(); }
 			\Wenpai_Admin_UI::card_close();
 			echo '</form>';
-
-			// 3. Genuinely linked WenPai ecosystem companion plugins (self-explanatory title, zero hype copy).
-			\Wenpai_Admin_UI::card_open( array(
-				'title' => __( '关联生态插件', 'wp-multisite-dashboard' ),
-				'tile'  => false,
-			) );
-			self::render_plugin_group_rows( $eco_list, $hide_wl );
-			\Wenpai_Admin_UI::card_close();
+			if ( ! $hide_wl ) {
+				\Wenpai_Admin_UI::card_open( array( 'title' => __( '关联生态插件', 'wp-multisite-dashboard' ), 'tile' => false ) );
+				self::render_plugin_group_rows( $eco_list, false, false );
+				\Wenpai_Admin_UI::card_close();
+			}
 		}
 		echo '</div>';
 	}
@@ -258,11 +244,14 @@ final class SettingsToolsTabs {
 	 * @param array<string, array<string, string>> $items   Plugin list.
 	 * @param bool                                 $hide_wl Whether white-label hides vendor links.
 	 */
-	private static function render_plugin_group_rows( array $items, bool $hide_wl ): void {
+	private static function render_plugin_group_rows( array $items, bool $hide_wl, bool $commercial = false ): void {
+		$suite_pages = array( 'wpmultisite-core' => 'wpmultisite-core', 'wp-domain-mapping' => 'domain-mapping', 'wpmultisite-provision' => 'wpmultisite-provision', 'wpmultisite-sync' => 'wpmultisite-sync', 'wpmultisite-commerce' => 'wpmultisite-commerce' );
+		$eco_pages   = array( 'wp-china-yes' => 'wp-china-yes', 'wpmind' => 'wpmind-network', 'wpbee' => 'wpbee-network', 'wpcaptcha' => 'wpcaptcha-network', 'feimail-smtp' => 'feimail-smtp-network' );
 		foreach ( $items as $slug => $item ) {
 			if ( 'active' === $item['status'] ) {
 				$pill = array( 'text' => __( '已启用', 'wp-multisite-dashboard' ), 'state' => 'ok' );
-				$ctl  = '';
+				$murl = isset( $suite_pages[ $slug ] ) ? SuiteMenuCollector::network_page_url( $suite_pages[ $slug ] ) : ( isset( $eco_pages[ $slug ] ) && function_exists( 'network_admin_url' ) ? (string) network_admin_url( 'settings.php?page=' . $eco_pages[ $slug ] ) : '' );
+				$ctl  = '' !== $murl ? '<a class="btn btn-ghost btn-sm" href="' . esc_url( $murl ) . '">' . esc_html__( '打开设置', 'wp-multisite-dashboard' ) . '</a>' : '';
 			} elseif ( 'installed' === $item['status'] ) {
 				$pill = array( 'text' => __( '已安装', 'wp-multisite-dashboard' ), 'state' => 'mute' );
 				$ctl  = self::activate_companion_form_html( $slug, 'plugins', __( '启用', 'wp-multisite-dashboard' ) );
@@ -270,17 +259,9 @@ final class SettingsToolsTabs {
 				$pill = array( 'text' => __( '未安装', 'wp-multisite-dashboard' ), 'state' => 'mute' );
 				$ctl  = $hide_wl ? '' : self::activate_companion_form_html( $slug, 'plugins', __( '安装', 'wp-multisite-dashboard' ), 'wpmud_install_companion', SettingsPage::INSTALL_NONCE );
 			}
-			$row_args = array(
-				'title'        => $item['name'],
-				'tip'          => $item['tip'],
-				'pill'         => $pill,
-				'control_html' => $ctl,
-			);
-			if ( 'wpmultisite' === $item['icon'] ) {
-				$row_args['icon_html'] = \WPMU_Dashboard\Icons\GutenbergIcons::brand_logo_svg( 18 );
-			} else {
-				$row_args['icon'] = $item['icon'];
-			}
+			$title    = $hide_wl ? preg_replace( '/^文派/', '', (string) $item['name'] ) : \WPMU_Dashboard\Ecosystem\BrandTerminology::adapt_copy( (string) $item['name'], $commercial );
+			$row_args = array( 'title' => (string) $title, 'tip' => $item['tip'], 'pill' => $pill, 'control_html' => $ctl );
+			$row_args[ 'wpmultisite' === $item['icon'] ? 'icon_html' : 'icon' ] = 'wpmultisite' === $item['icon'] ? \WPMU_Dashboard\Icons\GutenbergIcons::brand_logo_svg( 18 ) : $item['icon'];
 			\Wenpai_Admin_UI::row( $row_args );
 		}
 	}

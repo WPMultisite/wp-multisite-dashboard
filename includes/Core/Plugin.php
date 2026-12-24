@@ -207,7 +207,7 @@ final class Plugin {
 
 	public function render_multisite_required_notice(): void {
 		echo '<div class="notice notice-error"><p>';
-		echo esc_html__( 'WP Multisite Dashboard requires WordPress Multisite to be enabled.', 'wp-multisite-dashboard' );
+		echo esc_html__( '文派多站点仪表盘需要在 WordPress 多站点模式下运行。', 'wp-multisite-dashboard' );
 		echo '</p></div>';
 	}
 }

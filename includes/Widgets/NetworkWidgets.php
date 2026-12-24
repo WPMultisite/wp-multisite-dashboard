@@ -83,7 +83,7 @@ final class NetworkWidgets {
 			$name = $all[ $installed_slug ]['name'] ?? $installed_slug;
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( __( '已安装「%s」，点击启用即可生效。', 'wp-multisite-dashboard' ), (string) $name ) ) . '</p></div>';
 		} elseif ( $activate_err || $install_err ) {
-			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( '操作未完成，请检查目录写权限或前往「插件 → 安装插件 → 文派插件」重试。', 'wp-multisite-dashboard' ) . '</p></div>';
+			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( '操作未完成，请检查目录写权限或前往「插件 → 安装插件 → 文派」重试。', 'wp-multisite-dashboard' ) . '</p></div>';
 		}
 		echo $this->render_subhead_html( $c ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside builder.
 		if ( in_array( 'kpi_strip', $c['active_ids'], true ) ) {
@@ -127,8 +127,8 @@ final class NetworkWidgets {
 			$ext_col = isset( $widget['column'] ) && in_array( $widget['column'], array( 'normal', 'side' ), true ) ? (string) $widget['column'] : '';
 			$context = '' !== $ext_col ? $ext_col : ( in_array( $wid, $side_slots, true ) ? 'side' : 'normal' );
 			$ico_key = $icon_map[ $wid ] ?? ( isset( $widget['icon'] ) && is_string( $widget['icon'] ) ? $widget['icon'] : 'plugins' );
-			$ico     = GutenbergIcons::svg( $ico_key, 20, 'wpmud-card-ico' );
-			$title   = $ico . '<span>' . esc_html( (string) $widget['title'] ) . '</span>';
+			$ico   = GutenbergIcons::svg( $ico_key, 20, 'wpmud-card-ico' ) ?: GutenbergIcons::svg( 'plugins', 20, 'wpmud-card-ico' );
+			$title = $ico . '<span>' . esc_html( (string) $widget['title'] ) . '</span>';
 
 			wp_add_dashboard_widget(
 				'wpmud_box_' . $wid,
@@ -144,11 +144,7 @@ final class NetworkWidgets {
 		}
 	}
 
-	/**
-	 * Builds the full workspace HTML (used by offline unit tests and standalone previews).
-	 *
-	 * @return string
-	 */
+	/** Builds the full workspace HTML (offline tests & standalone previews). */
 	public function render_workspace_html(): string {
 		$c     = $this->load_context();
 		$html  = '<div class="wpmud-scope wpmud-canvas wenpai-native" data-wpmud-scope="network">';
