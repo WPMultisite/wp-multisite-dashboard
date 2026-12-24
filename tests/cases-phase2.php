@@ -320,7 +320,7 @@ function wpmud_test_phase2_whitelabel_charts_and_surfaces( callable $assert ): v
 	);
 	$eco_wl = \WPMU_Dashboard\Widgets\NetworkExtraWidgets::render_ecosystem_status_body( $suite, '#', array( 'hide_vendor_links' => true ) );
 	$assert(
-		false !== strpos( $eco_wl, '多站点核心桥接' )
+		false !== strpos( $eco_wl, '核心治理联动' )
 		&& false !== strpos( $eco_wl, '多站点域名绑定' )
 		&& false !== strpos( $eco_wl, '多站点远程运维连接器' )
 		&& false === strpos( $eco_wl, '文派' ),
@@ -385,4 +385,7 @@ function wpmud_test_phase2_whitelabel_charts_and_surfaces( callable $assert ): v
 	$tabs_src = (string) file_get_contents( dirname( __DIR__ ) . '/includes/Admin/SettingsTabs.php' );
 	$tools_src = (string) file_get_contents( dirname( __DIR__ ) . '/includes/Admin/SettingsToolsTabs.php' );
 	$assert( false !== strpos( $tabs_src, 'wenpai-measure-wide' ) && false !== strpos( $tabs_src, 'wpmud-row-input' ) && false !== strpos( $tools_src, 'wenpai-measure-wide' ) && false !== strpos( $tools_src, 'affiliated_plugins' ) && false !== strpos( $tools_src, 'wpmud-gate-switch' ), 'R3Audit: dashboard tabs adopt wenpai-measure-wide, right-aligned inputs, capsule gates, and v0.18.3 affiliated_plugins' );
+	$assert( '核心' === \WPMU_Dashboard\Admin\SuiteMenuCollector::canonical_submenu_label( 'wpmultisite-core', '多站点核心' ) && '蓝图' === \WPMU_Dashboard\Admin\SuiteMenuCollector::canonical_submenu_label( 'wpmultisite-provision', '多站点蓝图' ) && '备份' === \WPMU_Dashboard\Admin\SuiteMenuCollector::canonical_submenu_label( 'wpmultisite-backup', '文派多站点备份' ), 'R4Standards: SuiteMenuCollector enforces short 2-4 char submenu names and strips prefixes' );
+	$emb_css = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/dashboard-embed.css' );
+	$assert( false !== strpos( $emb_css, 'repeat(4, minmax(0, 1fr))' ) && false !== strpos( $emb_css, 'dd.is-zero' ) && false !== strpos( $emb_css, 'font-weight: 400;' ), 'R4Standards: dashboard-embed.css enforces 4-col hairline metric strip, muted zeros, and 400 weight' );
 }

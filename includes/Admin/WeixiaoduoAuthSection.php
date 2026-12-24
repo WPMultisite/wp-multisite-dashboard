@@ -80,7 +80,7 @@ final class WeixiaoduoAuthSection {
 			echo self::external_link_html( (string) $account['connect_url'], __( '管理账户', 'wp-multisite-dashboard' ), 'btn btn-ghost btn-sm' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} else {
 			echo '<p class="meta">' . esc_html__( '点击下方按钮将跳转至 account.weixiaoduo.com 完成安全授权确认，无需在后台手动输入密码或明文密钥。', 'wp-multisite-dashboard' ) . '</p>';
-			echo '<div class="wpmud-wxd-panel__foot"><button type="submit" form="wpmud-wxd-connect-form" class="btn btn-primary btn-sm">' . esc_html__( '前往薇晓朵授权连接', 'wp-multisite-dashboard' ) . '</button>';
+			echo '<div class="wpmud-wxd-panel__foot"><button type="submit" form="wpmud-wxd-connect-form" class="btn btn-primary btn-sm">' . esc_html__( '连接授权', 'wp-multisite-dashboard' ) . '</button>';
 			echo self::external_link_html( (string) $account['connect_url'], __( '查看账户中心', 'wp-multisite-dashboard' ), 'btn btn-ghost btn-sm' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		echo '</div>';

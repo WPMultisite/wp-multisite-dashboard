@@ -158,11 +158,7 @@ final class SettingsTabs {
 
 		$this->open_form( 'overview' );
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
-			\Wenpai_Admin_UI::card_open( array(
-				'title' => __( '全局后台外观与导航', 'wp-multisite-dashboard' ),
-				'sub'   => __( '统一全后台顶栏与侧边栏舒适行距，保留 WordPress 原生交互结构，跨页面完全一致。', 'wp-multisite-dashboard' ),
-				'tile'  => false,
-			) );
+			\Wenpai_Admin_UI::card_open( array( 'title' => __( '后台外观', 'wp-multisite-dashboard' ), 'tile' => false ) );
 			\Wenpai_Admin_UI::row( array(
 				'icon'         => 'layout',
 				'title'        => __( '现代顶栏与侧栏外观', 'wp-multisite-dashboard' ),
@@ -172,7 +168,7 @@ final class SettingsTabs {
 			\Wenpai_Admin_UI::row( array(
 				'icon'         => 'search',
 				'title'        => __( '顶栏搜索式站点切换器', 'wp-multisite-dashboard' ),
-				'tip'          => __( '支持快捷键快速检索、星标收藏与最近访问，并与多站点核心插件自动避让。', 'wp-multisite-dashboard' ),
+				'tip'          => __( '支持快捷键快速检索、星标收藏与最近访问，并与核心治理插件自动协同。', 'wp-multisite-dashboard' ),
 				'control_html' => self::switch_control( 'wpmud-switcher-enabled', 'switcher_enabled', ! empty( $opts['switcher_enabled'] ) ),
 			) );
 			if ( ! $wl_ready ) { self::primary_save_foot(); }
@@ -214,8 +210,8 @@ final class SettingsTabs {
 					'icon'         => 'wpcy',
 					'title'        => __( '文派叶子', 'wp-multisite-dashboard' ),
 					'desc'         => __( '启用后可自定义后台品牌名、主色、标志与页脚文字。', 'wp-multisite-dashboard' ),
-					'pill'         => array( 'text' => __( '已安装', 'wp-multisite-dashboard' ), 'state' => 'mute' ),
-					'control_html' => SettingsToolsTabs::activate_companion_form_html( 'wp-china-yes', 'overview', __( '启用插件', 'wp-multisite-dashboard' ) ),
+					'pill'         => array( 'text' => __( '已安装', 'wp-multisite-dashboard' ), 'state' => 'warn' ),
+					'control_html' => SettingsToolsTabs::activate_companion_form_html( 'wp-china-yes', 'overview', __( '立即启用', 'wp-multisite-dashboard' ), 'wpmud_activate_companion', SettingsPage::ACTIVATE_NONCE, 'ghost' ),
 				) );
 			} elseif ( method_exists( '\\Wenpai_Admin_UI', 'unlock_gate' ) ) {
 				\Wenpai_Admin_UI::unlock_gate( array(
@@ -272,7 +268,7 @@ final class SettingsTabs {
 				. '<button type="button" role="tab" aria-selected="false" class="wpmud-scope-tab" data-wpmud-scope-tab="subsite">' . esc_html__( '子站工作台', 'wp-multisite-dashboard' ) . '</button>'
 				. '</div>';
 			\Wenpai_Admin_UI::card_open( array(
-				'title'             => __( '启用挂件与显示顺序', 'wp-multisite-dashboard' ),
+				'title'             => __( '挂件显示与排序', 'wp-multisite-dashboard' ),
 				'sub'               => __( '关闭的挂件不执行任何查询；在仪表盘页内同样支持直接拖拽排版。', 'wp-multisite-dashboard' ),
 				'tile'              => false,
 				'head_control_html' => $scope_seg,
@@ -316,14 +312,11 @@ final class SettingsTabs {
 
 		$this->open_form( 'workspace' );
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
-			\Wenpai_Admin_UI::card_open( array(
-				'title' => __( '客户角色隔离与界面精简', 'wp-multisite-dashboard' ),
-				'sub'   => __( '为子站运营或店铺管理员隐藏复杂技术菜单，超级管理员始终不受影响。', 'wp-multisite-dashboard' ),
-				'tile'  => false,
-			) );
+			\Wenpai_Admin_UI::card_open( array( 'title' => __( '角色隔离', 'wp-multisite-dashboard' ), 'tile' => false ) );
 			\Wenpai_Admin_UI::row( array(
 				'icon'         => 'shield-check',
 				'title'        => __( '客户角色菜单隔离', 'wp-multisite-dashboard' ),
+				'tip'          => __( '为子站运营或店铺管理员隐藏复杂技术菜单，超级管理员始终不受影响。', 'wp-multisite-dashboard' ),
 				'control_html' => self::switch_control( 'wpmud-role-iso', 'role_isolation_enabled', $iso_on, false, array( 'data-wpmud-toggle-target' => 'wpmud-iso-fields' ) ),
 			) );
 		}
@@ -343,14 +336,11 @@ final class SettingsTabs {
 		<?php
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			\Wenpai_Admin_UI::card_close();
-			\Wenpai_Admin_UI::card_open( array(
-				'title' => __( '总部公告与专属顾问', 'wp-multisite-dashboard' ),
-				'sub'   => __( '配置后会统一展示在子站工作台的「总部公告与专属顾问」卡片中。', 'wp-multisite-dashboard' ),
-				'tile'  => false,
-			) );
+			\Wenpai_Admin_UI::card_open( array( 'title' => __( '总部公告', 'wp-multisite-dashboard' ), 'tile' => false ) );
 			\Wenpai_Admin_UI::row( array(
 				'icon'         => 'inbox',
 				'title'        => __( '子站仪表盘总部公告', 'wp-multisite-dashboard' ),
+				'tip'          => __( '开启后统一展示在子站工作台的「总部公告与专属顾问」卡片中。', 'wp-multisite-dashboard' ),
 				'control_html' => self::switch_control( 'wpmud-ann-enabled', 'announcement[enabled]', $ann_on, false, array( 'data-wpmud-toggle-target' => 'wpmud-ann-fields' ) ),
 			) );
 		}
@@ -362,12 +352,13 @@ final class SettingsTabs {
 		<?php
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			foreach ( array(
-				array( 'wpmud-ct-name', 'text', 'name', __( '专属顾问 / 服务团队', 'wp-multisite-dashboard' ) ),
-				array( 'wpmud-ct-email', 'email', 'email', __( '支持邮箱', 'wp-multisite-dashboard' ) ),
-				array( 'wpmud-ct-phone', 'text', 'phone', __( '联系电话', 'wp-multisite-dashboard' ) ),
-				array( 'wpmud-ct-wechat', 'text', 'wechat', __( '微信联系', 'wp-multisite-dashboard' ) ),
+				array( 'wpmud-ct-name', 'text', 'name', __( '专属顾问 / 服务团队', 'wp-multisite-dashboard' ), 'user' ),
+				array( 'wpmud-ct-email', 'email', 'email', __( '支持邮箱', 'wp-multisite-dashboard' ), 'inbox' ),
+				array( 'wpmud-ct-phone', 'text', 'phone', __( '联系电话', 'wp-multisite-dashboard' ), 'help' ),
+				array( 'wpmud-ct-wechat', 'text', 'wechat', __( '微信联系', 'wp-multisite-dashboard' ), 'feedback' ),
 			) as $cf ) {
 				\Wenpai_Admin_UI::row( array(
+					'icon'         => $cf[4],
 					'title'        => $cf[3],
 					'control_html' => '<input id="' . esc_attr( $cf[0] ) . '" class="wpmud-row-input" type="' . esc_attr( $cf[1] ) . '" name="contact_info[' . esc_attr( $cf[2] ) . ']" value="' . esc_attr( (string) ( $contact[ $cf[2] ] ?? '' ) ) . '" aria-label="' . esc_attr( $cf[3] ) . '" />',
 				) );

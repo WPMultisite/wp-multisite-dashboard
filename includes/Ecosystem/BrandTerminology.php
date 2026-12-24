@@ -78,11 +78,12 @@ final class BrandTerminology {
 					'wpmultisite-commerce'   => __( '薇晓朵店群', 'wp-multisite-dashboard' ),
 				),
 				'menu_labels'   => array(
-					'wpmultisite-core'      => __( '站群核心', 'wp-multisite-dashboard' ),
-					'domain-mapping'        => __( '站群域名', 'wp-multisite-dashboard' ),
-					'wpmultisite-provision' => __( '站群蓝图', 'wp-multisite-dashboard' ),
-					'wpmultisite-sync'      => __( '站群同步', 'wp-multisite-dashboard' ),
-					'wpmultisite-commerce'  => __( '店群管理', 'wp-multisite-dashboard' ),
+					'wpmultisite-core'      => __( '核心', 'wp-multisite-dashboard' ),
+					'domain-mapping'        => __( '域名', 'wp-multisite-dashboard' ),
+					'wp-domain-mapping'     => __( '域名', 'wp-multisite-dashboard' ),
+					'wpmultisite-provision' => __( '蓝图', 'wp-multisite-dashboard' ),
+					'wpmultisite-sync'      => __( '同步', 'wp-multisite-dashboard' ),
+					'wpmultisite-commerce'  => __( '店群', 'wp-multisite-dashboard' ),
 				),
 			);
 		}
@@ -101,7 +102,14 @@ final class BrandTerminology {
 				'wpmultisite-sync'       => __( '文派多站点同步', 'wp-multisite-dashboard' ),
 				'wpmultisite-commerce'   => __( '文派多站点电商', 'wp-multisite-dashboard' ),
 			),
-			'menu_labels'   => array(),
+			'menu_labels'   => array(
+				'wpmultisite-core'      => __( '核心', 'wp-multisite-dashboard' ),
+				'domain-mapping'        => __( '域名', 'wp-multisite-dashboard' ),
+				'wp-domain-mapping'     => __( '域名', 'wp-multisite-dashboard' ),
+				'wpmultisite-provision' => __( '蓝图', 'wp-multisite-dashboard' ),
+				'wpmultisite-sync'      => __( '同步', 'wp-multisite-dashboard' ),
+				'wpmultisite-commerce'  => __( '电商', 'wp-multisite-dashboard' ),
+			),
 		);
 	}
 

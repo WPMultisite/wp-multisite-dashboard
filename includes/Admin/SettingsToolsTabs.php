@@ -92,17 +92,12 @@ final class SettingsToolsTabs {
 	/**
 	 * Generates an inline 1-click POST form to activate an already-installed companion plugin.
 	 */
-	public static function activate_companion_form_html( string $slug, string $return_tab = 'plugins', string $label = '', string $action = 'wpmud_activate_companion', string $nonce_act = SettingsPage::ACTIVATE_NONCE ): string {
+	public static function activate_companion_form_html( string $slug, string $return_tab = 'plugins', string $label = '', string $action = 'wpmud_activate_companion', string $nonce_act = SettingsPage::ACTIVATE_NONCE, string $variant = 'secondary' ): string {
 		$post_url = function_exists( 'admin_url' ) ? (string) admin_url( 'admin-post.php' ) : '';
 		$nonce    = function_exists( 'wp_create_nonce' ) ? (string) wp_create_nonce( $nonce_act ) : '';
 		$btn_text = '' !== $label ? $label : __( '启用', 'wp-multisite-dashboard' );
-		return '<form method="post" action="' . esc_url( $post_url ) . '" class="wpmud-inline-form">'
-			. '<input type="hidden" name="action" value="' . esc_attr( $action ) . '" />'
-			. '<input type="hidden" name="_wpnonce" value="' . esc_attr( $nonce ) . '" />'
-			. '<input type="hidden" name="companion_slug" value="' . esc_attr( $slug ) . '" />'
-			. '<input type="hidden" name="return_tab" value="' . esc_attr( $return_tab ) . '" />'
-			. '<button type="submit" class="btn btn-secondary btn-sm">' . esc_html( $btn_text ) . '</button>'
-			. '</form>';
+		$btn_cls  = 'ghost' === $variant ? 'btn btn-ghost btn-sm' : 'btn btn-secondary btn-sm';
+		return '<form method="post" action="' . esc_url( $post_url ) . '" class="wpmud-inline-form"><input type="hidden" name="action" value="' . esc_attr( $action ) . '" /><input type="hidden" name="_wpnonce" value="' . esc_attr( $nonce ) . '" /><input type="hidden" name="companion_slug" value="' . esc_attr( $slug ) . '" /><input type="hidden" name="return_tab" value="' . esc_attr( $return_tab ) . '" /><button type="submit" class="' . $btn_cls . '">' . esc_html( $btn_text ) . '</button></form>';
 	}
 
 	/**
@@ -120,7 +115,7 @@ final class SettingsToolsTabs {
 		$prefix     = 'wenpai-ecosvc-wpmud';
 		$json_allow = wp_json_encode( array( 'filename' => 'wenpai-allowlist-wp-multisite-dashboard.txt', 'text' => $allow_txt ) );
 
-		$dl_btn     = '<button type="button" class="btn btn-secondary btn-sm" data-wenpai-ecosvc-allowlist data-filename="wenpai-allowlist-wp-multisite-dashboard.txt">' . $dl_svg . esc_html__( '导出防火墙白名单', 'wp-multisite-dashboard' ) . '</button>';
+		$dl_btn     = '<button type="button" class="btn btn-secondary btn-sm" data-wenpai-ecosvc-allowlist data-filename="wenpai-allowlist-wp-multisite-dashboard.txt">' . $dl_svg . esc_html__( '导出白名单', 'wp-multisite-dashboard' ) . '</button>';
 
 		echo '<div class="wenpai-stack wenpai-measure-wide">';
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
@@ -145,7 +140,7 @@ final class SettingsToolsTabs {
 			$ico_sv  = class_exists( '\\Wenpai_Admin_Icons', false ) && \Wenpai_Admin_Icons::has( $ico_k ) ? \Wenpai_Admin_Icons::svg( $ico_k ) : '';
 			echo '<tr data-wenpai-ecosvc-id="' . esc_attr( $sid ) . '">';
 			echo '<td><button type="button" class="wenpai-ecosvc-rowbtn" data-wenpai-ecosvc-toggle="' . esc_attr( $sid ) . '" aria-expanded="false" aria-controls="' . esc_attr( $detail ) . '"><span class="wpmud-svc-ico" aria-hidden="true">' . $ico_sv . '</span><span class="t">' . esc_html( (string) $it['label'] ) . '</span></button></td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<td>' . SettingsTabs::pill_badge( $badge, 'mute' ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<td><span class="meta">' . esc_html( $badge ) . '</span></td>';
 			echo '<td class="wenpai-ecosvc-impact">' . esc_html( (string) $it['disable_impact'] ) . '</td>';
 			echo '<td class="num"><div class="wenpai-ecosvc-ctl">';
 			if ( 'missing' === $state ) {
@@ -154,19 +149,17 @@ final class SettingsToolsTabs {
 					echo WeixiaoduoAuthSection::external_link_html( (string) $it['carrier_url'], __( '安装', 'wp-multisite-dashboard' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 			} elseif ( 'installed' === $state ) {
-				echo SettingsTabs::pill_badge( __( '待启用', 'wp-multisite-dashboard' ), 'mute' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				echo self::activate_companion_form_html( (string) $it['carrier_slug'], 'services', __( '启用', 'wp-multisite-dashboard' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo SettingsTabs::pill_badge( __( '已安装', 'wp-multisite-dashboard' ), 'warn' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo self::activate_companion_form_html( (string) $it['carrier_slug'], 'services', __( '立即启用', 'wp-multisite-dashboard' ), 'wpmud_activate_companion', SettingsPage::ACTIVATE_NONCE, 'ghost' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			} elseif ( 'unconfigured' === $state ) {
 				echo SettingsTabs::pill_badge( __( '待配置', 'wp-multisite-dashboard' ), 'mute' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				if ( '' !== (string) $it['settings_url'] ) {
 					echo '<a class="btn btn-secondary btn-sm" href="' . esc_url( (string) $it['settings_url'] ) . '">' . esc_html__( '打开设置', 'wp-multisite-dashboard' ) . '</a>';
 				}
+			} elseif ( ! empty( $it['locked'] ) ) {
+				echo '<span class="meta">' . esc_html__( '核心锁定', 'wp-multisite-dashboard' ) . '</span>';
 			} else {
-				if ( ! empty( $it['locked'] ) && '' !== (string) $it['lock_reason'] ) {
-					echo '<span class="wenpai-ecosvc-lock" aria-hidden="true">' . $lock_svg . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					if ( class_exists( '\\Wenpai_Admin_UI', false ) ) { echo \Wenpai_Admin_UI::tip_html( (string) $it['lock_reason'] ); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				}
-				echo '<span class="wenpai-switch"><input type="checkbox" role="switch" id="' . esc_attr( $prefix . '-sw-' . $sid ) . '" class="wenpai-switch__input" data-wenpai-ecosvc-switch="' . esc_attr( $sid ) . '" data-wenpai-human-write="1" aria-label="' . esc_attr( (string) $it['label'] ) . '"' . checked( ! empty( $it['enabled'] ), true, false ) . ( ! empty( $it['locked'] ) ? ' disabled="disabled" aria-disabled="true"' : '' ) . ' /><span class="wenpai-switch__track" aria-hidden="true"></span></span>';
+				echo '<span class="wenpai-switch"><input type="checkbox" role="switch" id="' . esc_attr( $prefix . '-sw-' . $sid ) . '" class="wenpai-switch__input" data-wenpai-ecosvc-switch="' . esc_attr( $sid ) . '" data-wenpai-human-write="1" aria-label="' . esc_attr( (string) $it['label'] ) . '"' . checked( ! empty( $it['enabled'] ), true, false ) . ' /><span class="wenpai-switch__track" aria-hidden="true"></span></span>';
 			}
 			echo '<button type="button" class="wenpai-ecosvc-chev" data-wenpai-ecosvc-toggle="' . esc_attr( $sid ) . '" aria-expanded="false" aria-controls="' . esc_attr( $detail ) . '" aria-label="' . esc_attr( sprintf( __( '展开「%s」详情', 'wp-multisite-dashboard' ), (string) $it['label'] ) ) . '">' . $chev_svg . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '</div></td></tr>';
@@ -261,8 +254,8 @@ final class SettingsToolsTabs {
 				$murl = isset( $suite_pages[ $slug ] ) ? SuiteMenuCollector::network_page_url( $suite_pages[ $slug ] ) : ( isset( $eco_pages[ $slug ] ) && function_exists( 'network_admin_url' ) ? (string) network_admin_url( 'settings.php?page=' . $eco_pages[ $slug ] ) : '' );
 				$ctl  = '' !== $murl ? '<a class="btn btn-ghost btn-sm" href="' . esc_url( $murl ) . '">' . esc_html__( '打开设置', 'wp-multisite-dashboard' ) . '</a>' : '';
 			} elseif ( 'installed' === $item['status'] ) {
-				$pill = array( 'text' => __( '已安装', 'wp-multisite-dashboard' ), 'state' => 'mute' );
-				$ctl  = self::activate_companion_form_html( $slug, 'plugins', __( '启用', 'wp-multisite-dashboard' ) );
+				$pill = array( 'text' => __( '已安装', 'wp-multisite-dashboard' ), 'state' => 'warn' );
+				$ctl  = self::activate_companion_form_html( $slug, 'plugins', __( '立即启用', 'wp-multisite-dashboard' ), 'wpmud_activate_companion', SettingsPage::ACTIVATE_NONCE, 'ghost' );
 			} else {
 				$pill = array( 'text' => __( '未安装', 'wp-multisite-dashboard' ), 'state' => 'mute' );
 				$ctl  = $hide_wl ? '' : self::activate_companion_form_html( $slug, 'plugins', __( '安装', 'wp-multisite-dashboard' ), 'wpmud_install_companion', SettingsPage::INSTALL_NONCE );
@@ -297,12 +290,12 @@ final class SettingsToolsTabs {
 		echo '<input type="hidden" name="action" value="wpmud_save_settings" /><input type="hidden" name="wpmud_tab" value="tools" />';
 		if ( function_exists( 'wp_nonce_field' ) ) { wp_nonce_field( SettingsPage::NONCE_ACTION ); }
 		\Wenpai_Admin_UI::card_open( array(
-			'title' => __( '异步快照与数据策略', 'wp-multisite-dashboard' ),
+			'title' => __( '快照与清理', 'wp-multisite-dashboard' ),
 			'sub'   => __( '控制全网统计快照缓存时长，并可按需触发一轮增量统计刷新。', 'wp-multisite-dashboard' ),
 			'tile'  => false,
 		) );
 		\Wenpai_Admin_UI::row( array(
-			'icon'         => 'cog',
+			'icon'         => 'refresh',
 			'title'        => __( '快照缓存周期（秒）', 'wp-multisite-dashboard' ),
 			'tip'          => __( '建议保持在 900 秒以上，避免多站点后台高频扫库。', 'wp-multisite-dashboard' ),
 			'control_html' => '<input id="wpmud-snapshot-ttl" type="number" class="wpmud-num-input" name="snapshot_ttl" min="300" max="86400" value="' . esc_attr( (string) ( $opts['snapshot_ttl'] ?? 900 ) ) . '" aria-label="' . esc_attr__( '快照缓存周期（秒）', 'wp-multisite-dashboard' ) . '" />',
@@ -310,6 +303,7 @@ final class SettingsToolsTabs {
 		\Wenpai_Admin_UI::row( array(
 			'icon'         => 'tools',
 			'title'        => __( '卸载插件时清理所有配置与快照缓存', 'wp-multisite-dashboard' ),
+			'tip'          => __( '开启后在卸载本插件时自动移除网络配置与快照缓存，停用插件不受影响。', 'wp-multisite-dashboard' ),
 			'control_html' => SettingsTabs::switch_control( 'wpmud-del-uninstall', 'delete_data_on_uninstall', ! empty( $opts['delete_data_on_uninstall'] ) ),
 		) );
 		\Wenpai_Admin_UI::card_foot( array(
@@ -368,7 +362,7 @@ final class SettingsToolsTabs {
 
 		// 5. Official Disclosure Diagnostics Card with 1-click copy.
 		$diag_items = array(
-			array( 'label' => __( '数据源模式', 'wp-multisite-dashboard' ), 'value' => 'core_bridge' === $provider->get_source() ? __( '多站点核心桥接', 'wp-multisite-dashboard' ) : __( '独立轻量模式', 'wp-multisite-dashboard' ) ),
+			array( 'label' => __( '数据源模式', 'wp-multisite-dashboard' ), 'value' => 'core_bridge' === $provider->get_source() ? __( '核心治理联动', 'wp-multisite-dashboard' ) : __( '独立轻量模式', 'wp-multisite-dashboard' ) ),
 			array( 'label' => __( 'WordPress', 'wp-multisite-dashboard' ), 'value' => (string) ( $env['wp_version'] ?? '' ) ),
 			array( 'label' => __( 'PHP 运行时', 'wp-multisite-dashboard' ), 'value' => (string) ( $env['php_version'] ?? PHP_VERSION ) ),
 			array( 'label' => __( '数据库引擎', 'wp-multisite-dashboard' ), 'value' => 'sqlite' === strtolower( (string) ( $env['db_engine'] ?? '' ) ) ? 'SQLite' : strtoupper( (string) ( $env['db_engine'] ?? 'SQL' ) ) ),

@@ -141,7 +141,7 @@ final class ChartRenderer {
 			return '<div class="wpmud-pulse-empty">' . esc_html__( '暂无站点脉搏样本', 'wp-multisite-dashboard' ) . '</div>';
 		}
 
-		$html = '<div class="wpmud-pulse-strip" role="list" aria-label="' . esc_attr__( '站点健康脉搏条', 'wp-multisite-dashboard' ) . '">';
+		$html = '<div class="wpmud-pulse-strip" role="list" aria-label="' . esc_attr__( '站点运行状态', 'wp-multisite-dashboard' ) . '">';
 		foreach ( $slice as $site ) {
 			$bid    = (int) ( $site['blog_id'] ?? 0 );
 			$name   = (string) ( $site['title'] ?? $site['name'] ?? ( '#' . $bid ) );
