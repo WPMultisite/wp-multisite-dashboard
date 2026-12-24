@@ -13,6 +13,7 @@ namespace WPMU_Dashboard\Admin;
 
 use WPMU_Dashboard\Core\Options;
 use WPMU_Dashboard\Ecosystem\AccountGate;
+use WPMU_Dashboard\Icons\GutenbergIcons;
 
 if ( ! defined( 'ABSPATH' ) && ! defined( 'WPMUD_UNIT_TEST' ) ) {
 	exit;
@@ -61,17 +62,15 @@ final class SiteSwitcher {
 		if ( ! is_object( $wp_admin_bar ) || ! method_exists( $wp_admin_bar, 'add_node' ) ) {
 			return;
 		}
+		if ( function_exists( 'is_admin' ) && ! is_admin() ) {
+			return;
+		}
 		if ( function_exists( 'is_user_logged_in' ) && ! is_user_logged_in() ) {
 			return;
 		}
 
-		$is_net = function_exists( 'is_network_admin' ) && is_network_admin();
-		$brand  = $this->account_gate->get_brand_identity();
-		$label  = $is_net
-			? $brand['brand_name']
-			: ( function_exists( 'get_bloginfo' ) && '' !== (string) get_bloginfo( 'name' ) ? (string) get_bloginfo( 'name' ) : __( '切换站点', 'wp-multisite-dashboard' ) );
-
-		$title = '<span class="wpmud-bar-trigger"><span class="wpmud-bar-label">' . esc_html( $label ) . '</span><kbd class="wpmud-bar-kbd">⌘K</kbd></span>';
+		$label = __( '切换站点', 'wp-multisite-dashboard' );
+		$title = '<span class="wpmud-bar-trigger">' . GutenbergIcons::brand_mark_svg( 16, 'wpmud-bar-icon' ) . '<span class="wpmud-bar-label">' . esc_html( $label ) . '</span></span>';
 
 		$wp_admin_bar->add_node(
 			array(
@@ -119,7 +118,7 @@ final class SiteSwitcher {
 				'isSuperAdmin'    => function_exists( 'is_super_admin' ) && is_super_admin(),
 				'networkAdminUrl' => function_exists( 'network_admin_url' ) ? esc_url_raw( network_admin_url() ) : '',
 				'sitesUrl'        => function_exists( 'network_admin_url' ) ? esc_url_raw( network_admin_url( 'sites.php' ) ) : '',
-				'settingsUrl'     => function_exists( 'network_admin_url' ) ? esc_url_raw( network_admin_url( 'settings.php?page=wpmud-settings' ) ) : '',
+				'settingsUrl'     => esc_url_raw( SettingsPage::network_url() ),
 				'i18n'            => array(
 					'placeholder' => __( '输入站点名称、域名或路径快速跳转...', 'wp-multisite-dashboard' ),
 					'empty'       => __( '未找到匹配的站点', 'wp-multisite-dashboard' ),
@@ -152,13 +151,14 @@ final class SiteSwitcher {
 		$net_url     = function_exists( 'network_admin_url' ) ? (string) network_admin_url() : '#';
 		$sites_url   = function_exists( 'network_admin_url' ) ? (string) network_admin_url( 'sites.php' ) : '#';
 		$new_url     = function_exists( 'network_admin_url' ) ? (string) network_admin_url( 'site-new.php' ) : '#';
-		$settings_url = function_exists( 'network_admin_url' ) ? (string) network_admin_url( 'settings.php?page=wpmud-settings' ) : '#';
+		$settings_url = SettingsPage::network_url();
 
 		$html  = '<div class="wpmud-switcher-backdrop" data-wpmud-switcher-backdrop="1" hidden></div>';
 		$html .= '<div class="wpmud-switcher-panel wenpai-native" id="wpmud-switcher-panel" role="dialog" aria-modal="true" aria-label="' . esc_attr__( '快速切换站点', 'wp-multisite-dashboard' ) . '" hidden>';
 		$html .= '<div class="wpmud-switcher-head">';
+		$html .= GutenbergIcons::svg( 'search', 20, 'wpmud-sw-search-ico' );
 		$html .= '<input type="search" class="wpmud-switcher-input" id="wpmud-switcher-input" autocomplete="off" placeholder="' . esc_attr__( '输入站点名称、域名或路径快速跳转...', 'wp-multisite-dashboard' ) . '" />';
-		$html .= '<button type="button" class="wpmud-drawer-close" data-wpmud-switcher-close="1" aria-label="' . esc_attr__( '关闭', 'wp-multisite-dashboard' ) . '">×</button>';
+		$html .= '<button type="button" class="wpmud-drawer-close" data-wpmud-switcher-close="1" aria-label="' . esc_attr__( '关闭', 'wp-multisite-dashboard' ) . '">' . GutenbergIcons::svg( 'close_small', 20 ) . '</button>';
 		$html .= '</div>';
 		$html .= '<div class="wpmud-switcher-tabs" role="tablist">';
 		$html .= '<button type="button" class="wpmud-sw-tab is-active" data-wpmud-sw-tab="all" role="tab" aria-selected="true">' . esc_html__( '全部站点', 'wp-multisite-dashboard' ) . '</button>';

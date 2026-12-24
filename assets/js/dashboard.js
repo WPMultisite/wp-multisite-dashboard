@@ -66,22 +66,104 @@
 			.then(function (site) {
 				var siteName = site.title || site.name || ('#' + blogId);
 				var frontUrl = site.site_url || site.home_url || '';
+				var local = site.local || {};
+				var ws = site.workspace || {};
+				var wsConnected = Boolean(ws.connected);
+				var hideWl = Boolean(ws.hide_vendor_links);
 				if (drawerTitle) {
 					drawerTitle.textContent = siteName;
 				}
 				var host = (site.domain || '') + (site.path || '/');
-				drawerBody.innerHTML =
-					'<dl class="wpmud-contact-dl">' +
-					'<dt>' + esc(i18n.blogId || '站点编号') + '</dt><dd>#' + esc(site.blog_id || blogId) + '</dd>' +
-					'<dt>' + esc(i18n.domain || '域名路径') + '</dt><dd>' + esc(host) + '</dd>' +
-					'<dt>' + esc(i18n.status || '当前状态') + '</dt><dd>' + esc(site.status_label || site.status || 'active') + '</dd>' +
-					'<dt>' + esc(i18n.registered || '创建时间') + '</dt><dd>' + esc(site.registered || '-') + '</dd>' +
-					'</dl>' +
-					'<div class="wpmud-subhead-actions">' +
-					(site.admin_url ? '<a class="wpmud-btn is-primary" href="' + esc(site.admin_url) + '">' + esc(i18n.enterAdmin || '进入站点后台') + '</a>' : '') +
-					(frontUrl ? '<a class="wpmud-btn is-ghost" href="' + esc(frontUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(i18n.visitFront || '访问前台') + '</a>' : '') +
+				var statusTone = (site.status === 'active' || site.status === 'public') ? 'is-ok' : (site.status === 'archived' ? 'is-warn' : 'is-bad');
+
+				// 1. 16:10 Visual Screenshot / Watermarked Placeholder Canvas
+				var previewHtml = '';
+				if (ws.screenshot_url) {
+					previewHtml =
+						'<div class="wpmud-ins-preview is-live">' +
+						'<img class="wpmud-ins-shot" src="' + esc(ws.screenshot_url) + '" alt="' + esc(siteName) + '" />' +
+						(ws.screenshot_at ? '<span class="wpmud-ins-shot-ts">' + esc(ws.screenshot_at) + '</span>' : '') +
+						'</div>';
+				} else {
+					var wmHtml = ws.placeholder_logo
+						? '<img class="wpmud-ins-wm-logo" src="' + esc(ws.placeholder_logo) + '" alt="" aria-hidden="true" />'
+						: '<span class="wpmud-ins-wm-text">' + esc(siteName) + '</span>';
+					var capLink = (!hideWl && ws.workspace_url)
+						? '<a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">同步截图<span aria-hidden="true"> ↗</span><span class="screen-reader-text">（在新标签页打开）</span></a>'
+						: '';
+					previewHtml =
+						'<div class="wpmud-ins-preview is-placeholder">' +
+						'<div class="wpmud-ins-chrome" aria-hidden="true"><span></span><span></span><span></span><span class="wpmud-ins-chrome-url">' + esc(host) + '</span></div>' +
+						'<div class="wpmud-ins-canvas">' +
+						'<div class="wpmud-ins-skel" aria-hidden="true">' +
+						'<div class="wpmud-ins-skel-nav"><i></i><i></i><i></i></div>' +
+						'<div class="wpmud-ins-skel-hero"></div>' +
+						'<div class="wpmud-ins-skel-row"><i></i><i></i><i></i></div>' +
+						'</div>' +
+						'<div class="wpmud-ins-wm">' + wmHtml + '</div>' +
+						'</div>' +
+						'<div class="wpmud-ins-cap"><span>' + esc(hideWl ? '暂未接入实景快照' : '连接工作空间后自动同步首屏快照') + '</span>' + capLink + '</div>' +
+						'</div>';
+				}
+
+				// 2. Uniform 3-column quick action strip
+				var actionsHtml =
+					'<div class="wpmud-ins-actions">' +
+					(site.admin_url ? '<a class="wpmud-btn is-primary" href="' + esc(site.admin_url) + '">' + esc(i18n.enterAdmin || '进入后台') + '</a>' : '') +
+					(frontUrl ? '<a class="wpmud-btn is-ghost" href="' + esc(frontUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(i18n.visitFront || '访问前台') + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">（在新标签页打开）</span></a>' : '') +
 					(site.edit_url ? '<a class="wpmud-btn is-ghost" href="' + esc(site.edit_url) + '">' + esc(i18n.editSiteInfo || '站点设置') + '</a>' : '') +
 					'</div>';
+
+				// 3. Real local WordPress site info
+				var idxText = local.search_visible === false
+					? '<span class="wpmud-ins-val-warn">禁止收录</span>'
+					: '<span class="wpmud-ins-val-ok">允许收录</span>';
+				var contentVal = String(local.posts_count || 0) + ' 篇文章 · ' + String(local.pages_count || 0) + ' 个页面';
+				var factsHtml =
+					'<section class="wpmud-ins-section">' +
+					'<div class="wpmud-ins-sec-head"><span class="wpmud-ins-sec-title">站点信息</span><span class="wpmud-pill ' + statusTone + '">' + esc(site.status_label || '正常运行') + '</span></div>' +
+					'<dl class="wpmud-ins-grid">' +
+					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.blogId || '站点编号') + '</dt><dd>#' + esc(site.blog_id || blogId) + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>当前主题</dt><dd>' + esc(local.theme_name || '-') + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>内容数量</dt><dd>' + esc(contentVal) + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>已启用插件</dt><dd>' + esc(String(local.active_plugins || 0)) + ' 款</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>搜索引擎收录</dt><dd>' + idxText + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>站点语言</dt><dd>' + esc(local.locale_label || local.locale || '-') + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.registered || '创建时间') + '</dt><dd>' + esc(site.registered || '-') + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>最近更新</dt><dd>' + esc(site.last_updated || site.registered || '-') + '</dd></div>' +
+					'</dl></section>';
+
+				// 4. Weixiaoduo Workspace: Uptime, SEO, GEO & Patrol status (honest placeholders when disconnected)
+				var insightsTitle = hideWl ? '站外巡检与 SEO / GEO' : '薇晓朵工作空间';
+				var insightsPill = wsConnected
+					? '<span class="wpmud-pill is-ok">已连接</span>'
+					: '<span class="wpmud-pill is-mute">未连接</span>';
+				var metrics = [
+					{ k: '运行监测', v: ws.uptime_pct || '—', sub: wsConnected ? '24 小时可用率' : '连接后同步可用性' },
+					{ k: 'SEO 收录', v: ws.seo_summary || '—', sub: wsConnected ? '搜索引擎收录状态' : '连接后查看收录数据' },
+					{ k: 'GEO 引用', v: ws.geo_summary || '—', sub: wsConnected ? 'AI 搜索引用表现' : '连接后查看 AI 引用' },
+					{ k: '巡检记录', v: ws.patrol_summary || '—', sub: wsConnected ? '最近一次巡检快照' : '连接后保留健康记录' }
+				];
+				var metricCells = metrics.map(function (m) {
+					var emptyCls = m.v === '—' ? ' is-empty' : '';
+					return '<div class="wpmud-ins-metric"><span class="wpmud-ins-mk">' + esc(m.k) + '</span><span class="wpmud-ins-mv' + emptyCls + '">' + esc(m.v) + '</span><span class="wpmud-ins-ms">' + esc(m.sub) + '</span></div>';
+				}).join('');
+				var wsFootHtml = '';
+				if (!hideWl) {
+					wsFootHtml =
+						'<div class="wpmud-ins-ws-foot">' +
+						(!wsConnected && ws.connect_settings ? '<a class="wpmud-btn is-ghost" href="' + esc(ws.connect_settings) + '">连接授权</a>' : '<span></span>') +
+						(ws.workspace_url ? '<a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">' + (wsConnected ? '查看完整报告' : '前往工作空间') + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">（在新标签页打开）</span></a>' : '') +
+						'</div>';
+				}
+				var insightsHtml =
+					'<section class="wpmud-ins-section">' +
+					'<div class="wpmud-ins-sec-head"><span class="wpmud-ins-sec-title">' + esc(insightsTitle) + '</span>' + insightsPill + '</div>' +
+					'<div class="wpmud-ins-metrics">' + metricCells + '</div>' +
+					wsFootHtml +
+					'</section>';
+
+				drawerBody.innerHTML = previewHtml + actionsHtml + factsHtml + insightsHtml;
 			})
 			.catch(function () {
 				drawerBody.innerHTML = '<p class="wpmud-calm-empty">' + esc(i18n.error || '加载失败，请稍后重试。') + '</p>';
@@ -146,7 +228,7 @@
 				.then(function (res) {
 					var starred = Boolean(res && res.starred);
 					starBtn.classList.toggle('is-starred', starred);
-					starBtn.textContent = starred ? '★' : '☆';
+					starBtn.setAttribute('aria-pressed', starred ? 'true' : 'false');
 				})
 				.catch(function () {});
 			return;
@@ -180,7 +262,55 @@
 				credentials: 'same-origin',
 				headers: { 'X-WP-Nonce': cfg.nonce || '' }
 			}).catch(function () {});
+			return;
 		}
+
+		// Todo delete
+		var delTodo = ev.target.closest('[data-wpmud-todo-delete]');
+		if (delTodo && cfg.restUrl) {
+			var tid = delTodo.getAttribute('data-wpmud-todo-delete');
+			fetch(cfg.restUrl + '/todos', {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce || '' },
+				body: JSON.stringify({ op: 'delete', id: tid })
+			}).then(function () { window.location.reload(); }).catch(function () {});
+		}
+	});
+
+	document.addEventListener('change', function (ev) {
+		var chk = ev.target.closest('[data-wpmud-todo-toggle]');
+		if (chk && cfg.restUrl) {
+			var tid = chk.getAttribute('data-wpmud-todo-toggle');
+			fetch(cfg.restUrl + '/todos', {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce || '' },
+				body: JSON.stringify({ op: 'toggle', id: tid, done: Boolean(chk.checked) })
+			}).then(function () {
+				var li = chk.closest('.wpmud-todo-item');
+				if (li) { li.classList.toggle('is-done', Boolean(chk.checked)); }
+			}).catch(function () {});
+		}
+	});
+
+	document.addEventListener('submit', function (ev) {
+		var form = ev.target.closest('[data-wpmud-todo-form]');
+		if (!form || !cfg.restUrl) {
+			return;
+		}
+		ev.preventDefault();
+		var inp = form.querySelector('.wpmud-todo-input');
+		var text = inp ? inp.value.trim() : '';
+		if (!text) {
+			return;
+		}
+		fetch(cfg.restUrl + '/todos', {
+			method: 'POST',
+			credentials: 'same-origin',
+			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce || '' },
+			body: JSON.stringify({ op: 'add', text: text })
+		}).then(function () { window.location.reload(); }).catch(function () {});
 	});
 
 	document.addEventListener('keydown', function (ev) {

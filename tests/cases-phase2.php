@@ -257,6 +257,81 @@ function wpmud_test_phase2_whitelabel_charts_and_surfaces( callable $assert ): v
 	$patch = SettingsToolsTabs::extract_tab_patch( 'widgets', array( 'active_preset' => 'ops', 'network_widgets' => array( 'kpi_strip' ) ) );
 	$assert( 'ops' === $patch['active_preset'] && array( 'kpi_strip' ) === $patch['widget_layout']['network'], 'SettingsToolsTabs extracts widgets tab patch accurately' );
 
+	// SuiteMenuCollector: top-level hub slug matching & submenu absorption.
+	$assert( \WPMU_Dashboard\Admin\SuiteMenuCollector::matches_suite_slug( 'wpmultisite-core' ), 'SuiteMenuCollector matches wpmultisite-core' );
+	$assert( \WPMU_Dashboard\Admin\SuiteMenuCollector::matches_suite_slug( 'wp-domain-mapping' ), 'SuiteMenuCollector matches wp-domain-mapping' );
+	$assert( \WPMU_Dashboard\Admin\SuiteMenuCollector::matches_suite_slug( 'multisite-batch-create' ), 'SuiteMenuCollector matches multisite-* prefix' );
+	$assert( ! \WPMU_Dashboard\Admin\SuiteMenuCollector::matches_suite_slug( 'wpmud-settings' ), 'SuiteMenuCollector never absorbs hub itself' );
+	$assert( ! \WPMU_Dashboard\Admin\SuiteMenuCollector::matches_suite_slug( 'wp-china-yes' ), 'SuiteMenuCollector does not absorb non-multisite ecosystem plugins' );
+	$GLOBALS['menu']          = array( 60 => array( '批量建站', 'manage_network', 'multisite-batch-create', '批量建站' ) );
+	$GLOBALS['submenu']       = array(
+		'wpmud-settings' => array( array( '仪表盘设置', 'manage_network_options', 'wpmud-settings', '文派多站点' ) ),
+		'settings.php'   => array( array( '多站点核心', 'manage_network_options', 'wpmultisite-core', '多站点核心' ) ),
+		'sites.php'      => array( array( '多站点蓝图', 'manage_network_options', 'wpmultisite-provision', '多站点蓝图' ) ),
+	);
+	$GLOBALS['_parent_pages'] = array();
+	\WPMU_Dashboard\Admin\SuiteMenuCollector::collect_suite_submenus();
+	$absorbed_slugs = array_column( $GLOBALS['submenu']['wpmud-settings'], 2 );
+	$assert( in_array( 'wpmultisite-core', $absorbed_slugs, true ) && in_array( 'wpmultisite-provision', $absorbed_slugs, true ) && in_array( 'multisite-batch-create', $absorbed_slugs, true ), 'SuiteMenuCollector absorbs active suite plugins into wpmud-settings submenus' );
+	$assert( empty( $GLOBALS['menu'] ) && empty( $GLOBALS['submenu']['settings.php'] ) && empty( $GLOBALS['submenu']['sites.php'] ), 'SuiteMenuCollector removes absorbed items from old menus' );
+	$assert( 'wpmud-settings' === ( $GLOBALS['_parent_pages']['wpmultisite-core'] ?? '' ), 'SuiteMenuCollector rebinds _parent_pages to hub slug' );
+
+	// Ecosystem status widget lists all 5 essential components (including wpbee & domain mapping).
+	$eco_html = \WPMU_Dashboard\Widgets\NetworkExtraWidgets::render_ecosystem_status_body( $suite, '#', array( 'hide_vendor_links' => false ) );
+	$assert(
+		false !== strpos( $eco_html, '文派多站点核心' )
+		&& false !== strpos( $eco_html, '文派多站点域名绑定' )
+		&& false !== strpos( $eco_html, '文派小蜜蜂' )
+		&& false !== strpos( $eco_html, '文派叶子白标能力' )
+		&& false !== strpos( $eco_html, '文派心思 / 站内 AI 连接器' ),
+		'Ecosystem status card displays all 5 required components including wpbee and domain mapping'
+	);
+	$eco_wl = \WPMU_Dashboard\Widgets\NetworkExtraWidgets::render_ecosystem_status_body( $suite, '#', array( 'hide_vendor_links' => true ) );
+	$assert(
+		false !== strpos( $eco_wl, '多站点核心桥接' )
+		&& false !== strpos( $eco_wl, '多站点域名绑定' )
+		&& false !== strpos( $eco_wl, '站群远程运维连接器' )
+		&& false === strpos( $eco_wl, '文派' ),
+		'Ecosystem status card neutralizes all 5 labels under white-label mode'
+	);
+
+	// Ecosystem-contributed widget registration contract (e.g. wp-domain-mapping subsite widget).
+	WidgetRegistry::reset_external_widgets();
+	$reg_ok = WidgetRegistry::register_external_widget(
+		array(
+			'id'              => 'domain_mapping_status',
+			'scope'           => 'subsite',
+			'title'           => '独立域名绑定状态',
+			'icon'            => 'link',
+			'column'          => 'side',
+			'plugin'          => 'wp-domain-mapping',
+			'default_enabled' => true,
+			'callback'        => static function (): void {
+				echo '<p>ok</p>';
+			},
+		)
+	);
+	$sub_active_ids = array_column( $registry->get_active_widgets( 'subsite' ), 'id' );
+	$assert( $reg_ok && in_array( 'domain_mapping_status', $sub_active_ids, true ), 'External ecosystem plugin widget auto-surfaces on target dashboard scope' );
+	WidgetRegistry::reset_external_widgets();
+
+	// Integrated runtime & storage telemetry bar docked under KPI strip.
+	$net_html = ( new NetworkWidgets( new \WPMU_Dashboard\Data\StandaloneProvider( new \WPMU_Dashboard\Data\SnapshotRunner() ), $registry, $suite, $gate ) )->render_workspace_html();
+	$assert( false !== strpos( $net_html, 'wpmud-kpi-envbar' ) && false !== strpos( $net_html, '空间策略' ) && false !== strpos( $net_html, '上传上限' ), 'Network hero KPI card includes integrated runtime and storage telemetry bar' );
+
+	// SiteInspectorEnricher returns real local telemetry + honest workspace/SEO/GEO contract.
+	$insp = \WPMU_Dashboard\Data\SiteInspectorEnricher::enrich( array( 'blog_id' => 1, 'title' => '测试站', 'site_url' => 'https://example.com' ), 1, $gate );
+	$assert( isset( $insp['local']['theme_name'], $insp['workspace']['workspace_url'], $insp['workspace']['seo_summary'], $insp['workspace']['geo_summary'] ), 'SiteInspectorEnricher provides local telemetry and workspace SEO/GEO contract' );
+
+	// WenPaiInstallTab registers native `文派插件` tab, allowlists HTTPS hosts, and returns full catalog.
+	$inst_tab = new \WPMU_Dashboard\Ecosystem\WenPaiInstallTab( $gate );
+	$tabs_out = $inst_tab->register_tab( array( 'featured' => '特色', 'popular' => '热门' ) );
+	$assert( isset( $tabs_out['wenpai'] ) && '文派' === $tabs_out['wenpai'], 'WenPaiInstallTab inserts native 文派 tab into WordPress plugin-install screen' );
+	$api_res = $inst_tab->filter_plugins_api( false, 'query_plugins', (object) array( 'browse' => 'wenpai' ) );
+	$assert( is_object( $api_res ) && ! empty( $api_res->plugins ) && count( $api_res->plugins ) >= 5, 'WenPaiInstallTab supplies native plugins_api card catalog' );
+	$assert( \WPMU_Dashboard\Ecosystem\WenPaiInstallTab::is_allowed_package_url( 'https://downloads.feicode.com/WenPai-org/wpmind/releases/download/v0.11.5/wpmind-0.11.5.zip' ), 'WenPaiInstallTab allows verified downloads.feicode.com HTTPS package' );
+	$assert( ! \WPMU_Dashboard\Ecosystem\WenPaiInstallTab::is_allowed_package_url( 'http://evil.example/pkg.zip' ), 'WenPaiInstallTab rejects non-HTTPS or untrusted package hosts' );
+
 	// Plugin singleton wires all Phase 2 services cleanly.
 	Plugin::reset();
 	$p = Plugin::instance();

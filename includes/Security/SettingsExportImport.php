@@ -239,12 +239,26 @@ final class SettingsExportImport {
 		if ( function_exists( 'check_admin_referer' ) ) {
 			check_admin_referer( self::IMPORT_NONCE_ACTION, '_wpnonce' );
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified via check_admin_referer above.
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified via check_admin_referer above.
 		$json = isset( $_POST['wpmud_import_json'] ) && is_string( $_POST['wpmud_import_json'] ) ? wp_unslash( $_POST['wpmud_import_json'] ) : '';
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified above.
+		if ( '' === trim( $json ) && isset( $_FILES['wenpai_settings_file']['tmp_name'] ) && is_string( $_FILES['wenpai_settings_file']['tmp_name'] ) ) {
+			$tmp  = $_FILES['wenpai_settings_file']['tmp_name'];
+			$size = isset( $_FILES['wenpai_settings_file']['size'] ) ? (int) $_FILES['wenpai_settings_file']['size'] : 0;
+			if ( '' !== $tmp && is_uploaded_file( $tmp ) && $size > 0 && $size <= self::MAX_IMPORT_BYTES ) {
+				$raw = file_get_contents( $tmp );
+				if ( is_string( $raw ) ) {
+					$json = $raw;
+				}
+			}
+		}
 		$result = $this->apply_import( $json, $_POST );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		if ( is_wp_error( $result ) && function_exists( 'wp_die' ) ) {
 			wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 400 ) );
+		}
+		if ( function_exists( 'network_admin_url' ) && function_exists( 'wp_safe_redirect' ) ) {
+			wp_safe_redirect( \WPMU_Dashboard\Admin\SettingsPage::network_url( array( 'tab' => 'tools', 'imported' => '1' ) ) );
+			exit;
 		}
 	}
 

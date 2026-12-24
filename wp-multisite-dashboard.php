@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: WP Multisite Dashboard
+ * Plugin Name: 文派多站点仪表盘
  * Plugin URI: https://wpmultisite.com/plugins/wp-multisite-dashboard
- * Description: Modern WordPress Multisite dashboard foundation, site switcher, role isolation, and WPMultisite Core bridge.
+ * Description: 文派多站点仪表盘（WP Multisite Dashboard）：现代 WordPress 多站点仪表盘、顶栏站点切换器、客户工作台隔离与多站点套件主控中心。
  * Version: 2.0.0-alpha.1
- * Author: WPMultisite.com
- * Author URI: https://wpmultisite.com
+ * Author: 文派开源
+ * Author URI: https://wpcy.com
  * License: GPLv2+
  * Text Domain: wp-multisite-dashboard
  * Domain Path: /languages
@@ -67,8 +67,6 @@ unset( $wpmud_kit_loader );
 require_once WP_MSD_PLUGIN_DIR . 'includes/Autoloader.php';
 \WPMU_Dashboard\Autoloader::register();
 
-require_once WP_MSD_PLUGIN_DIR . 'includes/class-wenpai-updater.php';
-
 /**
  * Loads plugin textdomain strictly on init@1 (zero WP 6.7+ JIT translation notices).
  *
@@ -109,6 +107,18 @@ register_activation_hook( __FILE__, 'wp_msd_activate' );
  * @return void
  */
 function wp_msd_boot(): void {
+	if ( class_exists( '\\WenPai\\PluginCore\\Updater\\UpdaterClient' ) ) {
+		( new \WenPai\PluginCore\Updater\UpdaterClient(
+			plugin_basename( WP_MSD_PLUGIN_FILE ),
+			WP_MSD_VERSION,
+			array(
+				'slug'     => 'wp-multisite-dashboard',
+				'home_url' => 'https://wpmultisite.com/',
+			)
+		) )->register();
+	} elseif ( is_readable( WP_MSD_PLUGIN_DIR . 'includes/class-wenpai-updater.php' ) ) {
+		require_once WP_MSD_PLUGIN_DIR . 'includes/class-wenpai-updater.php';
+	}
 	\WPMU_Dashboard\Core\Plugin::instance()->boot();
 }
 add_action( 'plugins_loaded', 'wp_msd_boot', 12 );

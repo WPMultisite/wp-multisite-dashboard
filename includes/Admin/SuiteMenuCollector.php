@@ -1,0 +1,339 @@
+<?php
+/**
+ * Top-level Network Admin hub menu collector & canonical redirect bridge.
+ *
+ * Promotes WP Multisite Dashboard to a top-level Network Admin menu (`文派多站点`)
+ * and automatically absorbs active WPMultisite suite plugin pages into its submenus
+ * while preserving original hook callbacks, capabilities, and backward-compatible URLs.
+ *
+ * @package WPMU_Dashboard\Admin
+ * @since   2.0.0
+ */
+
+namespace WPMU_Dashboard\Admin;
+
+if ( ! defined( 'ABSPATH' ) && ! defined( 'WPMUD_UNIT_TEST' ) ) {
+	exit;
+}
+
+/**
+ * Collects active multisite suite plugins under the top-level `wpmud-settings` hub menu.
+ */
+final class SuiteMenuCollector {
+
+	private const NETWORK_HUB_SCRIPT = 'admin.php';
+
+	/**
+	 * Explicit known network menu slugs belonging to the WPMultisite suite.
+	 *
+	 * @var array<int, string>
+	 */
+	private const KNOWN_SLUGS = array(
+		'wpmultisite-core',
+		'wp-domain-mapping',
+		'domain-mapping',
+		'domains',
+		'wpmu-domain-mapping',
+		'dm_domains_admin',
+		'wpmultisite-provision',
+		'wpmultisite-sync',
+		'wpmultisite-commerce',
+		'wp-multisite-activator',
+		'wp-multisite-cache',
+		'wp-multisite-marketing',
+		'wp-multisite-seo-toolkit',
+		'wp-multisite-subscriptions',
+		'wp-multisite-support',
+		'wp-hyperdb-manager',
+	);
+
+	/**
+	 * Slug prefixes matched automatically for active WPMultisite org plugins.
+	 *
+	 * @var array<int, string>
+	 */
+	private const SLUG_PREFIXES = array(
+		'wpmultisite-',
+		'wp-multisite-',
+		'multisite-',
+		'wpmu-',
+	);
+
+	/**
+	 * Map of absorbed plugin slug => original parent file (for canonical URL redirects).
+	 *
+	 * @var array<string, string>
+	 */
+	private static array $absorbed_origins = array();
+
+	/**
+	 * Registers hub parent filter, late menu absorption, and legacy URL redirects.
+	 */
+	public static function register_hooks(): void {
+		if ( ! function_exists( 'add_action' ) ) {
+			return;
+		}
+		if ( function_exists( 'add_filter' ) ) {
+			add_filter( 'wpmultisite_hub_parent_slug', array( __CLASS__, 'filter_hub_parent_slug' ), 10 );
+		}
+		add_action( 'network_admin_menu', array( __CLASS__, 'collect_suite_submenus' ), 999 );
+		add_action( 'admin_init', array( __CLASS__, 'maybe_redirect_legacy_network_url' ), 1 );
+		add_action( 'admin_page_access_denied', array( __CLASS__, 'maybe_redirect_legacy_network_url' ), 1 );
+	}
+
+	/**
+	 * Builds a canonical Network Admin URL for a top-level or absorbed hub page.
+	 *
+	 * @param string               $slug Page slug.
+	 * @param array<string, mixed> $args Optional extra query arguments.
+	 * @return string
+	 */
+	public static function network_page_url( string $slug, array $args = array() ): string {
+		$query = array_merge( array( 'page' => $slug ), $args );
+		if ( function_exists( 'network_admin_url' ) && function_exists( 'add_query_arg' ) ) {
+			return (string) add_query_arg( $query, network_admin_url( self::NETWORK_HUB_SCRIPT ) );
+		}
+		return '?' . http_build_query( $query );
+	}
+
+	/**
+	 * Registers the top-level Network Admin hub menu (`主控`) and its primary submenu.
+	 *
+	 * @param array<string, mixed> $brand    Resolved brand identity.
+	 * @param callable             $callback Settings page render callback.
+	 * @return string Registered hook suffix.
+	 */
+	public static function register_hub_menu( array $brand, callable $callback ): string {
+		$label = __( '主控', 'wp-multisite-dashboard' );
+		$title = ! empty( $brand['whitelabel_active'] )
+			? (string) $brand['brand_name']
+			: __( '文派多站点', 'wp-multisite-dashboard' );
+
+		$hook = '';
+		if ( class_exists( '\\Wenpai_Admin_Menu', false ) ) {
+			$hook = (string) \Wenpai_Admin_Menu::register(
+				array(
+					'slug'       => SettingsPage::PAGE_SLUG,
+					'label'      => $label,
+					'title'      => $title,
+					'capability' => 'manage_network_options',
+					'render'     => $callback,
+					'top_level'  => true,
+					'network'    => true,
+					'icon'       => \WPMU_Dashboard\Icons\GutenbergIcons::brand_mark_data_uri(),
+					'position'   => 3,
+					'submenus'   => array(
+						array(
+							'slug'       => SettingsPage::PAGE_SLUG,
+							'label'      => __( '仪表盘设置', 'wp-multisite-dashboard' ),
+							'title'      => $title,
+							'capability' => 'manage_network_options',
+							'render'     => $callback,
+						),
+					),
+				)
+			);
+			return $hook;
+		}
+		if ( function_exists( 'add_submenu_page' ) ) {
+			return (string) add_submenu_page(
+				'settings.php',
+				$title,
+				$label,
+				'manage_network_options',
+				SettingsPage::PAGE_SLUG,
+				$callback
+			);
+		}
+		return $hook;
+	}
+
+	/**
+	 * Exposes the top-level hub slug to cooperating WPMultisite plugins.
+	 */
+	public static function filter_hub_parent_slug(): string {
+		return SettingsPage::PAGE_SLUG;
+	}
+
+	/**
+	 * Returns whether a network admin menu slug belongs to an absorbable WPMultisite suite plugin.
+	 *
+	 * @param string $slug Candidate menu slug.
+	 * @return bool
+	 */
+	public static function matches_suite_slug( string $slug ): bool {
+		$clean = strtolower( trim( $slug ) );
+		if ( '' === $clean || SettingsPage::PAGE_SLUG === $clean || false !== strpos( $clean, '.php' ) ) {
+			return false;
+		}
+		$allowed = self::KNOWN_SLUGS;
+		if ( function_exists( 'apply_filters' ) ) {
+			$filtered = apply_filters( 'wpmu_dashboard_absorbed_menu_slugs', $allowed );
+			if ( is_array( $filtered ) ) {
+				$allowed = $filtered;
+			}
+		}
+		if ( in_array( $clean, $allowed, true ) ) {
+			return true;
+		}
+		foreach ( self::SLUG_PREFIXES as $prefix ) {
+			if ( 0 === strpos( $clean, $prefix ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Moves active WPMultisite suite plugin menus into submenus of `wpmud-settings`.
+	 */
+	public static function collect_suite_submenus(): void {
+		global $menu, $submenu, $_parent_pages, $_registered_pages;
+
+		$hub = SettingsPage::PAGE_SLUG;
+		if ( ! is_array( $submenu ) || ! isset( $submenu[ $hub ] ) ) {
+			return;
+		}
+
+		$existing = array();
+		foreach ( (array) $submenu[ $hub ] as $item ) {
+			if ( isset( $item[2] ) ) {
+				$existing[ (string) $item[2] ] = true;
+			}
+		}
+
+		// 1. Absorb suite submenus registered under core network parents (`settings.php`, `sites.php`, `plugins.php`).
+		foreach ( array( 'settings.php', 'sites.php', 'plugins.php' ) as $parent ) {
+			if ( empty( $submenu[ $parent ] ) || ! is_array( $submenu[ $parent ] ) ) {
+				continue;
+			}
+			foreach ( $submenu[ $parent ] as $idx => $item ) {
+				$slug = isset( $item[2] ) ? (string) $item[2] : '';
+				if ( ! self::matches_suite_slug( $slug ) ) {
+					continue;
+				}
+				unset( $submenu[ $parent ][ $idx ] );
+				if ( ! isset( $existing[ $slug ] ) ) {
+					$submenu[ $hub ][] = array(
+						(string) ( $item[0] ?? $slug ),
+						(string) ( $item[1] ?? 'manage_network_options' ),
+						$slug,
+						(string) ( $item[3] ?? $item[0] ?? $slug ),
+					);
+					$existing[ $slug ] = true;
+				}
+				self::rebind_page_hooks( $slug, $parent, $hub );
+				if ( is_array( $_parent_pages ) ) {
+					$_parent_pages[ $slug ] = $hub;
+				}
+				self::$absorbed_origins[ $slug ] = $parent;
+			}
+		}
+
+		// 2. Absorb top-level suite plugin menus into `wpmud-settings` submenus.
+		if ( is_array( $menu ) ) {
+			foreach ( $menu as $pos => $item ) {
+				$slug = isset( $item[2] ) ? (string) $item[2] : '';
+				if ( ! self::matches_suite_slug( $slug ) ) {
+					continue;
+				}
+				unset( $menu[ $pos ] );
+				if ( ! isset( $existing[ $slug ] ) ) {
+					$submenu[ $hub ][] = array(
+						(string) ( $item[0] ?? $slug ),
+						(string) ( $item[1] ?? 'manage_network_options' ),
+						$slug,
+						(string) ( $item[3] ?? $item[0] ?? $slug ),
+					);
+					$existing[ $slug ] = true;
+				}
+				self::rebind_page_hooks( $slug, '', $hub );
+				if ( is_array( $_parent_pages ) ) {
+					$_parent_pages[ $slug ] = $hub;
+				}
+				// Preserve nested child submenus of an absorbed top-level plugin if distinct.
+				if ( isset( $submenu[ $slug ] ) && is_array( $submenu[ $slug ] ) ) {
+					unset( $submenu[ $slug ] );
+				}
+				self::$absorbed_origins[ $slug ] = self::NETWORK_HUB_SCRIPT;
+			}
+		}
+	}
+
+	/**
+	 * Redirects legacy settings submenu URLs for hub or absorbed suite pages to the canonical top-level hub URL.
+	 */
+	public static function maybe_redirect_legacy_network_url(): void {
+		if ( ! function_exists( 'is_network_admin' ) || ! is_network_admin() ) {
+			return;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only canonical URL redirect.
+		$page = isset( $_GET['page'] ) ? sanitize_key( (string) wp_unslash( $_GET['page'] ) ) : '';
+		if ( '' === $page ) {
+			return;
+		}
+		$script = isset( $GLOBALS['pagenow'] ) ? (string) $GLOBALS['pagenow'] : '';
+		if ( '' === $script && isset( $_SERVER['SCRIPT_NAME'] ) ) {
+			$script = basename( sanitize_text_field( (string) wp_unslash( $_SERVER['SCRIPT_NAME'] ) ) );
+		}
+		$is_own_legacy      = SettingsPage::PAGE_SLUG === $page && 'settings.php' === $script;
+		$is_absorbed_legacy = isset( self::$absorbed_origins[ $page ] ) && $script === self::$absorbed_origins[ $page ] && self::NETWORK_HUB_SCRIPT !== $script;
+		if ( ! $is_own_legacy && ! $is_absorbed_legacy ) {
+			return;
+		}
+		if ( function_exists( 'current_user_can' ) && ! current_user_can( 'manage_network_options' ) ) {
+			return;
+		}
+
+		$extra = array();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preserving safe navigation params across 302.
+		foreach ( $_GET as $k => $v ) {
+			$ck = sanitize_key( (string) $k );
+			if ( '' === $ck || 'page' === $ck || ! is_scalar( $v ) ) {
+				continue;
+			}
+			$extra[ $ck ] = sanitize_text_field( (string) wp_unslash( (string) $v ) );
+		}
+		if ( function_exists( 'wp_safe_redirect' ) ) {
+			wp_safe_redirect( self::network_page_url( $page, $extra ) );
+			exit;
+		}
+	}
+
+	/**
+	 * Bridges WordPress render & load hooks from an absorbed page's old parent to the new hub parent.
+	 *
+	 * @param string $slug       Absorbed page slug.
+	 * @param string $old_parent Previous parent file (empty string for former top-level page).
+	 * @param string $new_parent New top-level hub slug.
+	 */
+	private static function rebind_page_hooks( string $slug, string $old_parent, string $new_parent ): void {
+		global $_registered_pages;
+
+		if ( ! function_exists( 'get_plugin_page_hookname' ) || ! function_exists( 'add_action' ) ) {
+			return;
+		}
+		$old_hook = (string) get_plugin_page_hookname( $slug, $old_parent );
+		$new_hook = (string) get_plugin_page_hookname( $slug, $new_parent );
+		if ( '' === $new_hook ) {
+			return;
+		}
+		if ( is_array( $_registered_pages ) ) {
+			$_registered_pages[ $new_hook ] = true;
+		}
+		if ( '' !== $old_hook && $old_hook !== $new_hook ) {
+			add_action(
+				$new_hook,
+				static function () use ( $old_hook ): void {
+					do_action( $old_hook );
+				}
+			);
+			add_action(
+				'load-' . $new_hook,
+				static function () use ( $old_hook ): void {
+					do_action( 'load-' . $old_hook );
+				}
+			);
+		}
+	}
+}

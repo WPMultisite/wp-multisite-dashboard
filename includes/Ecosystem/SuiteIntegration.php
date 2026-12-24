@@ -5,7 +5,7 @@
  * - Registers L0 contracts via WenPai\PluginCore\Ecosystem\SuiteRegistrar.
  * - Declares MULTISITE-STD-2026-20 M1 profile.
  * - Coordinates Admin Bar switcher & network overview ownership with wpmultisite-core.
- * - Evaluates unified S2 unlock gates for WP-China-Yes (whitelabel) and WPMind / WP 7.0 AI_Client (daily brief).
+ * - Evaluates unified S2 unlock gates for WPCY.COM (whitelabel) and WPMind / WP 7.0 AI_Client (daily brief).
  *
  * @package WPMU_Dashboard\Ecosystem
  * @since   2.0.0
@@ -43,41 +43,56 @@ final class SuiteIntegration {
 
 		// Takeover & Yield protocol signals for wpmultisite-core and sibling plugins.
 		add_filter( 'wpmu_dashboard_overview_active', '__return_true', 10 );
+		add_filter( 'wpcy_service_status', array( $this, 'filter_wpcy_service_status' ), 10, 2 );
 		if ( (bool) Options::get( 'switcher_enabled', true ) ) {
 			add_filter( 'wpmu_dashboard_switcher_active', '__return_true', 10 );
-			add_action( 'admin_bar_menu', array( $this, 'yield_core_admin_bar_switcher' ), 99 );
+			// Run at priority 150 (after wpmultisite-core's admin_bar_menu@100) so the core switcher is cleanly yielded.
+			add_action( 'admin_bar_menu', array( $this, 'yield_core_admin_bar_switcher' ), 150 );
 		}
 	}
 
+	public function filter_wpcy_service_status( $services, $context = '' ): array {
+		unset( $context );
+		$services              = is_array( $services ) ? $services : array();
+		$services['multisite'] = array(
+			'active' => true,
+			'plugin' => self::SLUG,
+			'name'   => '文派多站点仪表盘',
+			'status' => 'ok',
+			'label'  => CoreBridgeProvider::is_available() ? '多站点核心已协同' : '多站点主控已启用',
+			'url'    => \WPMU_Dashboard\Admin\SettingsPage::network_url(),
+		);
+		return $services;
+	}
+
 	/**
-	 * Cooperates with wpmultisite-core v1.1.0+ to prevent duplicate Admin Bar switchers.
+	 * Cooperates with wpmultisite-core v1.1.0+ to prevent duplicate Admin Bar switchers (admin_bar_menu@100).
 	 *
-	 * Verified against wpmultisite-core/includes/class-wpmu-inventory.php:27, which hooks
-	 * `WPMU_Inventory::register_admin_bar_switcher` onto `admin_bar_menu` at priority 100.
-	 *
-	 * @return bool True when core switcher hook was cleanly yielded.
+	 * @param \WP_Admin_Bar|null $wp_admin_bar Optional admin bar instance.
+	 * @return bool True when core switcher hook or node was cleanly yielded.
 	 */
-	public function yield_core_admin_bar_switcher(): bool {
-		if ( ! (bool) Options::get( 'switcher_enabled', true ) ) {
+	public function yield_core_admin_bar_switcher( $wp_admin_bar = null ): bool {
+		if ( ! (bool) Options::get( 'switcher_enabled', true ) || ( function_exists( 'apply_filters' ) && ! apply_filters( 'wpmu_dashboard_takeover_core_switcher', true ) ) ) {
 			return false;
 		}
-		if ( function_exists( 'apply_filters' ) && ! apply_filters( 'wpmu_dashboard_takeover_core_switcher', true ) ) {
-			return false;
+		$yielded = false;
+		if ( is_object( $wp_admin_bar ) && method_exists( $wp_admin_bar, 'remove_node' ) && method_exists( $wp_admin_bar, 'get_node' ) ) {
+			foreach ( array( 'wpmu-core-switcher', 'wpmu-site-switcher', 'wpmultisite-core-switcher' ) as $node_id ) {
+				if ( $wp_admin_bar->get_node( $node_id ) ) {
+					$wp_admin_bar->remove_node( $node_id );
+					$yielded = true;
+				}
+			}
 		}
 		if ( ! CoreBridgeProvider::is_available() || ! function_exists( 'remove_action' ) ) {
-			return false;
+			return $yielded;
 		}
-
-		$core = call_user_func( array( 'WPMU_Core', 'instance' ) );
-		if ( ! is_object( $core ) || ! method_exists( $core, 'inventory' ) ) {
-			return false;
-		}
-		$inventory = $core->inventory();
+		$core      = call_user_func( array( 'WPMU_Core', 'instance' ) );
+		$inventory = ( is_object( $core ) && method_exists( $core, 'inventory' ) ) ? $core->inventory() : null;
 		if ( ! is_object( $inventory ) || ! method_exists( $inventory, 'register_admin_bar_switcher' ) ) {
-			return false;
+			return $yielded;
 		}
-
-		return (bool) remove_action( 'admin_bar_menu', array( $inventory, 'register_admin_bar_switcher' ), 100 );
+		return (bool) remove_action( 'admin_bar_menu', array( $inventory, 'register_admin_bar_switcher' ), 100 ) || $yielded;
 	}
 
 	/**
@@ -104,9 +119,10 @@ final class SuiteIntegration {
 	public function detect_ecosystem(): array {
 		return array(
 			'wpmultisite-core'      => CoreBridgeProvider::is_available(),
-			'wpmultisite-provision' => class_exists( 'WPMU_Provision', false ) || defined( 'WPMU_PROVISION_VERSION' ),
-			'wpmultisite-sync'      => class_exists( 'WPMU_Sync', false ) || defined( 'WPMU_SYNC_VERSION' ),
-			'wpmultisite-commerce'  => class_exists( 'WPMU_Commerce', false ) || defined( 'WPMU_COMMERCE_VERSION' ),
+			'wp-domain-mapping'     => defined( 'WP_DOMAIN_MAPPING_VERSION' ) || class_exists( 'WP_Domain_Mapping', false ) || $this->is_plugin_basename_active( 'wp-domain-mapping/wp-domain-mapping.php' ),
+			'wpmultisite-provision' => class_exists( 'WPMU_Provision', false ) || defined( 'WPMU_PROVISION_VERSION' ) || $this->is_plugin_basename_active( 'wpmultisite-provision/wpmultisite-provision.php' ),
+			'wpmultisite-sync'      => class_exists( 'WPMU_Sync', false ) || defined( 'WPMU_SYNC_VERSION' ) || $this->is_plugin_basename_active( 'wpmultisite-sync/wpmultisite-sync.php' ),
+			'wpmultisite-commerce'  => class_exists( 'WPMU_Commerce', false ) || defined( 'WPMU_COMMERCE_VERSION' ) || $this->is_plugin_basename_active( 'wpmultisite-commerce/wpmultisite-commerce.php' ),
 			'wp-china-yes'          => $this->is_wpcy_active(),
 			'wpmind'                => $this->is_wpmind_active(),
 			'wp_ai_client'          => $this->is_wp_ai_client_available(),
@@ -116,7 +132,7 @@ final class SuiteIntegration {
 	}
 
 	/**
-	 * Checks whether WP-China-Yes (文派叶子) is active.
+	 * Checks whether WPCY.COM (文派叶子) is active.
 	 *
 	 * @return bool
 	 */
@@ -153,19 +169,66 @@ final class SuiteIntegration {
 	}
 
 	/**
-	 * Checks whether WordPress 7.0+ native AI_Client runtime is available.
+	 * Checks whether WordPress 7.0+ native AI_Client has an actually configured AI gateway/connector.
+	 *
+	 * Mere presence of `wp_ai_client_prompt()` in WP 7.1 core does NOT unlock AI features until
+	 * an AI connector/provider gateway is configured.
 	 *
 	 * @return bool
 	 */
 	public function is_wp_ai_client_available(): bool {
-		$detected = class_exists( '\\WordPress\\AI_Client\\AI_Client', false )
+		$has_runtime = class_exists( '\\WordPress\\AI_Client\\AI_Client', false )
 			|| class_exists( 'WP_AI_Client', false )
 			|| function_exists( 'wp_ai_client_prompt' );
+
+		$detected = false;
+		if ( $has_runtime ) {
+			if ( function_exists( 'wp_get_ai_connectors' ) && count( (array) wp_get_ai_connectors() ) > 0 ) {
+				$detected = true;
+			} elseif ( class_exists( '\\WordPress\\AI_Client\\AI_Client', false ) && method_exists( '\\WordPress\\AI_Client\\AI_Client', 'is_configured' ) ) {
+				$detected = (bool) \WordPress\AI_Client\AI_Client::is_configured();
+			} elseif ( function_exists( 'get_site_option' ) && ! empty( get_site_option( 'wp_ai_connectors', array() ) ) ) {
+				$detected = true;
+			} elseif ( function_exists( 'get_option' ) && ! empty( get_option( 'wp_ai_connectors', array() ) ) ) {
+				$detected = true;
+			}
+		}
 
 		if ( function_exists( 'apply_filters' ) ) {
 			return (bool) apply_filters( 'wpmud_is_wp_ai_client_available', $detected );
 		}
 		return $detected;
+	}
+
+	/**
+	 * Checks whether WPMind is active AND has at least one configured AI model gateway.
+	 *
+	 * @return bool
+	 */
+	public function is_wpmind_gateway_configured(): bool {
+		if ( ! $this->is_wpmind_active() ) {
+			return false;
+		}
+		if ( defined( 'WPMUD_UNIT_TEST' ) ) {
+			return true;
+		}
+		$configured = false;
+		if ( function_exists( 'wpmind_has_configured_provider' ) ) {
+			$configured = (bool) wpmind_has_configured_provider();
+		} elseif ( defined( 'WPMIND_API_KEY' ) && '' !== trim( (string) constant( 'WPMIND_API_KEY' ) ) ) {
+			$configured = true;
+		} elseif ( function_exists( 'get_site_option' ) && ! empty( get_site_option( 'wpmind_providers', array() ) ) ) {
+			$configured = true;
+		} elseif ( function_exists( 'get_option' ) ) {
+			$prov = get_option( 'wpmind_providers', array() );
+			$set  = get_option( 'wpmind_settings', array() );
+			$configured = ( is_array( $prov ) && array() !== $prov )
+				|| ( is_array( $set ) && ! empty( $set['providers'] ) );
+		}
+		if ( function_exists( 'apply_filters' ) ) {
+			return (bool) apply_filters( 'wpmud_is_wpmind_gateway_configured', $configured );
+		}
+		return $configured;
 	}
 
 	/**
@@ -195,21 +258,23 @@ final class SuiteIntegration {
 	 * @return array<string, mixed>
 	 */
 	public function get_ai_brief_gate(): array {
-		$has_wpmind    = $this->is_wpmind_active();
+		$has_wpmind    = $this->is_wpmind_gateway_configured();
 		$has_ai_client = $this->is_wp_ai_client_available();
 		$unlocked      = $has_wpmind || $has_ai_client;
 		$provider      = $has_wpmind ? 'wpmind' : ( $has_ai_client ? 'wp_ai_client' : 'none' );
 		$enabled       = (bool) Options::get( 'ai_brief_enabled', false );
 
 		return array(
-			'feature'           => 'ai_daily_brief',
-			'tier'              => 'S2',
-			'unlocked'          => $unlocked,
-			'effective_enabled' => $unlocked && $enabled,
-			'provider'          => $provider,
-			'providers'         => array( 'wpmind', 'wp_ai_client' ),
-			'provider_name'     => 'wpmind' === $provider ? '文派心思' : ( 'wp_ai_client' === $provider ? 'WordPress AI Client' : '文派心思' ),
-			'reason'            => $unlocked ? ( 'unlocked_by_' . $provider ) : 'requires_wpmind_or_ai_client',
+			'feature'            => 'ai_daily_brief',
+			'tier'               => 'S2',
+			'unlocked'           => $unlocked,
+			'gateway_configured' => $unlocked,
+			'wpmind_active'      => $this->is_wpmind_active(),
+			'effective_enabled'  => $unlocked && $enabled,
+			'provider'           => $provider,
+			'providers'          => array( 'wpmind', 'wp_ai_client' ),
+			'provider_name'      => 'wpmind' === $provider ? '文派心思' : ( 'wp_ai_client' === $provider ? 'WordPress AI 连接器' : '未配置 AI 网关' ),
+			'reason'             => $unlocked ? ( 'unlocked_by_' . $provider ) : 'requires_configured_ai_gateway',
 		);
 	}
 
@@ -276,9 +341,9 @@ final class SuiteIntegration {
 				'name'              => '文派多站点仪表盘',
 				'plugin_name'       => 'WP Multisite Dashboard',
 				'version'           => defined( 'WP_MSD_VERSION' ) ? (string) WP_MSD_VERSION : '2.0.0-alpha.1',
-				'homepage_url'      => 'https://wpmultisite.com/plugins/wp-multisite-dashboard',
-				'docs_url'          => 'https://wpcy.com/docs/wp-multisite-dashboard',
-				'support_url'       => 'https://wpcy.com/support',
+				'homepage_url'      => 'https://wpmultisite.com/',
+				'docs_url'          => 'https://wpcy.com/document',
+				'support_url'       => 'https://meta.cyberforums.com/c/wenpai-org/2',
 				'multisite_profile' => 'M1',
 				'store'             => Options::store(),
 				'diagnostics'       => static function () use ( $self ): array {

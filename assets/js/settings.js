@@ -1,134 +1,100 @@
+/**
+ * WP Multisite Dashboard v2.0.0: Settings console interactions.
+ * Handles preset selection, widget list reordering, segmented scope switcher,
+ * and progressive disclosure for conditional field groups.
+ */
 (function () {
 	'use strict';
 
 	var cfg = window.wpmudSettingsConfig || {};
-	var i18n = cfg.i18n || {};
 
-	// 1. Live Mini-Admin Previewer (Appearance Tab)
-	var mini = document.querySelector('[data-wpmud-mini-admin]');
-	var miniBrand = document.querySelector('[data-wpmud-preview-brand]');
-	if (mini) {
-		document.querySelectorAll('[data-wpmud-preview]').forEach(function (el) {
-			var kind = el.getAttribute('data-wpmud-preview');
-			el.addEventListener('input', function () {
-				if (kind === 'brand' && miniBrand) {
-					miniBrand.textContent = el.value.trim() || '文派多站点';
-				}
-				if (kind === 'accent') {
-					var val = el.value.trim();
-					if (/^#[0-9a-fA-F]{6}$/.test(val)) {
-						mini.style.setProperty('--wenpai-accent', val);
-					}
-				}
-			});
-			el.addEventListener('change', function () {
-				if (kind === 'skin') {
-					mini.setAttribute('data-skin', el.checked ? 'on' : 'off');
-				}
-			});
-		});
-	}
-
-	// 2. Composable Widgets & Presets (Widgets Tab)
-	var presetInput = document.getElementById('wpmud-active-preset-input');
-	var recipePre = document.getElementById('wpmud-recipe-json');
-
-	function syncRecipePreview() {
-		if (!recipePre) {
-			return;
-		}
-		var collect = function (scope) {
-			var ids = [];
-			document.querySelectorAll('[data-wpmud-sortable="' + scope + '"] input[type="checkbox"]:checked').forEach(function (cb) {
-				ids.push(cb.value);
-			});
-			return ids;
-		};
-		var payload = {
-			preset: presetInput ? presetInput.value : (cfg.activePreset || 'standard'),
-			network: collect('network'),
-			subsite: collect('subsite')
-		};
-		recipePre.textContent = JSON.stringify(payload, null, 2);
-	}
-
-	function applyPresetToLists(presetId) {
+	function applyPreset(presetId) {
 		var presets = cfg.presets || {};
-		var preset = presets[presetId];
-		if (!preset) {
+		var p = presets[presetId];
+		if (!p) { return; }
+		if (!p.unlocked) {
+			if (window.wenpaiToast) { window.wenpaiToast((cfg.i18n && cfg.i18n.lockedAlert) || '需先连接 Weixiaoduo.com 账号', 'warn'); }
 			return;
 		}
-		['network', 'subsite'].forEach(function (scope) {
-			var list = document.querySelector('[data-wpmud-sortable="' + scope + '"]');
-			if (!list) {
-				return;
-			}
-			var wanted = scope === 'network' ? (preset.network_widgets || []) : (preset.subsite_widgets || []);
-			wanted.forEach(function (wid) {
-				var item = list.querySelector('[data-widget-id="' + wid + '"]');
-				if (item) {
-					list.appendChild(item);
-				}
-			});
-			list.querySelectorAll('.wpmud-widget-item').forEach(function (item) {
-				var wid = item.getAttribute('data-widget-id');
-				var cb = item.querySelector('input[type="checkbox"]');
-				if (cb) {
-					cb.checked = wanted.indexOf(wid) !== -1;
-				}
-			});
+		var hidden = document.getElementById('wpmud-active-preset-input');
+		if (hidden) { hidden.value = presetId; }
+		document.querySelectorAll('[data-wpmud-preset]').forEach(function (el) {
+			var match = el.getAttribute('data-wpmud-preset') === presetId;
+			var card = el.closest('.choice') || el;
+			card.classList.toggle('is-on', match);
+			card.classList.toggle('is-selected', match);
 		});
-		syncRecipePreview();
+		syncScope('network', p.network || []);
+		syncScope('subsite', p.subsite || []);
+	}
+
+	function syncScope(scope, enabledIds) {
+		var list = document.querySelector('[data-wpmud-sortable="' + scope + '"]');
+		if (!list) { return; }
+		var map = {};
+		Array.prototype.forEach.call(list.children, function (li) {
+			var id = li.getAttribute('data-widget-id');
+			if (id) { map[id] = li; }
+			var cb = li.querySelector('input[type="checkbox"]');
+			if (cb) { cb.checked = enabledIds.indexOf(id) !== -1; }
+		});
+		enabledIds.forEach(function (id) {
+			if (map[id]) { list.appendChild(map[id]); }
+		});
+		Object.keys(map).forEach(function (id) {
+			if (enabledIds.indexOf(id) === -1) { list.appendChild(map[id]); }
+		});
 	}
 
 	document.addEventListener('click', function (ev) {
-		var card = ev.target.closest('[data-wpmud-preset]');
-		if (card) {
-			var unlocked = card.getAttribute('data-unlocked') === '1';
-			if (!unlocked) {
-				window.alert(i18n.lockedAlert || '薇晓朵站群商业预设需先连接 weixiaoduo.com 账号后才可启用。');
-				return;
+		var panelBtn = ev.target.closest('[data-wpmud-toggle-panel]');
+		if (panelBtn) {
+			var pid = panelBtn.getAttribute('data-wpmud-toggle-panel') || '';
+			var box = pid ? document.getElementById(pid) : null;
+			if (box) {
+				var willOpen = box.hidden;
+				box.hidden = !willOpen;
+				panelBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
 			}
-			var pid = card.getAttribute('data-wpmud-preset');
-			if (presetInput) {
-				presetInput.value = pid;
-			}
-			document.querySelectorAll('[data-wpmud-preset]').forEach(function (b) {
-				b.classList.toggle('is-selected', b === card);
-			});
-			applyPresetToLists(pid);
 			return;
 		}
-
+		var scopeBtn = ev.target.closest('[data-wpmud-scope-tab]');
+		if (scopeBtn) {
+			var targetScope = scopeBtn.getAttribute('data-wpmud-scope-tab') || 'network';
+			document.querySelectorAll('[data-wpmud-scope-tab]').forEach(function (btn) {
+				btn.classList.toggle('on', btn.getAttribute('data-wpmud-scope-tab') === targetScope);
+			});
+			document.querySelectorAll('[data-wpmud-scope-panel]').forEach(function (panel) {
+				panel.hidden = panel.getAttribute('data-wpmud-scope-panel') !== targetScope;
+			});
+			return;
+		}
 		var moveBtn = ev.target.closest('[data-wpmud-move]');
 		if (moveBtn) {
 			var dir = moveBtn.getAttribute('data-wpmud-move');
-			var item = moveBtn.closest('.wpmud-widget-item');
-			if (!item || !item.parentElement) {
-				return;
+			var row = moveBtn.closest('.wpmud-kit-list-item');
+			var parent = row && row.parentElement;
+			if (!row || !parent) { return; }
+			if ('up' === dir && row.previousElementSibling) {
+				parent.insertBefore(row, row.previousElementSibling);
+			} else if ('down' === dir && row.nextElementSibling) {
+				parent.insertBefore(row.nextElementSibling, row);
 			}
-			if (dir === 'up' && item.previousElementSibling) {
-				item.parentElement.insertBefore(item, item.previousElementSibling);
-			} else if (dir === 'down' && item.nextElementSibling) {
-				item.parentElement.insertBefore(item.nextElementSibling, item);
-			}
-			syncRecipePreview();
-			return;
-		}
-
-		var copyBtn = ev.target.closest('[data-wpmud-copy-recipe]');
-		if (copyBtn && recipePre && navigator.clipboard) {
-			navigator.clipboard.writeText(recipePre.textContent || '').then(function () {
-				var old = copyBtn.textContent;
-				copyBtn.textContent = i18n.copied || '已复制挂件组合配置 JSON。';
-				setTimeout(function () { copyBtn.textContent = old; }, 1800);
-			}).catch(function () {});
 		}
 	});
 
 	document.addEventListener('change', function (ev) {
-		if (ev.target.closest('[data-wpmud-sortable]')) {
-			syncRecipePreview();
+		var presetRadio = ev.target && ev.target.matches && ev.target.matches('input[data-wpmud-preset]') ? ev.target : null;
+		if (presetRadio) {
+			applyPreset(presetRadio.getAttribute('data-wpmud-preset') || '');
+			return;
+		}
+		var toggle = ev.target && ev.target.matches && ev.target.matches('[data-wpmud-toggle-target]') ? ev.target : null;
+		if (!toggle) { return; }
+		var panelId = toggle.getAttribute('data-wpmud-toggle-target') || '';
+		var panel = panelId ? document.getElementById(panelId) : null;
+		if (panel) {
+			panel.hidden = !toggle.checked;
 		}
 	});
 })();

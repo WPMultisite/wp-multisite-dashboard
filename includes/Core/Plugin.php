@@ -2,10 +2,8 @@
 /**
  * Main service container for WP Multisite Dashboard v2.0.0.
  *
- * Coordinates backend services (migration, dual-kernel ecosystem integration, snapshot runner,
- * data provider selection, bypass guard, read-only Abilities, export/import) and Phase 2 UI
- * surfaces (composable widget registry, native-inherited skin, topbar site switcher,
- * role isolation, REST API, and `.wenpai-app` settings console).
+ * Coordinates backend services, composable widgets, WenPai Ecosystem Services governance,
+ * native-inherited admin skin, site switcher, role isolation, REST API, and settings console.
  *
  * @package WPMU_Dashboard\Core
  * @since   2.0.0
@@ -24,6 +22,8 @@ use WPMU_Dashboard\Data\SnapshotRunner;
 use WPMU_Dashboard\Data\StandaloneProvider;
 use WPMU_Dashboard\Ecosystem\AccountGate;
 use WPMU_Dashboard\Ecosystem\SuiteIntegration;
+use WPMU_Dashboard\Ecosystem\WenPaiInstallTab;
+use WPMU_Dashboard\Rest\EcosystemRestController;
 use WPMU_Dashboard\Rest\RestController;
 use WPMU_Dashboard\Security\SettingsExportImport;
 use WPMU_Dashboard\Skin\BypassGuard;
@@ -49,15 +49,16 @@ final class Plugin {
 	private WidgetRegistry $widget_registry;
 	private BypassGuard $bypass_guard;
 	private SettingsExportImport $export_import;
-	private ?DataProviderInterface $provider = null;
-	private ?DashboardAbilities $abilities   = null;
-	private ?RestController $rest            = null;
-	private ?AdminSkin $admin_skin           = null;
-	private ?SiteSwitcher $site_switcher     = null;
-	private ?RoleIsolation $role_isolation   = null;
-	private ?NetworkWidgets $network_widgets = null;
-	private ?SubsiteWidgets $subsite_widgets = null;
-	private ?SettingsPage $settings_page     = null;
+	private ?DataProviderInterface $provider        = null;
+	private ?DashboardAbilities $abilities          = null;
+	private ?RestController $rest                   = null;
+	private ?EcosystemRestController $eco_rest      = null;
+	private ?AdminSkin $admin_skin                  = null;
+	private ?SiteSwitcher $site_switcher            = null;
+	private ?RoleIsolation $role_isolation          = null;
+	private ?NetworkWidgets $network_widgets        = null;
+	private ?SubsiteWidgets $subsite_widgets        = null;
+	private ?SettingsPage $settings_page            = null;
 
 	public static function instance(): self {
 		if ( null === self::$instance ) {
@@ -80,11 +81,6 @@ final class Plugin {
 		$this->export_import     = new SettingsExportImport();
 	}
 
-	/**
-	 * Boots all backend and admin UI services on `plugins_loaded` priority 12.
-	 *
-	 * @return void
-	 */
 	public function boot(): void {
 		if ( $this->booted ) {
 			return;
@@ -101,11 +97,13 @@ final class Plugin {
 		Migration::maybe_migrate();
 
 		$this->suite_integration->register_hooks();
+		( new WenPaiInstallTab( $this->account_gate ) )->register_hooks();
 		$this->snapshot_runner->register_hooks();
 		$this->bypass_guard->register_hooks();
 		$this->export_import->register_hooks();
 		$this->abilities()->register_hooks();
 		$this->rest()->register_hooks();
+		$this->ecosystem_rest()->register_hooks();
 		$this->admin_skin()->register_hooks();
 		$this->site_switcher()->register_hooks();
 		$this->role_isolation()->register_hooks();
@@ -127,29 +125,12 @@ final class Plugin {
 		return $this->provider;
 	}
 
-	public function snapshot_runner(): SnapshotRunner {
-		return $this->snapshot_runner;
-	}
-
-	public function suite(): SuiteIntegration {
-		return $this->suite_integration;
-	}
-
-	public function account_gate(): AccountGate {
-		return $this->account_gate;
-	}
-
-	public function widget_registry(): WidgetRegistry {
-		return $this->widget_registry;
-	}
-
-	public function bypass_guard(): BypassGuard {
-		return $this->bypass_guard;
-	}
-
-	public function export_import(): SettingsExportImport {
-		return $this->export_import;
-	}
+	public function snapshot_runner(): SnapshotRunner { return $this->snapshot_runner; }
+	public function suite(): SuiteIntegration { return $this->suite_integration; }
+	public function account_gate(): AccountGate { return $this->account_gate; }
+	public function widget_registry(): WidgetRegistry { return $this->widget_registry; }
+	public function bypass_guard(): BypassGuard { return $this->bypass_guard; }
+	public function export_import(): SettingsExportImport { return $this->export_import; }
 
 	public function abilities(): DashboardAbilities {
 		if ( null === $this->abilities ) {
@@ -163,6 +144,13 @@ final class Plugin {
 			$this->rest = new RestController( $this->provider(), $this->snapshot_runner, $this->widget_registry, $this->account_gate );
 		}
 		return $this->rest;
+	}
+
+	public function ecosystem_rest(): EcosystemRestController {
+		if ( null === $this->eco_rest ) {
+			$this->eco_rest = new EcosystemRestController();
+		}
+		return $this->eco_rest;
 	}
 
 	public function admin_skin(): AdminSkin {

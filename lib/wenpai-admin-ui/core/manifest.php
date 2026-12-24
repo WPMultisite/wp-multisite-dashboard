@@ -40,6 +40,8 @@ return array(
 	'ControlPlane/AgentControlState.php',
 	'Telemetry/UsageBeacon.php',
 	'Ecosystem/SuiteRegistrar.php',
+	'Ecosystem/PackageInstaller.php',
+	'Ecosystem/InstallTab.php',
 	'Abilities/AbilityContract.php',
 	'Abilities/WriteGuardStore.php',
 	'Abilities/WriteGuard.php',
