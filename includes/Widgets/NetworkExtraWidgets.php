@@ -135,14 +135,14 @@ final class NetworkExtraWidgets {
 		$rows = $hide_wl
 			? array(
 				array( 'slug' => 'wpmultisite-core', 'ico' => 'category', 'brand' => '', 'label' => __( '多站点核心桥接', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-core', ! empty( $eco['wpmultisite-core'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'wpmultisite-core' ) ),
-				array( 'slug' => 'wp-domain-mapping', 'ico' => 'link', 'brand' => '', 'label' => __( '多站点域名绑定', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-domain-mapping', ! empty( $eco['wp-domain-mapping'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'wp-domain-mapping' ) ),
+				array( 'slug' => 'wp-domain-mapping', 'ico' => 'link', 'brand' => '', 'label' => __( '多站点域名绑定', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-domain-mapping', ! empty( $eco['wp-domain-mapping'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'domain-mapping' ) ),
 				array( 'slug' => 'wpbee', 'ico' => 'cloud', 'brand' => '', 'label' => __( '站群远程运维连接器', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpbee', ! empty( $eco['wpbee'] ) ), 'manage' => $net_set( 'settings.php?page=wpbee-network' ) ),
 				array( 'slug' => 'wp-china-yes', 'ico' => 'layout', 'brand' => '', 'label' => __( '白标视觉引擎', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-china-yes', ! empty( $eco['wp-china-yes'] ) ), 'manage' => $settings_url . '&tab=overview' ),
 				array( 'slug' => 'wpmind', 'ico' => 'tip', 'brand' => '', 'label' => __( '每日智能简报', 'wp-multisite-dashboard' ), 'state' => $ai_state, 'manage' => $net_set( 'settings.php?page=wpmind-network' ) ),
 			)
 			: array(
 				array( 'slug' => 'wpmultisite-core', 'ico' => 'category', 'brand' => 'wpmultisite', 'label' => __( '文派多站点核心', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-core', ! empty( $eco['wpmultisite-core'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'wpmultisite-core' ) ),
-				array( 'slug' => 'wp-domain-mapping', 'ico' => 'link', 'brand' => 'wpmultisite', 'label' => __( '文派多站点域名绑定', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-domain-mapping', ! empty( $eco['wp-domain-mapping'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'wp-domain-mapping' ) ),
+				array( 'slug' => 'wp-domain-mapping', 'ico' => 'link', 'brand' => 'wpmultisite', 'label' => __( '文派多站点域名绑定', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-domain-mapping', ! empty( $eco['wp-domain-mapping'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'domain-mapping' ) ),
 				array( 'slug' => 'wpbee', 'ico' => 'cloud', 'brand' => 'server', 'label' => __( '文派小蜜蜂', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpbee', ! empty( $eco['wpbee'] ) ), 'manage' => $net_set( 'settings.php?page=wpbee-network' ) ),
 				array( 'slug' => 'wp-china-yes', 'ico' => 'published', 'brand' => 'wpcy', 'label' => __( '文派叶子白标能力', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-china-yes', ! empty( $eco['wp-china-yes'] ) ), 'manage' => $settings_url . '&tab=overview' ),
 				array( 'slug' => 'wpmind', 'ico' => 'tip', 'brand' => 'wpmind', 'label' => __( '文派心思 / 站内 AI 连接器', 'wp-multisite-dashboard' ), 'state' => $ai_state, 'manage' => $net_set( 'settings.php?page=wpmind-network' ) ),
