@@ -213,7 +213,7 @@ final class AdminSkin {
 						'metricPatrolOff'  => __( '连接后保留健康记录', 'wp-multisite-dashboard' ),
 						'connectAuth'      => __( '连接授权', 'wp-multisite-dashboard' ),
 						'fullReport'       => __( '查看完整报告', 'wp-multisite-dashboard' ),
-						'openWorkspace'    => __( '前往工作空间', 'wp-multisite-dashboard' ),
+						'openWorkspace'    => __( '工作空间', 'wp-multisite-dashboard' ),
 					),
 				)
 			);

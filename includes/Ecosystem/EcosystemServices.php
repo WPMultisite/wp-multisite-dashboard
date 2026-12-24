@@ -95,7 +95,7 @@ final class EcosystemServices {
 				'tier'           => 2,
 				'mode'           => 'cloud_byo',
 				'domains'        => array( 'mind-api.wenpai.net' ),
-				'data_boundary'  => __( '仅在配置模型网关并开启简报后，经文派心思发送脱敏全网统计摘要生成巡检建议（接入自有模型时按所配端点通信）。', 'wp-multisite-dashboard' ),
+				'data_boundary'  => __( '仅在配置模型网关并开启简报后，发送不含敏感信息的统计摘要生成巡检建议。', 'wp-multisite-dashboard' ),
 				'disable_impact' => __( '停用后暂停生成每日巡检简报，保留历史摘要与模型配置。', 'wp-multisite-dashboard' ),
 				'default_on'     => true,
 			),
@@ -330,7 +330,7 @@ final class EcosystemServices {
 		$defs = array(
 			'wpmultisite-core'      => array( 'name' => __( '文派多站点核心', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-core/wpmultisite-core.php', 'const' => 'WPMU_CORE_VERSION', 'tip' => __( '提供全网站点清单、健康巡检、插件权限治理与配置漂移审计。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
 			'wp-domain-mapping'     => array( 'name' => __( '文派多站点域名绑定', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wp-domain-mapping/wp-domain-mapping.php', 'const' => 'WP_DOMAIN_MAPPING_VERSION', 'tip' => __( '为多站点子站绑定独立域名、规范主域与管理双主机访问路由。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com/plugins/wp-domain-mapping/' ),
-			'wpmultisite-provision' => array( 'name' => __( '文派多站点蓝图', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-provision/wpmultisite-provision.php', 'const' => 'WPMU_PROVISION_VERSION', 'tip' => __( '支持站点蓝图模板、批量开站、分片异步克隆与生命周期流转。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
+			'wpmultisite-provision' => array( 'name' => __( '文派多站点蓝图', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-provision/wpmultisite-provision.php', 'const' => 'WPMU_PROVISION_VERSION', 'tip' => __( '支持站点蓝图模板、批量开站与分批站点克隆。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
 			'wpmultisite-sync'      => array( 'name' => __( '文派多站点同步', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-sync/wpmultisite-sync.php', 'const' => 'WPMU_SYNC_VERSION', 'tip' => __( '跨站队列同步设计资产、菜单页脚、配置与角色，支持 30 天快照回滚。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
 			'wpmultisite-commerce'  => array( 'name' => __( '文派多站点电商', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-commerce/wpmultisite-commerce.php', 'const' => 'WPMU_COMMERCE_VERSION', 'tip' => __( '提供 WooCommerce 多店铺订单总账、商品分发与风险巡检。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
 		);

@@ -220,14 +220,8 @@ final class SuiteMenuCollector {
 				}
 				unset( $submenu[ $parent ][ $idx ] );
 				if ( ! isset( $existing[ $slug ] ) ) {
-					$comm_lbl          = \WPMU_Dashboard\Ecosystem\BrandTerminology::commercial_menu_label( $slug );
-					$menu_lbl          = '' !== $comm_lbl ? $comm_lbl : (string) ( $item[0] ?? $slug );
-					$submenu[ $hub ][] = array(
-						$menu_lbl,
-						(string) ( $item[1] ?? 'manage_network_options' ),
-						$slug,
-						'' !== $comm_lbl ? $comm_lbl : (string) ( $item[3] ?? $item[0] ?? $slug ),
-					);
+					$menu_lbl          = self::canonical_submenu_label( $slug, (string) ( $item[0] ?? $slug ) );
+					$submenu[ $hub ][] = array( $menu_lbl, (string) ( $item[1] ?? 'manage_network_options' ), $slug, $menu_lbl );
 					$existing[ $slug ] = true;
 				}
 				self::rebind_page_hooks( $slug, $parent, $hub );
@@ -248,14 +242,8 @@ final class SuiteMenuCollector {
 				}
 				unset( $menu[ $pos ] );
 				if ( ! isset( $existing[ $slug ] ) ) {
-					$comm_lbl          = \WPMU_Dashboard\Ecosystem\BrandTerminology::commercial_menu_label( $slug );
-					$menu_lbl          = '' !== $comm_lbl ? $comm_lbl : (string) ( $item[0] ?? $slug );
-					$submenu[ $hub ][] = array(
-						$menu_lbl,
-						(string) ( $item[1] ?? 'manage_network_options' ),
-						$slug,
-						'' !== $comm_lbl ? $comm_lbl : (string) ( $item[3] ?? $item[0] ?? $slug ),
-					);
+					$menu_lbl          = self::canonical_submenu_label( $slug, (string) ( $item[0] ?? $slug ) );
+					$submenu[ $hub ][] = array( $menu_lbl, (string) ( $item[1] ?? 'manage_network_options' ), $slug, $menu_lbl );
 					$existing[ $slug ] = true;
 				}
 				self::rebind_page_hooks( $slug, '', $hub );
@@ -284,6 +272,7 @@ final class SuiteMenuCollector {
 				self::$absorbed_caps[ $slug ]    = (string) ( $item[1] ?? 'manage_network_options' );
 			}
 		}
+		self::normalize_hub_submenus( $submenu[ $hub ] );
 	}
 
 	/**
@@ -372,5 +361,28 @@ final class SuiteMenuCollector {
 				1
 			);
 		}
+	}
+
+	/** Resolves canonical 2-4 char submenu label per plugin-names.json and strips redundant prefixes. */
+	public static function canonical_submenu_label( string $slug, string $raw_label = '' ): string {
+		$comm = \WPMU_Dashboard\Ecosystem\BrandTerminology::commercial_menu_label( $slug );
+		if ( '' !== $comm ) { return $comm; }
+		$map = array( SettingsPage::PAGE_SLUG => __( '仪表盘设置', 'wp-multisite-dashboard' ), 'wpmultisite-core' => __( '核心', 'wp-multisite-dashboard' ), 'domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'wp-domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'domains' => __( '域名', 'wp-multisite-dashboard' ), 'wpmu-domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'dm_domains_admin' => __( '域名', 'wp-multisite-dashboard' ), 'wpmultisite-provision' => __( '蓝图', 'wp-multisite-dashboard' ), 'wpmultisite-sync' => __( '同步', 'wp-multisite-dashboard' ), 'wpmultisite-commerce' => __( '电商', 'wp-multisite-dashboard' ) );
+		if ( isset( $map[ $slug ] ) ) { return $map[ $slug ]; }
+		$clean = trim( (string) preg_replace( '/^(?:文派多站点|多站点|薇晓朵站群|站群)/u', '', trim( $raw_label ) ) );
+		return '' !== $clean ? $clean : ( '' !== trim( $raw_label ) ? trim( $raw_label ) : $slug );
+	}
+
+	private static function normalize_hub_submenus( array &$items ): void {
+		$order   = array( SettingsPage::PAGE_SLUG => 10, 'wpmultisite-core' => 20, 'domain-mapping' => 30, 'wp-domain-mapping' => 30, 'domains' => 30, 'wpmu-domain-mapping' => 30, 'dm_domains_admin' => 30, 'wpmultisite-provision' => 40, 'wpmultisite-sync' => 50, 'wpmultisite-commerce' => 60 );
+		$indexed = array();
+		$seq     = 0;
+		foreach ( $items as $item ) {
+			$slug = isset( $item[2] ) ? (string) $item[2] : '';
+			if ( '' !== $slug ) { $item[0] = self::canonical_submenu_label( $slug, (string) ( $item[0] ?? '' ) ); if ( isset( $item[3] ) && '' !== (string) $item[3] ) { $item[3] = $item[0]; } }
+			$indexed[] = array( 'w' => $order[ $slug ] ?? ( 100 + $seq ), 'seq' => $seq++, 'item' => $item );
+		}
+		usort( $indexed, static fn( array $a, array $b ): int => $a['w'] !== $b['w'] ? $a['w'] <=> $b['w'] : $a['seq'] <=> $b['seq'] );
+		$items = array_column( $indexed, 'item' );
 	}
 }

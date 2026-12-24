@@ -109,7 +109,7 @@ final class WidgetCatalog {
 			'network_activity_chart' => array(
 				'id'          => 'network_activity_chart',
 				'scope'       => 'network',
-				'title'       => __( '活跃趋势与站点脉搏条', 'wp-multisite-dashboard' ),
+				'title'       => __( '全网活跃趋势', 'wp-multisite-dashboard' ),
 				'description' => __( '平滑曲线图与 24 站点实时健康脉搏刻度。', 'wp-multisite-dashboard' ),
 				'category'    => 'insights',
 				'span'        => 'wide',
@@ -117,7 +117,7 @@ final class WidgetCatalog {
 			'health_ring_anomalies'  => array(
 				'id'          => 'health_ring_anomalies',
 				'scope'       => 'network',
-				'title'       => __( '站点健康分布与异常聚焦', 'wp-multisite-dashboard' ),
+				'title'       => __( '站点健康', 'wp-multisite-dashboard' ),
 				'description' => __( '分段健康环图与优先待处理异常站点列表。', 'wp-multisite-dashboard' ),
 				'category'    => 'insights',
 				'span'        => 'narrow',
@@ -141,7 +141,7 @@ final class WidgetCatalog {
 			'recent_jobs'            => array(
 				'id'          => 'recent_jobs',
 				'scope'       => 'network',
-				'title'       => __( '后台异步任务队列', 'wp-multisite-dashboard' ),
+				'title'       => __( '后台任务', 'wp-multisite-dashboard' ),
 				'description' => __( '快照刷新与多站点批处理作业执行记录。', 'wp-multisite-dashboard' ),
 				'category'    => 'operations',
 				'span'        => 'full',
@@ -181,7 +181,7 @@ final class WidgetCatalog {
 			'network_todo'           => array(
 				'id'          => 'network_todo',
 				'scope'       => 'network',
-				'title'       => __( '运维备忘与待办', 'wp-multisite-dashboard' ),
+				'title'       => __( '运维备忘', 'wp-multisite-dashboard' ),
 				'description' => __( '轻量网络级巡检备忘清单，支持回车新增与勾选完成。', 'wp-multisite-dashboard' ),
 				'category'    => 'workspace',
 				'span'        => 'half',
@@ -237,7 +237,7 @@ final class WidgetCatalog {
 			'hq_notice_support'      => array(
 				'id'          => 'hq_notice_support',
 				'scope'       => 'subsite',
-				'title'       => __( '总部公告与专属顾问', 'wp-multisite-dashboard' ),
+				'title'       => __( '总部公告', 'wp-multisite-dashboard' ),
 				'description' => __( '展示总部通知、专属联系方式与策略透明度说明。', 'wp-multisite-dashboard' ),
 				'category'    => 'workspace',
 				'span'        => 'narrow',

@@ -59,7 +59,7 @@ final class NetworkLegacyWidgets {
 		$html  = '<details class="wpmud-kpi-envbar">';
 		$html .= '<summary class="wpmud-kpi-envbar-head"><span class="wpmud-kpi-env-items">';
 		$html .= GutenbergIcons::svg( 'cog', 16, 'wpmud-muted-ico' );
-		$html .= '<span class="wpmud-kpi-env-open-title">' . esc_html__( '运行环境与存储策略', 'wp-multisite-dashboard' ) . '</span>';
+		$html .= '<span class="wpmud-kpi-env-open-title">' . esc_html__( '运行环境', 'wp-multisite-dashboard' ) . '</span>';
 		$html .= '<span class="wpmud-kpi-env-chips">';
 		foreach ( $summary_chips as $ch ) {
 			$html .= '<span class="wpmud-env-chip">';
@@ -68,7 +68,7 @@ final class NetworkLegacyWidgets {
 			}
 			$html .= '<span class="wpmud-env-chip-v">' . esc_html( $ch[1] ) . '</span></span>';
 		}
-		$html .= '</span></span><span class="wpmud-envbar-toggle"><span class="wpmud-envbar-lbl-closed">' . esc_html__( '环境与存储详情', 'wp-multisite-dashboard' ) . '</span><span class="wpmud-envbar-lbl-open">' . esc_html__( '收起详情', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 16, 'wpmud-envbar-chev' ) . '</span></summary>';
+		$html .= '</span></span><span class="wpmud-envbar-toggle"><span class="wpmud-envbar-lbl-closed">' . esc_html__( '环境详情', 'wp-multisite-dashboard' ) . '</span><span class="wpmud-envbar-lbl-open">' . esc_html__( '收起详情', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 16, 'wpmud-envbar-chev' ) . '</span></summary>';
 		$html .= '<div class="wpmud-kpi-envbar-body"><dl class="wpmud-envbar-grid">';
 		foreach ( $detail_cells as $cell ) {
 			$html .= '<div class="wpmud-envbar-cell"><dt>' . esc_html( $cell[0] ) . '</dt><dd>' . esc_html( $cell[1] ) . '</dd></div>';

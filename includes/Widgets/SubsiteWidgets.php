@@ -292,20 +292,35 @@ final class SubsiteWidgets {
 	private function render_pending_queue_body( bool $is_woo ): string {
 		$items = array();
 		if ( function_exists( 'get_posts' ) ) {
-			$posts = get_posts( array( 'post_type' => $is_woo ? array( 'product', 'post' ) : array( 'post', 'page' ), 'post_status' => array( 'draft', 'pending', 'publish' ), 'posts_per_page' => 5, 'no_found_rows' => true ) );
+			$posts = get_posts( array( 'post_type' => $is_woo ? array( 'product', 'post' ) : array( 'post', 'page' ), 'post_status' => array( 'draft', 'pending' ), 'posts_per_page' => 5, 'no_found_rows' => true ) );
 			foreach ( (array) $posts as $post ) {
 				if ( ! is_object( $post ) ) { continue; }
-				$items[] = array( 'title' => (string) ( $post->post_title ?: __( '（无标题）', 'wp-multisite-dashboard' ) ), 'status' => (string) ( $post->post_status ?? 'publish' ), 'date' => substr( (string) ( $post->post_modified ?? '' ), 0, 10 ), 'url' => function_exists( 'get_edit_post_link' ) ? (string) get_edit_post_link( (int) $post->ID, 'raw' ) : '#' );
+				$items[] = array( 'title' => (string) ( $post->post_title ?: __( '（无标题）', 'wp-multisite-dashboard' ) ), 'status' => (string) ( $post->post_status ?? 'draft' ), 'date' => substr( (string) ( $post->post_modified ?? '' ), 0, 10 ), 'url' => function_exists( 'get_edit_post_link' ) ? (string) get_edit_post_link( (int) $post->ID, 'raw' ) : '#' );
+			}
+		}
+		if ( function_exists( 'get_comments' ) && count( $items ) < 5 ) {
+			foreach ( (array) get_comments( array( 'status' => 'hold', 'number' => 5 - count( $items ) ) ) as $cm ) {
+				if ( ! is_object( $cm ) ) { continue; }
+				$items[] = array( 'title' => sprintf( __( '待审评论：%s', 'wp-multisite-dashboard' ), (string) ( $cm->comment_author ?: __( '访客', 'wp-multisite-dashboard' ) ) ), 'status' => 'comment_hold', 'date' => substr( (string) ( $cm->comment_date ?? '' ), 0, 10 ), 'url' => function_exists( 'admin_url' ) ? (string) admin_url( 'edit-comments.php?comment_status=moderated' ) : '#' );
+			}
+		}
+		if ( $is_woo && function_exists( 'wc_get_orders' ) && count( $items ) < 5 ) {
+			foreach ( (array) wc_get_orders( array( 'status' => array( 'pending', 'on-hold' ), 'limit' => 5 - count( $items ) ) ) as $ord ) {
+				if ( ! is_object( $ord ) || ! method_exists( $ord, 'get_id' ) ) { continue; }
+				$oid     = (int) $ord->get_id();
+				$items[] = array( 'title' => sprintf( __( '待处理订单 #%d', 'wp-multisite-dashboard' ), $oid ), 'status' => 'order_pending', 'date' => method_exists( $ord, 'get_date_created' ) && $ord->get_date_created() ? $ord->get_date_created()->date( 'Y-m-d' ) : '-', 'url' => function_exists( 'admin_url' ) ? (string) admin_url( 'post.php?post=' . $oid . '&action=edit' ) : '#' );
 			}
 		}
 		$html = '<div class="wpmud-card-body">';
 		if ( array() === $items ) {
-			return $html . '<p class="wpmud-calm-empty">' . esc_html__( '当前没有待处理内容。', 'wp-multisite-dashboard' ) . '</p></div>';
+			$new_url = function_exists( 'admin_url' ) ? (string) admin_url( $is_woo ? 'post-new.php?post_type=product' : 'post-new.php' ) : '#';
+			$new_lbl = $is_woo ? __( '新增商品', 'wp-multisite-dashboard' ) : __( '撰写文章', 'wp-multisite-dashboard' );
+			return $html . '<div class="wpmud-box-foot-row"><span class="wpmud-calm-empty">' . esc_html__( '当前没有待审评论或未完成草稿，站点内容运行正常。', 'wp-multisite-dashboard' ) . '</span><a class="wpmud-text-link" href="' . esc_url( $new_url ) . '">' . esc_html( $new_lbl ) . '</a></div></div>';
 		}
-		$html .= '<table class="wpmud-table"><thead><tr><th>' . esc_html__( '标题', 'wp-multisite-dashboard' ) . '</th><th>' . esc_html__( '状态', 'wp-multisite-dashboard' ) . '</th><th class="wpmud-num-col">' . esc_html__( '更新时间', 'wp-multisite-dashboard' ) . '</th></tr></thead><tbody>';
+		$st_map = array( 'draft' => __( '草稿', 'wp-multisite-dashboard' ), 'pending' => __( '待审', 'wp-multisite-dashboard' ), 'comment_hold' => __( '待审评论', 'wp-multisite-dashboard' ), 'order_pending' => __( '待处理订单', 'wp-multisite-dashboard' ) );
+		$html  .= '<table class="wpmud-table"><thead><tr><th>' . esc_html__( '事项', 'wp-multisite-dashboard' ) . '</th><th>' . esc_html__( '状态', 'wp-multisite-dashboard' ) . '</th><th class="wpmud-num-col">' . esc_html__( '更新时间', 'wp-multisite-dashboard' ) . '</th></tr></thead><tbody>';
 		foreach ( $items as $it ) {
-			$st_label = 'draft' === $it['status'] ? __( '草稿', 'wp-multisite-dashboard' ) : ( 'pending' === $it['status'] ? __( '待审', 'wp-multisite-dashboard' ) : __( '已发布', 'wp-multisite-dashboard' ) );
-			$html    .= '<tr><td><a class="wpmud-row-link" href="' . esc_url( $it['url'] ) . '">' . esc_html( $it['title'] ) . '</a></td><td><span class="wpmud-pill ' . ( 'publish' === $it['status'] ? 'is-ok' : 'is-warn' ) . '">' . esc_html( $st_label ) . '</span></td><td class="wpmud-num-col">' . esc_html( $it['date'] ) . '</td></tr>';
+			$html .= '<tr><td><a class="wpmud-row-link" href="' . esc_url( $it['url'] ) . '">' . esc_html( $it['title'] ) . '</a></td><td><span class="wpmud-pill is-warn">' . esc_html( $st_map[ $it['status'] ] ?? __( '待处理', 'wp-multisite-dashboard' ) ) . '</span></td><td class="wpmud-num-col">' . esc_html( $it['date'] ) . '</td></tr>';
 		}
 		return $html . '</tbody></table></div>';
 	}

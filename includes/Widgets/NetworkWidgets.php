@@ -83,7 +83,7 @@ final class NetworkWidgets {
 			$name = $all[ $installed_slug ]['name'] ?? $installed_slug;
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( __( '已安装「%s」，点击启用即可生效。', 'wp-multisite-dashboard' ), (string) $name ) ) . '</p></div>';
 		} elseif ( $activate_err || $install_err ) {
-			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( '操作未完成，请检查目录写权限或前往「插件 → 安装插件 → 文派」重试。', 'wp-multisite-dashboard' ) . '</p></div>';
+			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__( '操作未完成，请检查目录写权限或在「插件 → 安装插件 → 文派」重试。', 'wp-multisite-dashboard' ) . '</p></div>';
 		}
 		echo $this->render_subhead_html( $c ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside builder.
 		if ( in_array( 'kpi_strip', $c['active_ids'], true ) ) {
@@ -103,6 +103,7 @@ final class NetworkWidgets {
 			return;
 		}
 		$c          = $this->load_context();
+		$hero_ids   = array( 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad' );
 		$side_slots = array( 'health_ring_anomalies', 'ai_daily_brief', 'server_environment', 'storage_quota_overview', 'quick_links', 'ecosystem_status' );
 		$icon_map   = array(
 			'network_activity_chart'  => 'chart_bar',
@@ -130,6 +131,8 @@ final class NetworkWidgets {
 			$ico   = GutenbergIcons::svg( $ico_key, 20, 'wpmud-card-ico' ) ?: GutenbergIcons::svg( 'plugins', 20, 'wpmud-card-ico' );
 			$title = $ico . '<span>' . esc_html( (string) $widget['title'] ) . '</span>';
 
+			$is_ext = 'ecosystem' === (string) ( $widget['category'] ?? '' ) || ! empty( $widget['callback'] );
+			$prio   = ( ! $is_ext && in_array( $wid, $hero_ids, true ) ) ? 'high' : 'low';
 			wp_add_dashboard_widget(
 				'wpmud_box_' . $wid,
 				$title,
@@ -139,7 +142,7 @@ final class NetworkWidgets {
 				null,
 				null,
 				$context,
-				'high'
+				$prio
 			);
 		}
 	}

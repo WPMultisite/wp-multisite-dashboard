@@ -144,7 +144,7 @@ final class NetworkExtraWidgets {
 
 		$rows = $hide_wl
 			? array(
-				array( 'slug' => 'wpmultisite-core', 'ico' => 'category', 'brand' => '', 'label' => __( '多站点核心桥接', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-core', ! empty( $eco['wpmultisite-core'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'wpmultisite-core' ) ),
+				array( 'slug' => 'wpmultisite-core', 'ico' => 'category', 'brand' => '', 'label' => __( '核心治理联动', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-core', ! empty( $eco['wpmultisite-core'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'wpmultisite-core' ) ),
 				array( 'slug' => 'wp-domain-mapping', 'ico' => 'link', 'brand' => '', 'label' => __( '多站点域名绑定', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-domain-mapping', ! empty( $eco['wp-domain-mapping'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'domain-mapping' ) ),
 				array( 'slug' => 'wpbee', 'ico' => 'cloud', 'brand' => '', 'label' => __( '多站点远程运维连接器', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpbee', ! empty( $eco['wpbee'] ) ), 'manage' => $net_set( 'settings.php?page=wpbee-network' ) ),
 				array( 'slug' => 'wp-china-yes', 'ico' => 'layout', 'brand' => '', 'label' => __( '白标视觉引擎', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-china-yes', ! empty( $eco['wp-china-yes'] ) ), 'manage' => $settings_url . '&tab=overview' ),
@@ -183,7 +183,7 @@ final class NetworkExtraWidgets {
 					. '<input type="hidden" name="companion_slug" value="' . esc_attr( $slug ) . '" />'
 					. '<input type="hidden" name="return_tab" value="dashboard" />'
 					. '<input type="hidden" name="_wpnonce" value="' . esc_attr( $act_nonce ) . '" />'
-					. '<button type="submit" class="wpmud-mini-btn">' . esc_html__( '启用', 'wp-multisite-dashboard' ) . '</button></form>';
+					. '<button type="submit" class="wpmud-mini-ghost">' . esc_html__( '立即启用', 'wp-multisite-dashboard' ) . '</button></form>';
 			} elseif ( 'missing' === $state && ! $hide_wl && $can_inst ) {
 				$act_html = '<form class="wpmud-inline-act" method="post" action="' . esc_url( $post_url ) . '">'
 					. '<input type="hidden" name="action" value="wpmud_install_companion" />'
@@ -193,9 +193,9 @@ final class NetworkExtraWidgets {
 					. '<button type="submit" class="wpmud-mini-btn">' . esc_html__( '安装', 'wp-multisite-dashboard' ) . '</button></form>';
 			}
 			$html .= '<div class="wpmud-eco-item"><span class="wpmud-eco-item-left">' . $icon_html . '<span>' . esc_html( $row['label'] ) . '</span></span>';
-			$html .= '<span class="wpmud-eco-item-right"><span class="wpmud-pill ' . ( $is_ok ? 'is-ok' : 'is-mute' ) . '">' . esc_html( $st_label ) . '</span>' . $act_html . '</span></div>';
+			$html .= '<span class="wpmud-eco-item-right"><span class="wpmud-pill ' . ( $is_ok ? 'is-ok' : ( 'installed' === $state ? 'is-warn' : 'is-mute' ) ) . '">' . esc_html( $st_label ) . '</span>' . $act_html . '</span></div>';
 		}
-		$dir_link = ! $hide_wl ? '<a class="wpmud-text-link" href="' . esc_url( \WPMU_Dashboard\Ecosystem\WenPaiInstallTab::install_tab_url() ) . '"><span>' . esc_html__( '文派插件目录', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a>' : '<span></span>';
+		$dir_link = ! $hide_wl ? '<a class="wpmud-text-link" href="' . esc_url( \WPMU_Dashboard\Ecosystem\WenPaiInstallTab::install_tab_url() ) . '"><span>' . esc_html__( '文派目录', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a>' : '<span></span>';
 		$html    .= '</div><div class="wpmud-box-foot-row">' . $dir_link . '<a class="wpmud-text-link" href="' . esc_url( $settings_url . '&tab=plugins' ) . '"><span>' . esc_html__( '管理扩展插件', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a></div></div>';
 		return $html;
 	}
