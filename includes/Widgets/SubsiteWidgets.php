@@ -344,8 +344,20 @@ final class SubsiteWidgets {
 		$html  .= '<button type="button" class="wpmud-drawer-close" data-wpmud-close-policy="1" aria-label="' . esc_attr__( '关闭', 'wp-multisite-dashboard' ) . '">' . GutenbergIcons::svg( 'close_small', 20 ) . '</button></div>';
 		$html  .= '<div class="wpmud-drawer-body"><p class="wpmud-copy-body">' . esc_html( sprintf( __( '当前站点隶属 %s 多站点网络，部分基础外观与安全配置由网络管理员统一托管。', 'wp-multisite-dashboard' ), (string) $brand['brand_name'] ) ) . '</p>';
 		if ( array() !== $locked ) {
+			$field_labels = array(
+				'skin_enabled'           => __( '全局后台外观', 'wp-multisite-dashboard' ),
+				'switcher_enabled'       => __( '顶栏站点切换器', 'wp-multisite-dashboard' ),
+				'widget_layout'          => __( '仪表盘挂件布局', 'wp-multisite-dashboard' ),
+				'role_isolation_enabled' => __( '客户角色菜单隔离', 'wp-multisite-dashboard' ),
+				'announcement'           => __( '总部公告', 'wp-multisite-dashboard' ),
+				'contact_info'           => __( '专属顾问联系方式', 'wp-multisite-dashboard' ),
+				'whitelabel'             => __( '网络白标设置', 'wp-multisite-dashboard' ),
+			);
 			$html .= '<p class="wpmud-micro-label">' . esc_html__( '当前已锁定项', 'wp-multisite-dashboard' ) . '</p><ul class="wpmud-brief-list">';
-			foreach ( $locked as $field ) { $html .= '<li>' . esc_html( (string) $field ) . '</li>'; }
+			foreach ( $locked as $field ) {
+				$fk    = (string) $field;
+				$html .= '<li>' . esc_html( $field_labels[ $fk ] ?? $fk ) . '</li>';
+			}
 			$html .= '</ul>';
 		}
 		return $html . '</div></div>';

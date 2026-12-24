@@ -88,8 +88,9 @@
 					var wmHtml = ws.placeholder_logo
 						? '<img class="wpmud-ins-wm-logo" src="' + esc(ws.placeholder_logo) + '" alt="" aria-hidden="true" />'
 						: '<span class="wpmud-ins-wm-text">' + esc(siteName) + '</span>';
+					var newTabSr = esc(i18n.newTab || '（在新标签页打开）');
 					var capLink = (!hideWl && ws.workspace_url)
-						? '<a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">同步截图<span aria-hidden="true"> ↗</span><span class="screen-reader-text">（在新标签页打开）</span></a>'
+						? '<a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">' + esc(i18n.syncShot || '同步截图') + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">' + newTabSr + '</span></a>'
 						: '';
 					previewHtml =
 						'<div class="wpmud-ins-preview is-placeholder">' +
@@ -102,47 +103,48 @@
 						'</div>' +
 						'<div class="wpmud-ins-wm">' + wmHtml + '</div>' +
 						'</div>' +
-						'<div class="wpmud-ins-cap"><span>' + esc(hideWl ? '暂未接入实景快照' : '连接工作空间后自动同步首屏快照') + '</span>' + capLink + '</div>' +
+						'<div class="wpmud-ins-cap"><span>' + esc(hideWl ? (i18n.noLiveShot || '暂未接入实景快照') : (i18n.connectShot || '连接工作空间后自动同步首屏快照')) + '</span>' + capLink + '</div>' +
 						'</div>';
 				}
 
 				// 2. Uniform 3-column quick action strip
+				var srNewTab = esc(i18n.newTab || '（在新标签页打开）');
 				var actionsHtml =
 					'<div class="wpmud-ins-actions">' +
 					(site.admin_url ? '<a class="wpmud-btn is-primary" href="' + esc(site.admin_url) + '">' + esc(i18n.enterAdmin || '进入后台') + '</a>' : '') +
-					(frontUrl ? '<a class="wpmud-btn is-ghost" href="' + esc(frontUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(i18n.visitFront || '访问前台') + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">（在新标签页打开）</span></a>' : '') +
+					(frontUrl ? '<a class="wpmud-btn is-ghost" href="' + esc(frontUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(i18n.visitFront || '访问前台') + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">' + srNewTab + '</span></a>' : '') +
 					(site.edit_url ? '<a class="wpmud-btn is-ghost" href="' + esc(site.edit_url) + '">' + esc(i18n.editSiteInfo || '站点设置') + '</a>' : '') +
 					'</div>';
 
 				// 3. Real local WordPress site info
 				var idxText = local.search_visible === false
-					? '<span class="wpmud-ins-val-warn">禁止收录</span>'
-					: '<span class="wpmud-ins-val-ok">允许收录</span>';
-				var contentVal = String(local.posts_count || 0) + ' 篇文章 · ' + String(local.pages_count || 0) + ' 个页面';
+					? '<span class="wpmud-ins-val-warn">' + esc(i18n.indexOff || '禁止收录') + '</span>'
+					: '<span class="wpmud-ins-val-ok">' + esc(i18n.indexOn || '允许收录') + '</span>';
+				var contentVal = String(local.posts_count || 0) + ' ' + (i18n.postsUnit || '篇文章') + ' · ' + String(local.pages_count || 0) + ' ' + (i18n.pagesUnit || '个页面');
 				var factsHtml =
 					'<section class="wpmud-ins-section">' +
-					'<div class="wpmud-ins-sec-head"><span class="wpmud-ins-sec-title">站点信息</span><span class="wpmud-pill ' + statusTone + '">' + esc(site.status_label || '正常运行') + '</span></div>' +
+					'<div class="wpmud-ins-sec-head"><span class="wpmud-ins-sec-title">' + esc(i18n.siteInfo || '站点信息') + '</span><span class="wpmud-pill ' + statusTone + '">' + esc(site.status_label || i18n.statusNormal || '正常运行') + '</span></div>' +
 					'<dl class="wpmud-ins-grid">' +
 					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.blogId || '站点编号') + '</dt><dd>#' + esc(site.blog_id || blogId) + '</dd></div>' +
-					'<div class="wpmud-ins-kv"><dt>当前主题</dt><dd>' + esc(local.theme_name || '-') + '</dd></div>' +
-					'<div class="wpmud-ins-kv"><dt>内容数量</dt><dd>' + esc(contentVal) + '</dd></div>' +
-					'<div class="wpmud-ins-kv"><dt>已启用插件</dt><dd>' + esc(String(local.active_plugins || 0)) + ' 款</dd></div>' +
-					'<div class="wpmud-ins-kv"><dt>搜索引擎收录</dt><dd>' + idxText + '</dd></div>' +
-					'<div class="wpmud-ins-kv"><dt>站点语言</dt><dd>' + esc(local.locale_label || local.locale || '-') + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.currentTheme || '当前主题') + '</dt><dd>' + esc(local.theme_name || '-') + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.contentCount || '内容数量') + '</dt><dd>' + esc(contentVal) + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.activePlugins || '已启用插件') + '</dt><dd>' + esc(String(local.active_plugins || 0)) + ' ' + esc(i18n.pluginsUnit || '款') + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.searchIndex || '搜索引擎收录') + '</dt><dd>' + idxText + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.siteLocale || '站点语言') + '</dt><dd>' + esc(local.locale_label || local.locale || '-') + '</dd></div>' +
 					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.registered || '创建时间') + '</dt><dd>' + esc(site.registered || '-') + '</dd></div>' +
-					'<div class="wpmud-ins-kv"><dt>最近更新</dt><dd>' + esc(site.last_updated || site.registered || '-') + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.lastUpdated || '最近更新') + '</dt><dd>' + esc(site.last_updated || site.registered || '-') + '</dd></div>' +
 					'</dl></section>';
 
 				// 4. Weixiaoduo Workspace: Uptime, SEO, GEO & Patrol status (honest placeholders when disconnected)
-				var insightsTitle = hideWl ? '站外巡检与 SEO / GEO' : '薇晓朵工作空间';
+				var insightsTitle = hideWl ? (i18n.externalInsights || '站外巡检与 SEO / GEO') : (i18n.wxdWorkspace || '薇晓朵工作空间');
 				var insightsPill = wsConnected
-					? '<span class="wpmud-pill is-ok">已连接</span>'
-					: '<span class="wpmud-pill is-mute">未连接</span>';
+					? '<span class="wpmud-pill is-ok">' + esc(i18n.connected || '已连接') + '</span>'
+					: '<span class="wpmud-pill is-mute">' + esc(i18n.disconnected || '未连接') + '</span>';
 				var metrics = [
-					{ k: '运行监测', v: ws.uptime_pct || '—', sub: wsConnected ? '24 小时可用率' : '连接后同步可用性' },
-					{ k: 'SEO 收录', v: ws.seo_summary || '—', sub: wsConnected ? '搜索引擎收录状态' : '连接后查看收录数据' },
-					{ k: 'GEO 引用', v: ws.geo_summary || '—', sub: wsConnected ? 'AI 搜索引用表现' : '连接后查看 AI 引用' },
-					{ k: '巡检记录', v: ws.patrol_summary || '—', sub: wsConnected ? '最近一次巡检快照' : '连接后保留健康记录' }
+					{ k: i18n.metricUptime || '运行监测', v: ws.uptime_pct || '—', sub: wsConnected ? (i18n.metricUptimeOn || '24 小时可用率') : (i18n.metricUptimeOff || '连接后同步可用性') },
+					{ k: i18n.metricSeo || 'SEO 收录', v: ws.seo_summary || '—', sub: wsConnected ? (i18n.metricSeoOn || '搜索引擎收录状态') : (i18n.metricSeoOff || '连接后查看收录数据') },
+					{ k: i18n.metricGeo || 'GEO 引用', v: ws.geo_summary || '—', sub: wsConnected ? (i18n.metricGeoOn || 'AI 搜索引用表现') : (i18n.metricGeoOff || '连接后查看 AI 引用') },
+					{ k: i18n.metricPatrol || '巡检记录', v: ws.patrol_summary || '—', sub: wsConnected ? (i18n.metricPatrolOn || '最近一次巡检快照') : (i18n.metricPatrolOff || '连接后保留健康记录') }
 				];
 				var metricCells = metrics.map(function (m) {
 					var emptyCls = m.v === '—' ? ' is-empty' : '';
@@ -152,8 +154,8 @@
 				if (!hideWl) {
 					wsFootHtml =
 						'<div class="wpmud-ins-ws-foot">' +
-						(!wsConnected && ws.connect_settings ? '<a class="wpmud-btn is-ghost" href="' + esc(ws.connect_settings) + '">连接授权</a>' : '<span></span>') +
-						(ws.workspace_url ? '<a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">' + (wsConnected ? '查看完整报告' : '前往工作空间') + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">（在新标签页打开）</span></a>' : '') +
+						(!wsConnected && ws.connect_settings ? '<a class="wpmud-btn is-ghost" href="' + esc(ws.connect_settings) + '">' + esc(i18n.connectAuth || '连接授权') + '</a>' : '<span></span>') +
+						(ws.workspace_url ? '<a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">' + esc(wsConnected ? (i18n.fullReport || '查看完整报告') : (i18n.openWorkspace || '前往工作空间')) + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">' + srNewTab + '</span></a>' : '') +
 						'</div>';
 				}
 				var insightsHtml =
@@ -237,6 +239,7 @@
 		// Snapshot refresh button
 		var refreshBtn = ev.target.closest('[data-wpmud-refresh-snapshot]');
 		if (refreshBtn && cfg.restUrl) {
+			var origHtml = refreshBtn.innerHTML;
 			refreshBtn.disabled = true;
 			refreshBtn.textContent = i18n.refreshing || '正在刷新快照...';
 			fetch(cfg.restUrl + '/snapshot/refresh', {
@@ -244,12 +247,15 @@
 				credentials: 'same-origin',
 				headers: { 'X-WP-Nonce': cfg.nonce || '' }
 			})
-				.then(function () {
+				.then(function (r) {
+					if (!r.ok) { throw new Error('HTTP ' + r.status); }
 					refreshBtn.textContent = i18n.refreshed || '快照已更新';
 					window.location.reload();
 				})
 				.catch(function () {
 					refreshBtn.disabled = false;
+					refreshBtn.innerHTML = origHtml;
+					if (window.wenpaiToast) { window.wenpaiToast(i18n.refreshFailed || '快照刷新失败，请稍后重试。', 'bad'); }
 				});
 			return;
 		}
@@ -269,12 +275,19 @@
 		var delTodo = ev.target.closest('[data-wpmud-todo-delete]');
 		if (delTodo && cfg.restUrl) {
 			var tid = delTodo.getAttribute('data-wpmud-todo-delete');
+			delTodo.disabled = true;
 			fetch(cfg.restUrl + '/todos', {
 				method: 'POST',
 				credentials: 'same-origin',
 				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce || '' },
 				body: JSON.stringify({ op: 'delete', id: tid })
-			}).then(function () { window.location.reload(); }).catch(function () {});
+			}).then(function (r) {
+				if (!r.ok) { throw new Error('HTTP ' + r.status); }
+				window.location.reload();
+			}).catch(function () {
+				delTodo.disabled = false;
+				if (window.wenpaiToast) { window.wenpaiToast(i18n.todoError || '待办操作失败，请稍后重试。', 'bad'); }
+			});
 		}
 	});
 
@@ -305,12 +318,20 @@
 		if (!text) {
 			return;
 		}
+		var submitBtn = form.querySelector('button[type="submit"]');
+		if (submitBtn) { submitBtn.disabled = true; }
 		fetch(cfg.restUrl + '/todos', {
 			method: 'POST',
 			credentials: 'same-origin',
 			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce || '' },
 			body: JSON.stringify({ op: 'add', text: text })
-		}).then(function () { window.location.reload(); }).catch(function () {});
+		}).then(function (r) {
+			if (!r.ok) { throw new Error('HTTP ' + r.status); }
+			window.location.reload();
+		}).catch(function () {
+			if (submitBtn) { submitBtn.disabled = false; }
+			if (window.wenpaiToast) { window.wenpaiToast(i18n.todoError || '待办操作失败，请稍后重试。', 'bad'); }
+		});
 	});
 
 	document.addEventListener('keydown', function (ev) {

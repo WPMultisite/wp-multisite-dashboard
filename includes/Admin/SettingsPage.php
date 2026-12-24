@@ -85,6 +85,7 @@ final class SettingsPage {
 		add_action( 'admin_post_wpmud_connect_wxd_callback', array( $this, 'handle_connect_wxd_callback' ) );
 		add_action( 'admin_post_wpmud_disconnect_wxd', array( $this, 'handle_disconnect_wxd' ) );
 		add_action( 'wp_ajax_wpmud_ecosvc_toggle', array( $this, 'handle_ajax_ecosvc_toggle' ) );
+		$this->register_plugin_links();
 	}
 
 	public static function network_url( array $args = array() ): string {
@@ -113,7 +114,7 @@ final class SettingsPage {
 			'activePreset'  => $this->registry->get_active_preset_id(),
 			'presets'       => $this->registry->get_presets(),
 			'accountStatus' => $this->account_gate->get_wxd_account_status(),
-			'i18n'          => array( 'lockedAlert' => __( '薇晓朵站群版本预设需先连接 Weixiaoduo.com 账号后才可启用。', 'wp-multisite-dashboard' ) ),
+			'i18n'          => array( 'lockedAlert' => __( '薇晓朵站群预设需先连接薇晓朵账号后才可启用。', 'wp-multisite-dashboard' ) ),
 		) );
 	}
 
@@ -312,74 +313,71 @@ final class SettingsPage {
 	}
 
 	private function render_flash_notices( array $flags, string $activated ): void {
-		if ( ! class_exists( '\\Wenpai_Admin_UI', false ) ) {
-			return;
+		if ( ! class_exists( '\\Wenpai_Admin_UI', false ) ) { return; }
+		$map = array(
+			'updated'          => array( 'ok', true, __( '设置已保存。', 'wp-multisite-dashboard' ) ),
+			'refreshed'        => array( 'ok', true, __( '已完成新一轮多站点快照刷新。', 'wp-multisite-dashboard' ) ),
+			'imported'         => array( 'ok', true, __( '备份配置已校验并导入生效。', 'wp-multisite-dashboard' ) ),
+			'reset'            => array( 'ok', true, __( '已恢复默认设置。', 'wp-multisite-dashboard' ) ),
+			'install_err'      => array( 'bad', false, __( '插件安装未成功，可在「插件 → 安装插件 → 文派」查看或重试。', 'wp-multisite-dashboard' ) ),
+			'activate_err'     => array( 'bad', false, __( '插件启用未成功，请检查插件文件权限或依赖状态。', 'wp-multisite-dashboard' ) ),
+			'wxd_connected'    => array( 'ok', true, __( '已通过薇晓朵账户中心完成授权连接，薇晓朵站群预设已解锁。', 'wp-multisite-dashboard' ) ),
+			'wxd_disconnected' => array( 'ok', true, __( '已断开薇晓朵授权连接。', 'wp-multisite-dashboard' ) ),
+			'wxd_err'          => array( 'bad', false, __( '薇晓朵授权连接未完成，请重试或检查站点与 account.weixiaoduo.com 的连通状态。', 'wp-multisite-dashboard' ) ),
+		);
+		foreach ( $map as $k => $cfg ) {
+			if ( ! empty( $flags[ $k ] ) ) { \Wenpai_Admin_UI::notice( array( 'level' => $cfg[0], 'fade' => $cfg[1], 'text' => $cfg[2] ) ); return; }
 		}
-		if ( $flags['updated'] ) {
-			\Wenpai_Admin_UI::notice( array( 'level' => 'ok', 'fade' => true, 'text' => __( '设置已保存。', 'wp-multisite-dashboard' ) ) );
-		} elseif ( $flags['refreshed'] ) {
-			\Wenpai_Admin_UI::notice( array( 'level' => 'ok', 'fade' => true, 'text' => __( '已完成新一轮多站点快照刷新。', 'wp-multisite-dashboard' ) ) );
-		} elseif ( $flags['imported'] ) {
-			\Wenpai_Admin_UI::notice( array( 'level' => 'ok', 'fade' => true, 'text' => __( '备份配置已校验并导入生效。', 'wp-multisite-dashboard' ) ) );
-		} elseif ( $flags['reset'] ) {
-			\Wenpai_Admin_UI::notice( array( 'level' => 'ok', 'fade' => true, 'text' => __( '已恢复默认设置。', 'wp-multisite-dashboard' ) ) );
-		} elseif ( '' !== $activated ) {
-			$companions = EcosystemServices::companion_plugins();
-			$name       = $companions[ $activated ]['name'] ?? $activated;
-			\Wenpai_Admin_UI::notice( array( 'level' => 'ok', 'fade' => true, 'text' => sprintf( __( '已在全网启用「%s」。', 'wp-multisite-dashboard' ), $name ) ) );
-		} elseif ( ! empty( $flags['installed_slug'] ) ) {
-			$companions = EcosystemServices::companion_plugins();
-			$name       = $companions[ $flags['installed_slug'] ]['name'] ?? (string) $flags['installed_slug'];
-			\Wenpai_Admin_UI::notice( array( 'level' => 'ok', 'fade' => true, 'text' => sprintf( __( '已安装「%s」，点击启用即可生效。', 'wp-multisite-dashboard' ), $name ) ) );
-		} elseif ( ! empty( $flags['install_err'] ) ) {
-			\Wenpai_Admin_UI::notice( array( 'level' => 'bad', 'text' => __( '插件安装未成功，可在「插件 → 安装插件 → 文派」查看或重试。', 'wp-multisite-dashboard' ) ) );
-		} elseif ( $flags['activate_err'] ) {
-			\Wenpai_Admin_UI::notice( array( 'level' => 'bad', 'text' => __( '插件启用未成功，请检查插件文件权限或依赖状态。', 'wp-multisite-dashboard' ) ) );
-		} elseif ( $flags['wxd_connected'] ) {
-			\Wenpai_Admin_UI::notice( array( 'level' => 'ok', 'fade' => true, 'text' => __( '已通过薇晓朵账户中心完成授权连接，商业站群版本预设已解锁。', 'wp-multisite-dashboard' ) ) );
-		} elseif ( $flags['wxd_disconnected'] ) {
-			\Wenpai_Admin_UI::notice( array( 'level' => 'ok', 'fade' => true, 'text' => __( '已断开薇晓朵授权连接。', 'wp-multisite-dashboard' ) ) );
-		} elseif ( $flags['wxd_err'] ) {
-			\Wenpai_Admin_UI::notice( array( 'level' => 'bad', 'text' => __( '薇晓朵授权连接未完成，请重试或检查站点与 account.weixiaoduo.com 的连通状态。', 'wp-multisite-dashboard' ) ) );
+		$slug = '' !== $activated ? $activated : (string) ( $flags['installed_slug'] ?? '' );
+		if ( '' !== $slug ) {
+			$name = ( EcosystemServices::companion_plugins()[ $slug ]['name'] ?? $slug );
+			$tpl  = '' !== $activated ? __( '已在全网启用「%s」。', 'wp-multisite-dashboard' ) : __( '已安装「%s」，点击启用即可生效。', 'wp-multisite-dashboard' );
+			\Wenpai_Admin_UI::notice( array( 'level' => 'ok', 'fade' => true, 'text' => sprintf( $tpl, $name ) ) );
 		}
 	}
 
 	private function render_help_tab( array $brand ): void {
 		$hide_wl = ! empty( $brand['hide_vendor_links'] );
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) && method_exists( '\\Wenpai_Admin_UI', 'help_page' ) ) {
-			\Wenpai_Admin_UI::help_page(
-				array(
-					'whitelabel'  => $hide_wl,
-					'quick_links' => array(
-						array( 'title' => __( '多站点快速入门', 'wp-multisite-dashboard' ), 'desc' => __( '了解外观统一、挂件拼装与角色隔离配置', 'wp-multisite-dashboard' ), 'href' => 'https://wpcy.com/document', 'official' => true ),
-						array( 'title' => __( '社区与工单支持', 'wp-multisite-dashboard' ), 'desc' => __( '遇到多站点兼容问题时获取协助', 'wp-multisite-dashboard' ), 'href' => 'https://meta.cyberforums.com/c/wenpai-org/2', 'official' => true ),
-					),
-					'groups'      => array(
-						array(
-							'title' => __( '常见问题', 'wp-multisite-dashboard' ),
-							'items' => array(
-								array( 'title' => __( '如何临时退回原生 WordPress 后台外观？', 'wp-multisite-dashboard' ), 'body' => __( '任一用户均可在个人资料页勾选停用现代外观，或在地址栏追加 ?wpmud_skin=off 预览原生样式。', 'wp-multisite-dashboard' ) ),
-								array( 'title' => __( '仪表盘卡片可以自由拖拽排布吗？', 'wp-multisite-dashboard' ), 'body' => __( '可以。所有挂件均以原生 WordPress 仪表盘元框挂载，支持拖拽换列、折叠收起，并可在右上角「显示选项」中随时开关。', 'wp-multisite-dashboard' ) ),
-								array( 'title' => __( '为何薇晓朵站群版本显示未解锁？', 'wp-multisite-dashboard' ), 'body' => __( '默认提供文派多站点开源预设与全部挂件自由拼装；连接 Weixiaoduo.com 账号后可解锁薇晓朵站群版本预设。', 'wp-multisite-dashboard' ) ),
-							),
-						),
-					),
-				)
+			$faq = array(
+				array( 'title' => __( '如何临时退回原生 WordPress 后台外观？', 'wp-multisite-dashboard' ), 'body' => __( '任一用户均可在个人资料页勾选停用现代外观，或在地址栏追加 ?wpmud_skin=off 预览原生样式。', 'wp-multisite-dashboard' ) ),
+				array( 'title' => __( '仪表盘卡片可以自由拖拽排布吗？', 'wp-multisite-dashboard' ), 'body' => __( '可以。所有挂件均以原生 WordPress 仪表盘元框挂载，支持拖拽换列、折叠收起，并可在右上角「显示选项」中随时开关。', 'wp-multisite-dashboard' ) ),
 			);
-			if ( method_exists( '\\Wenpai_Admin_UI', 'affiliated_plugins' ) ) {
-				\Wenpai_Admin_UI::affiliated_plugins( array(
-					'title'      => __( '核心联动推荐', 'wp-multisite-dashboard' ),
-					'only'       => array( 'wp-china-yes', 'wpmind' ),
-					'synergies'  => array(
-						'wp-china-yes' => __( '启用后解锁全网白标品牌定制与统一站点通行证。', 'wp-multisite-dashboard' ),
-						'wpmind'       => __( '启用后解锁网络仪表盘每日巡检智能简报。', 'wp-multisite-dashboard' ),
-					),
-					'whitelabel' => $hide_wl,
-				) );
+			if ( ! $hide_wl ) {
+				$faq[] = array( 'title' => __( '为何薇晓朵站群预设显示未解锁？', 'wp-multisite-dashboard' ), 'body' => __( '默认提供文派多站点开源预设与全部挂件自由拼装；连接薇晓朵账号后可解锁薇晓朵站群预设。', 'wp-multisite-dashboard' ) );
 			}
+			echo '<div class="wenpai-stack">';
+			\Wenpai_Admin_UI::help_page( array(
+				'whitelabel'  => $hide_wl,
+				'quick_links' => array(
+					array( 'title' => __( '多站点快速入门', 'wp-multisite-dashboard' ), 'desc' => __( '了解外观统一、挂件拼装与角色隔离配置', 'wp-multisite-dashboard' ), 'href' => 'https://wpcy.com/document', 'official' => true ),
+					array( 'title' => __( '社区与工单支持', 'wp-multisite-dashboard' ), 'desc' => __( '遇到多站点兼容问题时获取协助', 'wp-multisite-dashboard' ), 'href' => 'https://meta.cyberforums.com/c/wenpai-org/2', 'official' => true ),
+				),
+				'groups'      => array( array( 'title' => __( '常见问题', 'wp-multisite-dashboard' ), 'items' => $faq ) ),
+			) );
+			if ( method_exists( '\\Wenpai_Admin_UI', 'affiliated_plugins' ) ) {
+				\Wenpai_Admin_UI::affiliated_plugins( array( 'title' => __( '核心联动推荐', 'wp-multisite-dashboard' ), 'only' => array( 'wp-china-yes', 'wpmind' ), 'whitelabel' => $hide_wl, 'synergies' => array( 'wp-china-yes' => __( '启用后解锁全网白标品牌定制与统一站点通行证。', 'wp-multisite-dashboard' ), 'wpmind' => __( '启用后解锁网络仪表盘每日巡检智能简报。', 'wp-multisite-dashboard' ) ) ) );
+			}
+			echo '</div>';
 			return;
 		}
 		echo '<section class="card"><h2 class="card-title">' . esc_html__( '帮助与支持', 'wp-multisite-dashboard' ) . '</h2></section>';
+	}
+
+	private function register_plugin_links(): void {
+		if ( ! defined( 'WP_MSD_PLUGIN_FILE' ) || ! function_exists( 'plugin_basename' ) ) { return; }
+		$settings_url = self::network_url();
+		if ( class_exists( '\\Wenpai_Admin_Shell', false ) && method_exists( '\\Wenpai_Admin_Shell', 'register_plugin_links' ) ) {
+			\Wenpai_Admin_Shell::register_plugin_links( WP_MSD_PLUGIN_FILE, array( 'slug' => SuiteIntegration::SLUG, 'settings_url' => $settings_url, 'capability' => 'manage_network_options', 'homepage_url' => 'https://wpmultisite.com/plugins/wp-multisite-dashboard', 'docs_url' => 'https://wpcy.com/document' ) );
+		}
+		if ( function_exists( 'add_filter' ) ) {
+			add_filter( 'network_admin_plugin_action_links_' . plugin_basename( WP_MSD_PLUGIN_FILE ), static function ( $links ) use ( $settings_url ) {
+				$links = is_array( $links ) ? $links : array();
+				if ( function_exists( 'current_user_can' ) && ! current_user_can( 'manage_network_options' ) ) { return $links; }
+				array_unshift( $links, '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( '设置', 'wp-multisite-dashboard' ) . '</a>' );
+				return $links;
+			} );
+		}
 	}
 
 	private function assert_super_admin_or_die( string $cap ): void {

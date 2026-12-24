@@ -84,7 +84,7 @@ final class EcosystemServices {
 				'tier'           => 0,
 				'mode'           => 'required',
 				'domains'        => array( 'license.wenpai.net' ),
-				'data_boundary'  => __( '仅在连接商业站群账号后校验商业授权状态，免费开源态零付费外呼。', 'wp-multisite-dashboard' ),
+				'data_boundary'  => __( '仅在连接薇晓朵账号后校验商业授权状态，默认开源态零付费外呼。', 'wp-multisite-dashboard' ),
 				'disable_impact' => __( '商业授权基线不可绕过，断网期间自动享有 7 天本地宽限。', 'wp-multisite-dashboard' ),
 				'default_on'     => true,
 			),
@@ -328,7 +328,7 @@ final class EcosystemServices {
 	 */
 	public static function multisite_suite_plugins(): array {
 		$defs = array(
-			'wpmultisite-core'      => array( 'name' => __( '文派多站点核心', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-core/wpmultisite-core.php', 'const' => 'WPMU_CORE_VERSION', 'tip' => __( '提供全网站点清单、健康巡检、插件权限治理与配置漂移审计底座。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
+			'wpmultisite-core'      => array( 'name' => __( '文派多站点核心', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-core/wpmultisite-core.php', 'const' => 'WPMU_CORE_VERSION', 'tip' => __( '提供全网站点清单、健康巡检、插件权限治理与配置漂移审计。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
 			'wp-domain-mapping'     => array( 'name' => __( '文派多站点域名绑定', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wp-domain-mapping/wp-domain-mapping.php', 'const' => 'WP_DOMAIN_MAPPING_VERSION', 'tip' => __( '为多站点子站绑定独立域名、规范主域与管理双主机访问路由。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com/plugins/wp-domain-mapping/' ),
 			'wpmultisite-provision' => array( 'name' => __( '文派多站点蓝图', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-provision/wpmultisite-provision.php', 'const' => 'WPMU_PROVISION_VERSION', 'tip' => __( '支持站点蓝图模板、批量开站、分片异步克隆与生命周期流转。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
 			'wpmultisite-sync'      => array( 'name' => __( '文派多站点同步', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-sync/wpmultisite-sync.php', 'const' => 'WPMU_SYNC_VERSION', 'tip' => __( '跨站队列同步设计资产、菜单页脚、配置与角色，支持 30 天快照回滚。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),

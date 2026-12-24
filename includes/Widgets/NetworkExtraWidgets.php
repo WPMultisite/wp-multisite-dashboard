@@ -67,10 +67,20 @@ final class NetworkExtraWidgets {
 			$html .= '<p class="wpmud-calm-empty">' . esc_html__( '暂无后台作业记录。', 'wp-multisite-dashboard' ) . '</p>';
 		} else {
 			$html .= '<table class="wpmud-table"><thead><tr><th>' . esc_html__( '任务名称', 'wp-multisite-dashboard' ) . '</th><th>' . esc_html__( '状态', 'wp-multisite-dashboard' ) . '</th><th class="wpmud-num-col">' . esc_html__( '处理数', 'wp-multisite-dashboard' ) . '</th></tr></thead><tbody>';
+			$st_map = array(
+				'queued'    => array( __( '排队中', 'wp-multisite-dashboard' ), 'is-mute' ),
+				'running'   => array( __( '执行中', 'wp-multisite-dashboard' ), 'is-warn' ),
+				'completed' => array( __( '已完成', 'wp-multisite-dashboard' ), 'is-ok' ),
+				'done'      => array( __( '已完成', 'wp-multisite-dashboard' ), 'is-ok' ),
+				'failed'    => array( __( '失败', 'wp-multisite-dashboard' ), 'is-bad' ),
+				'cancelled' => array( __( '已取消', 'wp-multisite-dashboard' ), 'is-mute' ),
+			);
 			foreach ( $jobs as $job ) {
-				$html .= '<tr><td>' . esc_html( (string) ( $job['label'] ?? $job['id'] ?? '-' ) ) . '</td>';
-				$html .= '<td><span class="wpmud-pill is-ok">' . esc_html( (string) ( $job['status'] ?? 'done' ) ) . '</span></td>';
-				$html .= '<td class="wpmud-num-col">' . esc_html( (string) ( $job['processed'] ?? 0 ) ) . '</td></tr>';
+				$raw_st = strtolower( (string) ( $job['status'] ?? 'done' ) );
+				$meta   = $st_map[ $raw_st ] ?? array( $raw_st, 'is-mute' );
+				$html  .= '<tr><td>' . esc_html( (string) ( $job['label'] ?? $job['id'] ?? '-' ) ) . '</td>';
+				$html  .= '<td><span class="wpmud-pill ' . esc_attr( $meta[1] ) . '">' . esc_html( $meta[0] ) . '</span></td>';
+				$html  .= '<td class="wpmud-num-col">' . esc_html( (string) ( $job['processed'] ?? 0 ) ) . '</td></tr>';
 			}
 			$html .= '</tbody></table>';
 		}
@@ -136,7 +146,7 @@ final class NetworkExtraWidgets {
 			? array(
 				array( 'slug' => 'wpmultisite-core', 'ico' => 'category', 'brand' => '', 'label' => __( '多站点核心桥接', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-core', ! empty( $eco['wpmultisite-core'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'wpmultisite-core' ) ),
 				array( 'slug' => 'wp-domain-mapping', 'ico' => 'link', 'brand' => '', 'label' => __( '多站点域名绑定', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-domain-mapping', ! empty( $eco['wp-domain-mapping'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'domain-mapping' ) ),
-				array( 'slug' => 'wpbee', 'ico' => 'cloud', 'brand' => '', 'label' => __( '站群远程运维连接器', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpbee', ! empty( $eco['wpbee'] ) ), 'manage' => $net_set( 'settings.php?page=wpbee-network' ) ),
+				array( 'slug' => 'wpbee', 'ico' => 'cloud', 'brand' => '', 'label' => __( '多站点远程运维连接器', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpbee', ! empty( $eco['wpbee'] ) ), 'manage' => $net_set( 'settings.php?page=wpbee-network' ) ),
 				array( 'slug' => 'wp-china-yes', 'ico' => 'layout', 'brand' => '', 'label' => __( '白标视觉引擎', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-china-yes', ! empty( $eco['wp-china-yes'] ) ), 'manage' => $settings_url . '&tab=overview' ),
 				array( 'slug' => 'wpmind', 'ico' => 'tip', 'brand' => '', 'label' => __( '每日智能简报', 'wp-multisite-dashboard' ), 'state' => $ai_state, 'manage' => $net_set( 'settings.php?page=wpmind-network' ) ),
 			)

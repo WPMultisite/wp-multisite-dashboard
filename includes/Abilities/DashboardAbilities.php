@@ -56,7 +56,7 @@ final class DashboardAbilities {
 			self::CATEGORY,
 			array(
 				'label'       => '文派多站点仪表盘 / WPMultisite Dashboard',
-				'description' => '只读多站点态势摘要、视图配置与站点直达能力。Read-only multisite overview, view configuration, and site quick-jump abilities.',
+				'description' => '只读多站点概览摘要、视图配置与站点直达能力。Read-only multisite overview, view configuration, and site quick-jump abilities.',
 			)
 		);
 		return true;
@@ -114,8 +114,8 @@ final class DashboardAbilities {
 	public function get_definitions(): array {
 		return array(
 			'wpmu-dashboard/summary'         => array(
-				'label'               => '多站点态势摘要 / Multisite Dashboard Summary',
-				'description'         => '返回多站点网络或指定子站的只读态势 KPI、异常子站优先列表与快照状态。Returns read-only network or subsite KPI summary, anomaly-first site list, and snapshot status.',
+				'label'               => '多站点概览摘要 / Multisite Dashboard Summary',
+				'description'         => '返回多站点网络或指定子站的只读概览 KPI、异常子站优先列表与快照状态。Returns read-only network or subsite KPI summary, anomaly-first site list, and snapshot status.',
 				'input_schema'        => array(
 					'type'       => 'object',
 					'properties' => array(

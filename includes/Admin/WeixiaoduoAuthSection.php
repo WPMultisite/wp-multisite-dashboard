@@ -32,7 +32,10 @@ final class WeixiaoduoAuthSection {
 	 * @param array<string, mixed>                $account     Resolved Weixiaoduo account status.
 	 * @param array<string, mixed>                $suite_match Detected WPMultisite suite edition match.
 	 */
-	public static function render_row_and_cards( array $presets, string $active_id, array $account, array $suite_match ): void {
+	public static function render_row_and_cards( array $presets, string $active_id, array $account, array $suite_match, bool $hide_wl = false ): void {
+		if ( $hide_wl ) {
+			return;
+		}
 		$connected     = ! empty( $account['connected'] );
 		$workspace_url = isset( $account['workspace_url'] ) && is_string( $account['workspace_url'] ) ? trim( $account['workspace_url'] ) : '';
 		$wxd_logo      = defined( 'WP_MSD_PLUGIN_URL' )
@@ -70,7 +73,10 @@ final class WeixiaoduoAuthSection {
 			echo '<p class="meta">' . esc_html( sprintf( __( '当前授权账号：%1$s（%2$s）。如需更换或解绑，请在对应插件的授权页管理。', 'wp-multisite-dashboard' ), (string) $account['account_label'], (string) $account['source_label'] ) ) . '</p>';
 		} elseif ( $connected ) {
 			echo '<p class="meta">' . esc_html( sprintf( __( '当前已通过薇晓朵账户中心连接：%s。断开连接不会影响已保存的开源挂件布局。', 'wp-multisite-dashboard' ), (string) $account['account_label'] ) ) . '</p>';
-			echo '<div class="wpmud-wxd-panel__foot"><button type="submit" form="wpmud-wxd-disconnect-form" class="btn btn-ghost btn-sm">' . esc_html__( '断开连接', 'wp-multisite-dashboard' ) . '</button>';
+			$disc_confirm = class_exists( '\\Wenpai_Admin_UI', false ) && method_exists( '\\Wenpai_Admin_UI', 'confirm_attrs' )
+				? \Wenpai_Admin_UI::confirm_attrs( __( '断开后将停用薇晓朵站群预设并保留开源挂件布局，确认断开？', 'wp-multisite-dashboard' ), array( 'title' => __( '确认断开连接', 'wp-multisite-dashboard' ), 'danger' => true, 'ok_label' => __( '确认断开', 'wp-multisite-dashboard' ) ) )
+				: '';
+			echo '<div class="wpmud-wxd-panel__foot"><button type="submit" form="wpmud-wxd-disconnect-form" class="btn btn-ghost btn-sm"' . $disc_confirm . '>' . esc_html__( '断开连接', 'wp-multisite-dashboard' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo self::external_link_html( (string) $account['connect_url'], __( '管理账户', 'wp-multisite-dashboard' ), 'btn btn-ghost btn-sm' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} else {
 			echo '<p class="meta">' . esc_html__( '点击下方按钮将跳转至 account.weixiaoduo.com 完成安全授权确认，无需在后台手动输入密码或明文密钥。', 'wp-multisite-dashboard' ) . '</p>';

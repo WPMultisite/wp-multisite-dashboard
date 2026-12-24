@@ -13,7 +13,7 @@
 		var p = presets[presetId];
 		if (!p) { return; }
 		if (!p.unlocked) {
-			if (window.wenpaiToast) { window.wenpaiToast((cfg.i18n && cfg.i18n.lockedAlert) || '需先连接 Weixiaoduo.com 账号', 'warn'); }
+			if (window.wenpaiToast) { window.wenpaiToast((cfg.i18n && cfg.i18n.lockedAlert) || '需先连接薇晓朵账号', 'warn'); }
 			return;
 		}
 		var hidden = document.getElementById('wpmud-active-preset-input');
@@ -62,7 +62,9 @@
 		if (scopeBtn) {
 			var targetScope = scopeBtn.getAttribute('data-wpmud-scope-tab') || 'network';
 			document.querySelectorAll('[data-wpmud-scope-tab]').forEach(function (btn) {
-				btn.classList.toggle('on', btn.getAttribute('data-wpmud-scope-tab') === targetScope);
+				var active = btn.getAttribute('data-wpmud-scope-tab') === targetScope;
+				btn.classList.toggle('on', active);
+				btn.setAttribute('aria-selected', active ? 'true' : 'false');
 			});
 			document.querySelectorAll('[data-wpmud-scope-panel]').forEach(function (panel) {
 				panel.hidden = panel.getAttribute('data-wpmud-scope-panel') !== targetScope;
