@@ -21,6 +21,7 @@ use WPMU_Dashboard\Data\DataProviderInterface;
 use WPMU_Dashboard\Data\SnapshotRunner;
 use WPMU_Dashboard\Data\StandaloneProvider;
 use WPMU_Dashboard\Ecosystem\AccountGate;
+use WPMU_Dashboard\Ecosystem\BrandTerminology;
 use WPMU_Dashboard\Ecosystem\SuiteIntegration;
 use WPMU_Dashboard\Ecosystem\WenPaiInstallTab;
 use WPMU_Dashboard\Rest\EcosystemRestController;
@@ -97,6 +98,7 @@ final class Plugin {
 		Migration::maybe_migrate();
 
 		$this->suite_integration->register_hooks();
+		( new BrandTerminology( $this->account_gate ) )->register_hooks();
 		( new WenPaiInstallTab( $this->account_gate ) )->register_hooks();
 		$this->snapshot_runner->register_hooks();
 		$this->bypass_guard->register_hooks();

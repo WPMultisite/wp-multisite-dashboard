@@ -293,6 +293,21 @@ function wpmud_test_phase2_whitelabel_charts_and_surfaces( callable $assert ): v
 	$imp_clean = ( new \WPMU_Dashboard\Security\SettingsExportImport() )->validate_and_sanitize_payload( (string) json_encode( array( 'schema' => \WPMU_Dashboard\Security\SettingsExportImport::SCHEMA_ID, 'settings' => array( 'active_preset' => 'ops', 'widget_layout' => array( 'network' => array( 'kpi_strip' ) ) ) ) ) );
 	$assert( is_array( $imp_clean ) && 'ops' === ( $imp_clean['active_preset'] ?? '' ), 'SettingsExportImport preserves active_preset and widget_layout' );
 
+	// Dual-brand terminology: open_source (文派多站点) vs weixiaoduo_commercial (薇晓朵站群/站群/店群).
+	$term_gate = new \WPMU_Dashboard\Ecosystem\AccountGate( $suite );
+	$term      = new \WPMU_Dashboard\Ecosystem\BrandTerminology( $term_gate );
+	$os_ctx    = $term->get_context();
+	$assert( 'open_source' === $os_ctx['edition'] && '文派多站点' === $os_ctx['brand_name'] && '多站点' === $os_ctx['suite_term'], 'BrandTerminology defaults to open-source 文派多站点' );
+	WPMUD_Test_State::$site_options[ \WPMU_Dashboard\Ecosystem\WeixiaoduoConnectClient::OPTION_KEY ] = array( 'connected' => true, 'email' => 'vip@weixiaoduo.com' );
+	$cm_ctx = $term->get_context();
+	$assert( 'weixiaoduo_commercial' === $cm_ctx['edition'] && '薇晓朵站群' === $cm_ctx['brand_name'] && '站群' === $cm_ctx['suite_term'] && '店群' === $cm_ctx['commerce_term'], 'BrandTerminology switches to 薇晓朵站群/站群/店群 when connected to Weixiaoduo.com' );
+	$cm_disp = $term->filter_plugin_display( array( 'name' => '文派多站点电商' ), 'wpmultisite-commerce' );
+	$assert( '薇晓朵店群' === ( $cm_disp['name'] ?? '' ), 'BrandTerminology maps wpmultisite-commerce to 薇晓朵店群 in commercial edition' );
+	$wl_disp = $term->filter_plugin_display( array( 'name' => '自有企业品牌', 'whitelabel' => true ), 'wpmultisite-commerce' );
+	$assert( '自有企业品牌' === ( $wl_disp['name'] ?? '' ), 'Custom enterprise white-label takes precedence over commercial edition' );
+	$assert( '薇晓朵站群与店群管理' === \WPMU_Dashboard\Ecosystem\BrandTerminology::adapt_copy( '文派多站点与多店铺管理', true ), 'BrandTerminology::adapt_copy converts 文派多站点/多店铺 to 薇晓朵站群/店群' );
+	unset( WPMUD_Test_State::$site_options[ \WPMU_Dashboard\Ecosystem\WeixiaoduoConnectClient::OPTION_KEY ] );
+
 	// Ecosystem status widget lists all 5 essential components (including wpbee & domain mapping).
 	$eco_html = \WPMU_Dashboard\Widgets\NetworkExtraWidgets::render_ecosystem_status_body( $suite, '#', array( 'hide_vendor_links' => false ) );
 	$assert(
