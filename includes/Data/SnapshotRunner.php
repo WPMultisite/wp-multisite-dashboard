@@ -39,13 +39,22 @@ final class SnapshotRunner {
 			return;
 		}
 		add_action( self::CRON_HOOK, array( $this, 'run_batch' ) );
-		foreach ( array( 'wp_initialize_site', 'wp_delete_site', 'wp_update_site', 'activated_plugin', 'deactivated_plugin' ) as $hook ) {
+		foreach ( array( 'wp_initialize_site', 'wp_delete_site', 'wp_update_site' ) as $hook ) {
 			add_action( $hook, array( $this, 'on_site_lifecycle_event' ), 20 );
 		}
+		add_action( 'activated_plugin', array( $this, 'on_plugin_toggle' ), 20, 2 );
+		add_action( 'deactivated_plugin', array( $this, 'on_plugin_toggle' ), 20, 2 );
 	}
 
 	public function on_site_lifecycle_event(): void {
 		$this->mark_stale( 'lifecycle_event' );
+	}
+
+	public function on_plugin_toggle( string $plugin = '', bool $network_wide = false ): void {
+		unset( $plugin );
+		if ( $network_wide ) {
+			$this->mark_stale( 'network_plugin_toggle' );
+		}
 	}
 
 	public function mark_stale( string $reason = 'manual' ): void {
@@ -291,7 +300,7 @@ final class SnapshotRunner {
 			: ( '' !== $domain ? rtrim( $domain . $path, '/' ) : 'Site #' . $blog_id );
 		$scheme    = function_exists( 'is_ssl' ) && is_ssl() ? 'https://' : 'http://';
 		$site_url  = '' !== $domain ? $scheme . ltrim( $domain, '/' ) . $path : '';
-		$admin_url = function_exists( 'get_admin_url' ) ? (string) get_admin_url( $blog_id ) : ( '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '' );
+		$admin_url = '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '';
 
 		if ( ! empty( $reasons ) ) {
 			++$progress['counts']['anomaly_sites'];
@@ -320,7 +329,7 @@ final class SnapshotRunner {
 				'admin_url'   => $admin_url,
 				'status'      => $deleted ? 'deleted' : ( $spam ? 'spam' : ( $archived ? 'archived' : 'active' ) ),
 				'is_main'     => function_exists( 'get_main_site_id' ) && (int) get_main_site_id() === $blog_id,
-				'initial'     => strtoupper( substr( '' !== $title ? $title : 'S', 0, 1 ) ),
+				'initial'     => function_exists( 'mb_strtoupper' ) && function_exists( 'mb_substr' ) ? mb_strtoupper( mb_substr( '' !== $title ? $title : 'S', 0, 1, 'UTF-8' ), 'UTF-8' ) : strtoupper( substr( '' !== $title ? $title : 'S', 0, 1 ) ),
 				'has_anomaly' => ! empty( $reasons ),
 			);
 		}
@@ -351,7 +360,7 @@ final class SnapshotRunner {
 				'db_engine'         => self::detect_db_engine(),
 				'object_cache'      => function_exists( 'wp_using_ext_object_cache' ) && (bool) wp_using_ext_object_cache(),
 				'subdomain_install' => function_exists( 'is_subdomain_install' ) && (bool) is_subdomain_install(),
-				'network_count'     => 1,
+				'network_count'     => function_exists( 'get_networks' ) ? max( 1, (int) get_networks( array( 'count' => true ) ) ) : 1,
 			),
 			'anomalies'   => self::sort_anomalies( $progress['anomalies'] ),
 			'site_index'  => $progress['site_index'],

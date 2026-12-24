@@ -69,9 +69,10 @@ final class NetworkWidgets {
 		echo '<div class="wpmud-scope wpmud-hero-wrap wenpai-native" data-wpmud-scope="network">';
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only flash notice flag after PRG POST.
 		$activated_slug = isset( $_GET['wpmud_activated'] ) ? sanitize_key( (string) wp_unslash( $_GET['wpmud_activated'] ) ) : '';
-		$installed_slug = isset( $_GET['wpmud_installed'] ) ? sanitize_key( (string) wp_unslash( $_GET['wpmud_installed'] ) ) : '';
+		$raw_installed  = $_GET['wpmud_installed'] ?? $_GET['installed'] ?? '';
+		$installed_slug = is_string( $raw_installed ) ? sanitize_key( (string) wp_unslash( $raw_installed ) ) : '';
 		$activate_err   = ! empty( $_GET['wpmud_activate_err'] );
-		$install_err    = ! empty( $_GET['wpmud_install_err'] );
+		$install_err    = ! empty( $_GET['wpmud_install_err'] ) || ! empty( $_GET['install_err'] );
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		if ( '' !== $activated_slug ) {
 			$all  = \WPMU_Dashboard\Ecosystem\EcosystemServices::companion_plugins();
@@ -329,9 +330,25 @@ final class NetworkWidgets {
 			$html .= '<div class="wpmud-box-foot-row"><p class="wpmud-calm-empty">' . esc_html__( '当前未发现异常站点，全部子站状态稳定。', 'wp-multisite-dashboard' ) . '</p>';
 			$html .= '<a class="wpmud-text-link" href="' . esc_url( $sites_url ) . '"><span>' . esc_html__( '全部站点', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a></div>';
 		} else {
+			$reason_map = array(
+				'site_spam'       => __( '垃圾站点', 'wp-multisite-dashboard' ),
+				'site_deleted'    => __( '已删除', 'wp-multisite-dashboard' ),
+				'site_archived'   => __( '已归档', 'wp-multisite-dashboard' ),
+				'policy_drift'    => __( '配置漂移', 'wp-multisite-dashboard' ),
+				'high_404_errors' => __( '404 异常', 'wp-multisite-dashboard' ),
+				'site_non_public' => __( '非公开', 'wp-multisite-dashboard' ),
+			);
 			foreach ( array_slice( $anomalies, 0, 4 ) as $item ) {
-				$bid   = (int) ( $item['blog_id'] ?? 0 );
-				$html .= '<button type="button" class="wpmud-anomaly-row" data-wpmud-inspect="' . esc_attr( (string) $bid ) . '"><span class="wpmud-anomaly-name">' . esc_html( (string) ( $item['name'] ?? ( '#' . $bid ) ) ) . '</span><span class="wpmud-pill is-warn">' . esc_html( (string) ( $item['reason'] ?? __( '需要核查', 'wp-multisite-dashboard' ) ) ) . '</span></button>';
+				$bid        = (int) ( $item['blog_id'] ?? 0 );
+				$label      = (string) ( $item['title'] ?? $item['name'] ?? ( '#' . $bid ) );
+				$raw_reason = '';
+				if ( ! empty( $item['reason'] ) && is_string( $item['reason'] ) ) {
+					$raw_reason = $item['reason'];
+				} elseif ( ! empty( $item['reasons'] ) && is_array( $item['reasons'] ) ) {
+					$raw_reason = (string) reset( $item['reasons'] );
+				}
+				$reason_txt = $reason_map[ $raw_reason ] ?? ( '' !== $raw_reason ? $raw_reason : __( '需要核查', 'wp-multisite-dashboard' ) );
+				$html      .= '<button type="button" class="wpmud-anomaly-row" data-wpmud-inspect="' . esc_attr( (string) $bid ) . '"><span class="wpmud-anomaly-name">' . esc_html( $label ) . '</span><span class="wpmud-pill is-warn">' . esc_html( $reason_txt ) . '</span></button>';
 			}
 		}
 		return $html . '</div></div>';

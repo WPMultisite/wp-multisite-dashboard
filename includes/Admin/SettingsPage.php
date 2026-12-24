@@ -135,7 +135,8 @@ final class SettingsPage {
 	public function handle_manual_refresh(): void {
 		$this->assert_super_admin_or_die( 'manage_network' );
 		if ( function_exists( 'check_admin_referer' ) ) { check_admin_referer( 'wpmud_refresh_snapshot' ); }
-		$this->runner->schedule_refresh( true );
+		\WPMU_Dashboard\Data\CoreBridgeProvider::flush_cache();
+		$this->runner->schedule_refresh();
 		$this->runner->run_batch();
 		$this->redirect_tab( 'tools', array( 'refreshed' => '1' ) );
 	}

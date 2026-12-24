@@ -1,0 +1,145 @@
+/**
+ * Lightweight global Topbar Site Switcher stylesheet (WenPai 4.0 tokens, 400 weight).
+ * Loaded across wp-admin without dragging the full 1,362-line dashboard-embed.css.
+ */
+.wpmud-switcher-panel,
+#wpadminbar .wpmud-bar-node {
+	--wpmud-surface: var(--wenpai-surface, var(--wp-admin-theme-color-foreground, #ffffff));
+	--wpmud-surface-soft: var(--wenpai-surface-muted, #f6f7f9);
+	--wpmud-line: var(--wenpai-border, #e2e6ec);
+	--wpmud-ink: var(--wenpai-ink, #1e2430);
+	--wpmud-ink-2: var(--wenpai-ink-muted, #525d6d);
+	--wpmud-ink-3: var(--wenpai-ink-subtle, #727d8e);
+	--wpmud-accent: var(--wp-admin-theme-color, var(--wenpai-brand, #3858e9));
+	--wpmud-radius-sm: var(--wenpai-radius-sm, 6px);
+	--wpmud-radius-md: var(--wenpai-radius-md, 8px);
+	--wpmud-radius-lg: var(--wenpai-radius-lg, 12px);
+	--wpmud-card-shadow: var(--wenpai-shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.05));
+	--wpmud-panel-shadow: var(--wenpai-shadow-lg, 0 18px 40px rgba(15, 23, 42, 0.16));
+	--wpmud-backdrop: var(--wenpai-overlay, rgba(15, 23, 42, 0.36));
+	font-weight: var(--wenpai-weight-regular, 400);
+}
+
+.wpmud-switcher-panel *,
+.wpmud-switcher-panel *::before,
+.wpmud-switcher-panel *::after {
+	box-sizing: border-box;
+	font-weight: var(--wenpai-weight-regular, 400);
+}
+
+.wpmud-switcher-panel[hidden],
+.wpmud-switcher-backdrop[hidden] {
+	display: none !important;
+}
+
+.wpmud-switcher-backdrop {
+	position: fixed;
+	inset: 0;
+	background: var(--wpmud-backdrop);
+	z-index: 100060;
+}
+
+#wpadminbar .wpmud-bar-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wenpai-space-1-5, 6px);
+}
+
+#wpadminbar .wpmud-bar-kbd {
+	padding: 0 var(--wenpai-space-1, 4px);
+	font-size: 12px;
+	line-height: 16px;
+	border-radius: 3px;
+	opacity: 0.72;
+}
+
+.wpmud-switcher-panel {
+	position: fixed;
+	top: 10vh;
+	left: 50%;
+	transform: translateX(-50%);
+	width: min(560px, calc(100vw - 24px));
+	max-height: 74vh;
+	background: var(--wpmud-surface);
+	border-radius: var(--wpmud-radius-lg);
+	box-shadow: var(--wpmud-panel-shadow);
+	z-index: 100070;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.wpmud-switcher-head {
+	display: flex;
+	align-items: center;
+	gap: var(--wenpai-space-2, 8px);
+	padding: var(--wenpai-space-3, 12px) var(--wenpai-space-4, 16px);
+	border-bottom: 1px solid var(--wpmud-line);
+}
+
+.wpmud-switcher-input {
+	flex: 1;
+	border: 0;
+	outline: none;
+	font-size: 14px;
+	color: var(--wpmud-ink);
+	background: transparent;
+}
+
+.wpmud-switcher-tabs {
+	display: flex;
+	gap: var(--wenpai-space-2, 8px);
+	padding: var(--wenpai-space-2, 8px) var(--wenpai-space-4, 16px);
+	border-bottom: 1px solid var(--wpmud-line);
+	background: var(--wpmud-surface-soft);
+}
+
+.wpmud-sw-tab {
+	background: transparent;
+	border: 0;
+	padding: var(--wenpai-space-1, 4px) var(--wenpai-space-2-5, 10px);
+	border-radius: var(--wpmud-radius-sm);
+	font-size: 12px;
+	color: var(--wpmud-ink-2);
+	cursor: pointer;
+}
+
+.wpmud-sw-tab.is-active {
+	background: var(--wpmud-surface);
+	color: var(--wpmud-ink);
+	box-shadow: var(--wpmud-card-shadow);
+}
+
+.wpmud-switcher-list {
+	overflow-y: auto;
+	flex: 1;
+	padding: var(--wenpai-space-2, 8px);
+}
+
+.wpmud-sw-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wenpai-space-3, 12px);
+	padding: var(--wenpai-space-2-5, 10px) var(--wenpai-space-3, 12px);
+	border-radius: var(--wpmud-radius-md);
+}
+
+.wpmud-sw-row:hover { background: var(--wpmud-surface-soft); }
+.wpmud-sw-meta { min-width: 0; flex: 1; }
+.wpmud-sw-title { display: block; font-size: 13px; color: var(--wpmud-ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wpmud-sw-host { display: block; font-size: 12px; color: var(--wpmud-ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wpmud-sw-acts { display: flex; align-items: center; gap: var(--wenpai-space-2, 8px); }
+
+.wpmud-switcher-foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wenpai-space-4, 16px);
+	padding: var(--wenpai-space-2-5, 10px) var(--wenpai-space-4, 16px);
+	border-top: 1px solid var(--wpmud-line);
+	background: var(--wpmud-surface-soft);
+	font-size: 12px;
+}
+
+.wpmud-switcher-foot a { color: var(--wpmud-ink-2); text-decoration: none; }
+.wpmud-switcher-foot a:hover { color: var(--wpmud-accent); }

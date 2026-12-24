@@ -57,7 +57,13 @@ final class StandaloneProvider implements DataProviderInterface {
 		$this->runner->schedule_refresh();
 
 		global $wp_version;
-		$total_sites     = function_exists( 'get_sites' ) ? (int) get_sites( array( 'count' => true ) ) : 0;
+		$net_id          = function_exists( 'get_current_network_id' ) ? (int) get_current_network_id() : 0;
+		$count_args      = array( 'count' => true );
+		if ( $net_id > 0 ) {
+			$count_args['network_id'] = $net_id;
+		}
+		$total_sites     = function_exists( 'get_sites' ) ? (int) get_sites( $count_args ) : 0;
+		$network_count   = function_exists( 'get_networks' ) ? max( 1, (int) get_networks( array( 'count' => true ) ) ) : 1;
 		$user_count      = function_exists( 'get_user_count' ) ? (int) get_user_count() : 0;
 		$network_plugins = function_exists( 'get_site_option' ) ? get_site_option( 'active_sitewide_plugins', array() ) : array();
 		$all_plugins     = function_exists( 'get_plugins' ) ? (array) get_plugins() : array();
@@ -82,7 +88,7 @@ final class StandaloneProvider implements DataProviderInterface {
 				'db_engine'         => SnapshotRunner::detect_db_engine(),
 				'object_cache'      => function_exists( 'wp_using_ext_object_cache' ) && (bool) wp_using_ext_object_cache(),
 				'subdomain_install' => function_exists( 'is_subdomain_install' ) && (bool) is_subdomain_install(),
-				'network_count'     => 1,
+				'network_count'     => $network_count,
 			),
 			'snapshot'    => array(
 				'generated_at'    => 0,
@@ -151,6 +157,9 @@ final class StandaloneProvider implements DataProviderInterface {
 			$query['deleted']  = 0;
 		}
 
+		if ( function_exists( 'get_current_network_id' ) && (int) get_current_network_id() > 0 ) {
+			$query['network_id'] = (int) get_current_network_id();
+		}
 		$count_query = $query;
 		unset( $count_query['number'], $count_query['offset'] );
 		$count_query['count'] = true;
@@ -176,22 +185,24 @@ final class StandaloneProvider implements DataProviderInterface {
 			$site_url = '' !== $domain ? $scheme . ltrim( $domain, '/' ) . $path : '';
 			$st       = ! empty( $site->deleted ) ? 'deleted' : ( ! empty( $site->spam ) ? 'spam' : ( ! empty( $site->archived ) ? 'archived' : 'active' ) );
 
-			$icon_url = ( $blog_id > 0 && function_exists( 'get_site_icon_url' ) ) ? (string) get_site_icon_url( 64, '', $blog_id ) : '';
+			$seed     = '' !== $title ? $title : 'S';
+			$initial  = function_exists( 'mb_substr' ) ? mb_substr( $seed, 0, 1, 'UTF-8' ) : substr( $seed, 0, 1 );
+			$initial  = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $initial, 'UTF-8' ) : strtoupper( $initial );
 			$sites[]  = array(
 				'blog_id'       => $blog_id,
 				'title'         => '' !== $title ? $title : 'Site #' . $blog_id,
 				'domain'        => $domain,
 				'path'          => $path,
 				'site_url'      => $site_url,
-				'admin_url'     => function_exists( 'get_admin_url' ) ? (string) get_admin_url( $blog_id ) : ( '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '' ),
-				'site_icon_url' => $icon_url,
+				'admin_url'     => '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '',
+				'site_icon_url' => '',
 				'registered'    => (string) ( $site->registered ?? '' ),
 				'last_updated'  => (string) ( $site->last_updated ?? '' ),
 				'status'        => $st,
 				'is_main'       => $main_id === $blog_id,
 				'is_protected'  => $main_id === $blog_id,
 				'tags'          => array(),
-				'initial'       => strtoupper( substr( '' !== $title ? $title : 'S', 0, 1 ) ),
+				'initial'       => $initial,
 				'has_anomaly'   => 'active' !== $st,
 			);
 		}
@@ -254,12 +265,14 @@ final class StandaloneProvider implements DataProviderInterface {
 		$status   = ! empty( $site->deleted ) ? 'deleted' : ( ! empty( $site->spam ) ? 'spam' : ( ! empty( $site->archived ) ? 'archived' : 'active' ) );
 
 		return array(
-			'found'     => true,
-			'blog_id'   => $blog_id,
-			'title'     => isset( $site->blogname ) && is_string( $site->blogname ) ? $site->blogname : $domain,
-			'site_url'  => $site_url,
-			'admin_url' => function_exists( 'get_admin_url' ) ? (string) get_admin_url( $blog_id ) : ( '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '' ),
-			'status'    => $status,
+			'found'        => true,
+			'blog_id'      => $blog_id,
+			'title'        => isset( $site->blogname ) && is_string( $site->blogname ) ? $site->blogname : $domain,
+			'site_url'     => $site_url,
+			'admin_url'    => '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '',
+			'registered'   => (string) ( $site->registered ?? '' ),
+			'last_updated' => (string) ( $site->last_updated ?? '' ),
+			'status'       => $status,
 			'kpi'       => array(
 				'errors_404' => 0,
 			),

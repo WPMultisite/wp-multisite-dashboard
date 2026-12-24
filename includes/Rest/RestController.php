@@ -228,14 +228,18 @@ final class RestController {
 			if ( '' !== $search && false === strpos( $hay, strtolower( $search ) ) ) {
 				continue;
 			}
-			$items[] = array(
+			$site_url = (string) ( $blog->siteurl ?? '' );
+			$title    = '' !== $name ? $name : ( $domain . $path );
+			$items[]  = array(
 				'blog_id'   => $bid,
-				'name'      => '' !== $name ? $name : ( $domain . $path ),
+				'title'     => $title,
+				'name'      => $title,
 				'domain'    => $domain,
 				'path'      => $path,
 				'status'    => 'public',
-				'home_url'  => (string) ( $blog->siteurl ?? '' ),
-				'admin_url' => function_exists( 'get_admin_url' ) ? (string) get_admin_url( $bid ) : '',
+				'site_url'  => $site_url,
+				'home_url'  => $site_url,
+				'admin_url' => '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '',
 				'starred'   => in_array( $bid, $starred, true ),
 				'recent'    => in_array( $bid, $recent, true ),
 			);
@@ -281,11 +285,12 @@ final class RestController {
 	 * @return array<string, mixed>
 	 */
 	public function handle_snapshot_refresh(): array {
-		$this->runner->schedule_refresh( true );
+		\WPMU_Dashboard\Data\CoreBridgeProvider::flush_cache();
+		$this->runner->schedule_refresh();
 		$batch = $this->runner->run_batch();
 		return array(
 			'ok'        => true,
-			'completed' => ! empty( $batch['completed'] ),
+			'completed' => ! empty( $batch['done'] ) || ! empty( $batch['completed'] ),
 			'processed' => (int) ( $batch['processed'] ?? 0 ),
 			'summary'   => $this->provider->get_network_summary(),
 		);
