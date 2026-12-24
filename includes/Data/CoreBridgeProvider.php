@@ -310,10 +310,15 @@ final class CoreBridgeProvider implements DataProviderInterface {
 				'limit' => 1,
 			)
 		);
-		if ( ! is_array( $jobs ) || empty( $jobs ) || ! is_array( $jobs[0] ) ) {
+		if ( ! is_array( $jobs ) || empty( $jobs ) ) {
 			return array();
 		}
-		$summary = isset( $jobs[0]['summary'] ) && is_array( $jobs[0]['summary'] ) ? $jobs[0]['summary'] : array();
+		$items = isset( $jobs['items'] ) && is_array( $jobs['items'] ) ? $jobs['items'] : $jobs;
+		$first = reset( $items );
+		if ( ! is_array( $first ) ) {
+			return array();
+		}
+		$summary = isset( $first['summary'] ) && is_array( $first['summary'] ) ? $first['summary'] : array();
 		$by_site = isset( $summary['drift_by_blog'] ) && is_array( $summary['drift_by_blog'] ) ? $summary['drift_by_blog'] : array();
 		$out     = array();
 		foreach ( $by_site as $bid => $cnt ) {
