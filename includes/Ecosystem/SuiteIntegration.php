@@ -77,7 +77,7 @@ final class SuiteIntegration {
 		}
 		$yielded = false;
 		if ( is_object( $wp_admin_bar ) && method_exists( $wp_admin_bar, 'remove_node' ) && method_exists( $wp_admin_bar, 'get_node' ) ) {
-			foreach ( array( 'wpmu-core-switcher', 'wpmu-site-switcher', 'wpmultisite-core-switcher' ) as $node_id ) {
+			foreach ( array( 'wpmu-core-network-switcher', 'wpmu-core-switcher', 'wpmu-site-switcher', 'wpmultisite-core-switcher' ) as $node_id ) {
 				if ( $wp_admin_bar->get_node( $node_id ) ) {
 					$wp_admin_bar->remove_node( $node_id );
 					$yielded = true;

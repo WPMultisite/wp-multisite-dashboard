@@ -51,6 +51,12 @@ final class SettingsExportImport {
 		'whitelabel',
 		'ai_brief_enabled',
 		'delete_data_on_uninstall',
+		'active_preset',
+		'widget_layout',
+		'ecosystem_preset',
+		'ecosystem_services',
+		'client_hidden_menus',
+		'network_todos',
 		'_network_locked',
 	);
 
@@ -240,6 +246,12 @@ final class SettingsExportImport {
 			check_admin_referer( self::IMPORT_NONCE_ACTION, '_wpnonce' );
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified via check_admin_referer above.
+		if ( empty( $_POST['wenpai_confirm'] ) ) {
+			if ( function_exists( 'wp_die' ) ) {
+				wp_die( esc_html__( '请先勾选确认覆写当前配置后再导入。', 'wp-multisite-dashboard' ), '', array( 'response' => 400 ) );
+			}
+			return;
+		}
 		$json = isset( $_POST['wpmud_import_json'] ) && is_string( $_POST['wpmud_import_json'] ) ? wp_unslash( $_POST['wpmud_import_json'] ) : '';
 		if ( '' === trim( $json ) && isset( $_FILES['wenpai_settings_file']['tmp_name'] ) && is_string( $_FILES['wenpai_settings_file']['tmp_name'] ) ) {
 			$tmp  = $_FILES['wenpai_settings_file']['tmp_name'];

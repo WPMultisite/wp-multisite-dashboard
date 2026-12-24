@@ -63,7 +63,9 @@ final class WeixiaoduoConnectClient {
 				'site_origin'           => self::site_origin(),
 				'site_name'             => function_exists( 'wp_specialchars_decode' ) ? wp_specialchars_decode( $site_name, ENT_QUOTES ) : $site_name,
 				'installation_id'       => $installation_id,
-				'redirect_uri'          => admin_url( 'admin-post.php?action=wpmud_connect_wxd_callback' ),
+				'redirect_uri'          => function_exists( 'network_admin_url' )
+					? network_admin_url( 'admin-post.php?action=wpmud_connect_wxd_callback' )
+					: admin_url( 'admin-post.php?action=wpmud_connect_wxd_callback' ),
 				'code_challenge'        => self::pkce_challenge( $verifier ),
 				'code_challenge_method' => 'S256',
 				'state'                 => $state,
@@ -212,18 +214,24 @@ final class WeixiaoduoConnectClient {
 	}
 
 	private static function encrypt_token( string $plain ): string {
-		if ( class_exists( '\\WenPai\\PluginCore\\Security\\SecretBox' ) && method_exists( '\\WenPai\\PluginCore\\Security\\SecretBox', 'encrypt' ) ) {
-			return (string) \WenPai\PluginCore\Security\SecretBox::encrypt( $plain );
+		if ( class_exists( '\\WenPai\\PluginCore\\Security\\SecretBox' ) ) {
+			$box    = new \WenPai\PluginCore\Security\SecretBox( 'weixiaoduo_site_link' );
+			$sealed = $box->seal( $plain );
+			if ( is_string( $sealed ) && '' !== $sealed ) {
+				return $sealed;
+			}
 		}
-		return 'hash:' . hash( 'sha256', $plain );
+		return '';
 	}
 
 	private static function decrypt_token( string $cipher ): string {
 		if ( '' === $cipher || 0 === strpos( $cipher, 'hash:' ) ) {
 			return '';
 		}
-		if ( class_exists( '\\WenPai\\PluginCore\\Security\\SecretBox' ) && method_exists( '\\WenPai\\PluginCore\\Security\\SecretBox', 'decrypt' ) ) {
-			return (string) \WenPai\PluginCore\Security\SecretBox::decrypt( $cipher );
+		if ( class_exists( '\\WenPai\\PluginCore\\Security\\SecretBox' ) ) {
+			$box    = new \WenPai\PluginCore\Security\SecretBox( 'weixiaoduo_site_link' );
+			$opened = $box->open( $cipher );
+			return is_string( $opened ) ? $opened : '';
 		}
 		return '';
 	}

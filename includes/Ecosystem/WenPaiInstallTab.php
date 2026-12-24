@@ -218,7 +218,11 @@ final class WenPaiInstallTab {
 			return;
 		}
 		if ( 'dashboard' === $ret && function_exists( 'network_admin_url' ) && function_exists( 'add_query_arg' ) ) {
-			wp_safe_redirect( add_query_arg( $args, network_admin_url( 'index.php' ) ) );
+			$dash_args = array();
+			foreach ( $args as $k => $v ) {
+				$dash_args[ 'wpmud_' . ltrim( (string) $k, '_' ) ] = $v;
+			}
+			wp_safe_redirect( add_query_arg( $dash_args, network_admin_url( 'index.php' ) ) );
 			exit;
 		}
 		wp_safe_redirect( SettingsPage::network_url( array_merge( array( 'tab' => $ret ), $args ) ) );

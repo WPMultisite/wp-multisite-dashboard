@@ -56,7 +56,6 @@ final class SuiteMenuCollector {
 		'wpmultisite-',
 		'wp-multisite-',
 		'multisite-',
-		'wpmu-',
 	);
 
 	/**
@@ -65,6 +64,13 @@ final class SuiteMenuCollector {
 	 * @var array<string, string>
 	 */
 	private static array $absorbed_origins = array();
+
+	/**
+	 * Map of absorbed plugin slug => required capability.
+	 *
+	 * @var array<string, string>
+	 */
+	private static array $absorbed_caps = array();
 
 	/**
 	 * Registers hub parent filter, late menu absorption, and legacy URL redirects.
@@ -227,6 +233,7 @@ final class SuiteMenuCollector {
 					$_parent_pages[ $slug ] = $hub;
 				}
 				self::$absorbed_origins[ $slug ] = $parent;
+				self::$absorbed_caps[ $slug ]    = (string) ( $item[1] ?? 'manage_network_options' );
 			}
 		}
 
@@ -251,11 +258,26 @@ final class SuiteMenuCollector {
 				if ( is_array( $_parent_pages ) ) {
 					$_parent_pages[ $slug ] = $hub;
 				}
-				// Preserve nested child submenus of an absorbed top-level plugin if distinct.
+				// Preserve distinct nested child submenus under the hub instead of dropping them.
 				if ( isset( $submenu[ $slug ] ) && is_array( $submenu[ $slug ] ) ) {
+					foreach ( $submenu[ $slug ] as $child ) {
+						$child_slug = isset( $child[2] ) ? (string) $child[2] : '';
+						if ( '' === $child_slug || $child_slug === $slug || isset( $existing[ $child_slug ] ) ) {
+							continue;
+						}
+						$submenu[ $hub ][]               = $child;
+						$existing[ $child_slug ]         = true;
+						self::rebind_page_hooks( $child_slug, $slug, $hub );
+						if ( is_array( $_parent_pages ) ) {
+							$_parent_pages[ $child_slug ] = $hub;
+						}
+						self::$absorbed_origins[ $child_slug ] = self::NETWORK_HUB_SCRIPT;
+						self::$absorbed_caps[ $child_slug ]    = (string) ( $child[1] ?? 'manage_network_options' );
+					}
 					unset( $submenu[ $slug ] );
 				}
 				self::$absorbed_origins[ $slug ] = self::NETWORK_HUB_SCRIPT;
+				self::$absorbed_caps[ $slug ]    = (string) ( $item[1] ?? 'manage_network_options' );
 			}
 		}
 	}
@@ -281,7 +303,8 @@ final class SuiteMenuCollector {
 		if ( ! $is_own_legacy && ! $is_absorbed_legacy ) {
 			return;
 		}
-		if ( function_exists( 'current_user_can' ) && ! current_user_can( 'manage_network_options' ) ) {
+		$req_cap = self::$absorbed_caps[ $page ] ?? 'manage_network_options';
+		if ( function_exists( 'current_user_can' ) && ! current_user_can( $req_cap ) ) {
 			return;
 		}
 
@@ -333,6 +356,16 @@ final class SuiteMenuCollector {
 				static function () use ( $old_hook ): void {
 					do_action( 'load-' . $old_hook );
 				}
+			);
+			add_action(
+				'admin_enqueue_scripts',
+				static function ( $hook_suffix ) use ( $new_hook, $old_hook ): void {
+					if ( $hook_suffix === $new_hook ) {
+						do_action( 'admin_enqueue_scripts', $old_hook );
+					}
+				},
+				10,
+				1
 			);
 		}
 	}

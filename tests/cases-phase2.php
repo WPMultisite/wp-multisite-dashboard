@@ -276,6 +276,23 @@ function wpmud_test_phase2_whitelabel_charts_and_surfaces( callable $assert ): v
 	$assert( empty( $GLOBALS['menu'] ) && empty( $GLOBALS['submenu']['settings.php'] ) && empty( $GLOBALS['submenu']['sites.php'] ), 'SuiteMenuCollector removes absorbed items from old menus' );
 	$assert( 'wpmud-settings' === ( $GLOBALS['_parent_pages']['wpmultisite-core'] ?? '' ), 'SuiteMenuCollector rebinds _parent_pages to hub slug' );
 
+	// Wave 1 regressions: CoreBridgeProvider jobs/blogname mapping, mb_substr initials, child submenu preservation & export keys.
+	$GLOBALS['menu']    = array( 62 => array( '蓝图建站', 'manage_network', 'wpmultisite-demo', '蓝图建站' ) );
+	$GLOBALS['submenu'] = array(
+		'wpmud-settings'   => array( array( '仪表盘设置', 'manage_network_options', 'wpmud-settings', '文派多站点' ) ),
+		'wpmultisite-demo' => array(
+			array( '蓝图建站', 'manage_network', 'wpmultisite-demo', '蓝图建站' ),
+			array( '模板市场', 'manage_network', 'wpmultisite-demo-tpl', '模板市场' ),
+		),
+	);
+	\WPMU_Dashboard\Admin\SuiteMenuCollector::collect_suite_submenus();
+	$demo_slugs = array_column( $GLOBALS['submenu']['wpmud-settings'], 2 );
+	$assert( in_array( 'wpmultisite-demo-tpl', $demo_slugs, true ), 'SuiteMenuCollector preserves distinct child submenus on top-level absorption' );
+	$assert( ! \WPMU_Dashboard\Admin\SuiteMenuCollector::matches_suite_slug( 'wpmu-dev-dashboard' ), 'SuiteMenuCollector does not hijack unrelated wpmu-* third-party plugins' );
+	$assert( is_file( dirname( __DIR__ ) . '/assets/css/switcher.css' ), 'Lightweight switcher.css extracted for global wp-admin enqueue' );
+	$imp_clean = ( new \WPMU_Dashboard\Security\SettingsExportImport() )->validate_and_sanitize_payload( (string) json_encode( array( 'schema' => \WPMU_Dashboard\Security\SettingsExportImport::SCHEMA_ID, 'settings' => array( 'active_preset' => 'ops', 'widget_layout' => array( 'network' => array( 'kpi_strip' ) ) ) ) ) );
+	$assert( is_array( $imp_clean ) && 'ops' === ( $imp_clean['active_preset'] ?? '' ), 'SettingsExportImport preserves active_preset and widget_layout' );
+
 	// Ecosystem status widget lists all 5 essential components (including wpbee & domain mapping).
 	$eco_html = \WPMU_Dashboard\Widgets\NetworkExtraWidgets::render_ecosystem_status_body( $suite, '#', array( 'hide_vendor_links' => false ) );
 	$assert(

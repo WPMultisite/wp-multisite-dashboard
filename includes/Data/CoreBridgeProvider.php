@@ -45,10 +45,16 @@ final class CoreBridgeProvider implements DataProviderInterface {
 	/**
 	 * {@inheritDoc}
 	 */
-	public function get_network_summary(): array {
+	public function get_network_summary( bool $force_refresh = false ): array {
 		$core = $this->core();
 		if ( null === $core ) {
 			return ( new StandaloneProvider( new SnapshotRunner() ) )->get_network_summary();
+		}
+		if ( ! $force_refresh && ! defined( 'WPMUD_UNIT_TEST' ) && function_exists( 'get_site_transient' ) ) {
+			$cached = get_site_transient( self::CACHE_TRANSIENT );
+			if ( is_array( $cached ) && isset( $cached['kpi'], $cached['environment'], $cached['snapshot'] ) ) {
+				return $cached;
+			}
 		}
 
 		$overview  = method_exists( $core->health(), 'get_network_overview' )
@@ -66,7 +72,7 @@ final class CoreBridgeProvider implements DataProviderInterface {
 			? (array) $core->health()->get_error_log_summary( 50 )
 			: array();
 
-		return array(
+		$summary = array(
 			'kpi'         => array(
 				'total_sites'            => (int) ( $sites['total'] ?? 0 ),
 				'active_sites'           => (int) ( $sites['active'] ?? 0 ),
@@ -99,6 +105,16 @@ final class CoreBridgeProvider implements DataProviderInterface {
 				'processed_sites' => (int) ( $sites['total'] ?? 0 ),
 			),
 		);
+		if ( ! defined( 'WPMUD_UNIT_TEST' ) && function_exists( 'set_site_transient' ) ) {
+			set_site_transient( self::CACHE_TRANSIENT, $summary, 60 );
+		}
+		return $summary;
+	}
+
+	public static function flush_cache(): void {
+		if ( function_exists( 'delete_site_transient' ) ) {
+			delete_site_transient( self::CACHE_TRANSIENT );
+		}
 	}
 
 	/**
@@ -165,7 +181,7 @@ final class CoreBridgeProvider implements DataProviderInterface {
 
 			$domain = (string) ( $site['domain'] ?? '' );
 			$path   = (string) ( $site['path'] ?? '/' );
-			$title  = (string) ( $site['name'] ?? $site['title'] ?? $domain );
+			$title  = (string) ( $site['blogname'] ?? $site['name'] ?? $site['title'] ?? $domain );
 			$url    = (string) ( $site['url'] ?? '' );
 
 			$anomalies[] = array(
@@ -213,23 +229,29 @@ final class CoreBridgeProvider implements DataProviderInterface {
 			$blog_id = (int) ( $site['blog_id'] ?? 0 );
 			$domain  = (string) ( $site['domain'] ?? '' );
 			$path    = (string) ( $site['path'] ?? '/' );
-			$title   = (string) ( $site['name'] ?? $site['title'] ?? $domain );
+			$title   = (string) ( $site['blogname'] ?? $site['name'] ?? $site['title'] ?? $domain );
 			$url     = (string) ( $site['url'] ?? '' );
 			$status  = (string) ( $site['status'] ?? 'active' );
+			$seed    = '' !== $title ? $title : 'S';
+			$initial = function_exists( 'mb_substr' ) ? mb_substr( $seed, 0, 1, 'UTF-8' ) : substr( $seed, 0, 1 );
+			$initial = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $initial, 'UTF-8' ) : strtoupper( $initial );
 
 			$items[] = array(
-				'blog_id'      => $blog_id,
-				'title'        => '' !== $title ? $title : 'Site #' . $blog_id,
-				'domain'       => $domain,
-				'path'         => $path,
-				'site_url'     => $url,
-				'admin_url'    => '' !== $url ? rtrim( $url, '/' ) . '/wp-admin/' : '',
-				'status'       => $status,
-				'is_main'      => ! empty( $site['is_main'] ),
-				'is_protected' => ! empty( $site['is_protected'] ),
-				'tags'         => isset( $site['tags'] ) && is_array( $site['tags'] ) ? array_values( $site['tags'] ) : array(),
-				'initial'      => strtoupper( substr( '' !== $title ? $title : 'S', 0, 1 ) ),
-				'has_anomaly'  => 'active' !== $status,
+				'blog_id'       => $blog_id,
+				'title'         => '' !== $title ? $title : 'Site #' . $blog_id,
+				'domain'        => $domain,
+				'path'          => $path,
+				'site_url'      => $url,
+				'admin_url'     => '' !== $url ? rtrim( $url, '/' ) . '/wp-admin/' : '',
+				'site_icon_url' => (string) ( $site['site_icon_url'] ?? '' ),
+				'registered'    => (string) ( $site['registered'] ?? '' ),
+				'last_updated'  => (string) ( $site['last_updated'] ?? '' ),
+				'status'        => $status,
+				'is_main'       => ! empty( $site['is_main'] ) || ! empty( $site['is_main_site'] ),
+				'is_protected'  => ! empty( $site['is_protected'] ) || ! empty( $site['protected'] ),
+				'tags'          => isset( $site['tags'] ) && is_array( $site['tags'] ) ? array_values( $site['tags'] ) : array(),
+				'initial'       => $initial,
+				'has_anomaly'   => 'active' !== $status,
 			);
 		}
 
@@ -252,7 +274,16 @@ final class CoreBridgeProvider implements DataProviderInterface {
 			return array();
 		}
 		$jobs = $core->jobs()->list_jobs( array( 'limit' => $limit ) );
-		return is_array( $jobs ) ? array_slice( array_values( $jobs ), 0, $limit ) : array();
+		if ( ! is_array( $jobs ) ) {
+			return array();
+		}
+		if ( isset( $jobs['jobs'] ) && is_array( $jobs['jobs'] ) ) {
+			$jobs = $jobs['jobs'];
+		} elseif ( isset( $jobs['items'] ) && is_array( $jobs['items'] ) ) {
+			$jobs = $jobs['items'];
+		}
+		$rows = array_values( array_filter( $jobs, 'is_array' ) );
+		return array_slice( $rows, 0, $limit );
 	}
 
 	/**
@@ -281,12 +312,14 @@ final class CoreBridgeProvider implements DataProviderInterface {
 		$url     = '' !== $domain ? $scheme . ltrim( $domain, '/' ) . $path : '';
 
 		return array(
-			'found'     => true,
-			'blog_id'   => $blog_id,
-			'title'     => (string) ( $site->blogname ?? $domain ),
-			'site_url'  => $url,
-			'admin_url' => '' !== $url ? rtrim( $url, '/' ) . '/wp-admin/' : '',
-			'status'    => ! empty( $site->deleted ) ? 'deleted' : ( ! empty( $site->spam ) ? 'spam' : ( ! empty( $site->archived ) ? 'archived' : 'active' ) ),
+			'found'        => true,
+			'blog_id'      => $blog_id,
+			'title'        => (string) ( $site->blogname ?? $domain ),
+			'site_url'     => $url,
+			'admin_url'    => '' !== $url ? rtrim( $url, '/' ) . '/wp-admin/' : '',
+			'registered'   => (string) ( $site->registered ?? '' ),
+			'last_updated' => (string) ( $site->last_updated ?? '' ),
+			'status'       => ! empty( $site->deleted ) ? 'deleted' : ( ! empty( $site->spam ) ? 'spam' : ( ! empty( $site->archived ) ? 'archived' : 'active' ) ),
 			'kpi'       => array(
 				'errors_404' => (int) ( $err_404['total'] ?? 0 ),
 			),
@@ -313,7 +346,9 @@ final class CoreBridgeProvider implements DataProviderInterface {
 		if ( ! is_array( $jobs ) || empty( $jobs ) ) {
 			return array();
 		}
-		$items = isset( $jobs['items'] ) && is_array( $jobs['items'] ) ? $jobs['items'] : $jobs;
+		$items = isset( $jobs['jobs'] ) && is_array( $jobs['jobs'] )
+			? $jobs['jobs']
+			: ( isset( $jobs['items'] ) && is_array( $jobs['items'] ) ? $jobs['items'] : $jobs );
 		$first = reset( $items );
 		if ( ! is_array( $first ) ) {
 			return array();

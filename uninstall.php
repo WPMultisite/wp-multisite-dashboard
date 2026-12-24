@@ -66,6 +66,8 @@ $wpmud_site_options = array(
 	'msd_last_widget_detection',
 	'msd_performance_metrics',
 	'msd_todo_items',
+	'weixiaoduo_account_binding',
+	'wpmud_wxd_installation_id',
 );
 foreach ( $wpmud_site_options as $wpmud_opt ) {
 	if ( function_exists( 'delete_site_option' ) ) {
@@ -76,9 +78,11 @@ foreach ( $wpmud_site_options as $wpmud_opt ) {
 // Clean per-user skin fallback preference using engine-agnostic $wpdb->delete().
 global $wpdb;
 if ( isset( $wpdb ) && is_object( $wpdb ) && ! empty( $wpdb->usermeta ) && method_exists( $wpdb, 'delete' ) ) {
-	$wpdb->delete(
-		$wpdb->usermeta,
-		array( 'meta_key' => 'wpmu_dashboard_disable_skin' ),
-		array( '%s' )
-	);
+	foreach ( array( 'wpmu_dashboard_disable_skin', 'wpmud_starred_sites', 'wpmud_recent_sites', 'wpmud_upgrade_banner_dismissed' ) as $wpmud_meta_key ) {
+		$wpdb->delete(
+			$wpdb->usermeta,
+			array( 'meta_key' => $wpmud_meta_key ),
+			array( '%s' )
+		);
+	}
 }

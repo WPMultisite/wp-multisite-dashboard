@@ -94,10 +94,10 @@ final class SiteSwitcher {
 		if ( ! defined( 'WP_MSD_PLUGIN_URL' ) || ! defined( 'WP_MSD_VERSION' ) ) {
 			return;
 		}
-		if ( ! wp_style_is( 'wpmud-dashboard-embed', 'enqueued' ) ) {
+		if ( ! wp_style_is( 'wpmud-switcher', 'enqueued' ) ) {
 			wp_enqueue_style(
-				'wpmud-dashboard-embed',
-				WP_MSD_PLUGIN_URL . 'assets/css/dashboard-embed.css',
+				'wpmud-switcher',
+				WP_MSD_PLUGIN_URL . 'assets/css/switcher.css',
 				array(),
 				WP_MSD_VERSION
 			);
