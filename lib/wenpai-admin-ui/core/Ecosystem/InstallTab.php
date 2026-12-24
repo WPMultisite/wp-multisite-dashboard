@@ -249,11 +249,14 @@ final class InstallTab {
 			}
 		}
 
-		if ( empty( $items ) && class_exists( '\\Wenpai_Admin_UI', false ) && method_exists( '\\Wenpai_Admin_UI', 'affiliated_plugins_catalog' ) ) {
+		$ui_class   = 'Wenpai_Admin_UI';
+		$affiliated = array( $ui_class, 'affiliated_plugins_catalog' );
+		if ( empty( $items ) && class_exists( $ui_class, false ) && is_callable( $affiliated ) ) {
 			$is_multisite = function_exists( 'is_multisite' ) && is_multisite();
 			$ms_first     = array();
-			if ( $is_multisite && method_exists( '\\Wenpai_Admin_UI', 'multisite_plugins_catalog' ) ) {
-				foreach ( \Wenpai_Admin_UI::multisite_plugins_catalog() as $slug => $meta ) {
+			$multisite_cb = array( $ui_class, 'multisite_plugins_catalog' );
+			if ( $is_multisite && is_callable( $multisite_cb ) ) {
+				foreach ( (array) call_user_func( $multisite_cb ) as $slug => $meta ) {
 					$clean = PackageInstaller::clean_slug( (string) $slug );
 					if ( '' === $clean || 0 === strpos( $clean, 'wenpai-' ) ) {
 						continue;
@@ -265,7 +268,7 @@ final class InstallTab {
 					);
 				}
 			}
-			$catalog = \Wenpai_Admin_UI::affiliated_plugins_catalog();
+			$catalog = (array) call_user_func( $affiliated );
 			$regular = array();
 			foreach ( $catalog as $slug => $meta ) {
 				$clean = PackageInstaller::clean_slug( (string) $slug );
