@@ -257,23 +257,11 @@ final class RestController {
 	 * @return array<string, mixed>
 	 */
 	public function handle_site_inspect( $request ): array {
-		$blog_id             = $this->param_int( $request, 'id' );
-		$summary             = $this->provider->get_subsite_summary( $blog_id );
-		$site_obj            = function_exists( 'get_site' ) ? get_site( $blog_id ) : null;
-		$starred             = UserPreferences::get_starred_sites();
-		$summary['starred']  = in_array( $blog_id, $starred, true );
-		$summary['name']     = (string) ( $summary['title'] ?? $summary['name'] ?? ( '#' . $blog_id ) );
-		$summary['home_url'] = (string) ( $summary['site_url'] ?? $summary['home_url'] ?? '' );
-		if ( is_object( $site_obj ) ) {
-			$summary['domain']     = (string) ( $site_obj->domain ?? '' );
-			$summary['path']       = (string) ( $site_obj->path ?? '/' );
-			$summary['registered'] = substr( (string) ( $site_obj->registered ?? '' ), 0, 10 );
-		}
-		$summary['status_label'] = \WPMU_Dashboard\Widgets\ChartRenderer::status_label( (string) ( $summary['status'] ?? 'active' ) );
-		$summary['edit_url']     = function_exists( 'network_admin_url' )
-			? (string) network_admin_url( 'site-info.php?id=' . $blog_id )
-			: '';
-		return $summary;
+		$blog_id            = $this->param_int( $request, 'id' );
+		$summary            = $this->provider->get_subsite_summary( $blog_id );
+		$starred            = UserPreferences::get_starred_sites();
+		$summary['starred'] = in_array( $blog_id, $starred, true );
+		return \WPMU_Dashboard\Data\SiteInspectorEnricher::enrich( $summary, $blog_id, $this->account_gate );
 	}
 
 	/**

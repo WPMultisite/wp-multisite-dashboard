@@ -176,19 +176,23 @@ final class StandaloneProvider implements DataProviderInterface {
 			$site_url = '' !== $domain ? $scheme . ltrim( $domain, '/' ) . $path : '';
 			$st       = ! empty( $site->deleted ) ? 'deleted' : ( ! empty( $site->spam ) ? 'spam' : ( ! empty( $site->archived ) ? 'archived' : 'active' ) );
 
-			$sites[] = array(
-				'blog_id'      => $blog_id,
-				'title'        => '' !== $title ? $title : 'Site #' . $blog_id,
-				'domain'       => $domain,
-				'path'         => $path,
-				'site_url'     => $site_url,
-				'admin_url'    => function_exists( 'get_admin_url' ) ? (string) get_admin_url( $blog_id ) : ( '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '' ),
-				'status'       => $st,
-				'is_main'      => $main_id === $blog_id,
-				'is_protected' => $main_id === $blog_id,
-				'tags'         => array(),
-				'initial'      => strtoupper( substr( '' !== $title ? $title : 'S', 0, 1 ) ),
-				'has_anomaly'  => 'active' !== $st,
+			$icon_url = ( $blog_id > 0 && function_exists( 'get_site_icon_url' ) ) ? (string) get_site_icon_url( 64, '', $blog_id ) : '';
+			$sites[]  = array(
+				'blog_id'       => $blog_id,
+				'title'         => '' !== $title ? $title : 'Site #' . $blog_id,
+				'domain'        => $domain,
+				'path'          => $path,
+				'site_url'      => $site_url,
+				'admin_url'     => function_exists( 'get_admin_url' ) ? (string) get_admin_url( $blog_id ) : ( '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '' ),
+				'site_icon_url' => $icon_url,
+				'registered'    => (string) ( $site->registered ?? '' ),
+				'last_updated'  => (string) ( $site->last_updated ?? '' ),
+				'status'        => $st,
+				'is_main'       => $main_id === $blog_id,
+				'is_protected'  => $main_id === $blog_id,
+				'tags'          => array(),
+				'initial'       => strtoupper( substr( '' !== $title ? $title : 'S', 0, 1 ) ),
+				'has_anomaly'   => 'active' !== $st,
 			);
 		}
 

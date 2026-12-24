@@ -171,6 +171,18 @@ if ( ! trait_exists( 'Wenpai_Admin_UI_Affiliated_Catalog', false ) ) {
 		}
 
 		/**
+		 * Return the normalized WPMultisite suite catalog with live active status.
+		 *
+		 * @since 0.18.2
+		 *
+		 * @param array $overrides Optional overrides/context.
+		 * @return array<string, array<string, mixed>> Normalized catalog keyed by plugin slug.
+		 */
+		public static function multisite_plugins_catalog( array $overrides = array() ) {
+			return self::build_ecosystem_catalog( 'multisite', 'wenpai_multisite_plugins_catalog', $overrides );
+		}
+
+		/**
 		 * Build normalized catalog for a given group (`wenpai` or `partners`).
 		 *
 		 * @param string $group       Catalog group key.

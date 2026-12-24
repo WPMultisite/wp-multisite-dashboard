@@ -1,5 +1,10 @@
 <?php
 /**
+ * @deprecated 2.0.0 ARCH-STD-2026-28: Replaced by WenPai\PluginCore\Updater\UpdaterClient (wp-multisite-dashboard.php). Kept only as fallback when core is unavailable; schedule for removal in next cleanup.
+ * TODO(cleanup): See linuxjoy docs/architecture/wenpai-update-and-commercial-channels-spec.md §2.1
+ */
+
+/**
  * WenPai 插件更新器
  *
  * 为文派系插件提供自建更新服务支持。

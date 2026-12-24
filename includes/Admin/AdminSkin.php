@@ -59,7 +59,41 @@ final class AdminSkin {
 
 		if ( function_exists( 'add_filter' ) ) {
 			add_filter( 'admin_footer_text', array( $this, 'filter_admin_footer_text' ), 99 );
+			add_filter( 'admin_body_class', array( $this, 'filter_chrome_body_class' ), 20 );
 		}
+	}
+
+	/**
+	 * Applies global topbar/sidebar chrome class across all wp-admin screens when skin is enabled.
+	 *
+	 * @param string $classes Existing body class string.
+	 * @return string
+	 */
+	public function filter_chrome_body_class( string $classes ): string {
+		if ( ! $this->is_chrome_active() ) {
+			return $classes;
+		}
+		return trim( $classes . ' wpmud-chrome-active' );
+	}
+
+	/**
+	 * Checks whether global topbar/sidebar sizing should apply on the current screen.
+	 *
+	 * @return bool
+	 */
+	private function is_chrome_active(): bool {
+		if ( ! Options::is_skin_effective() ) {
+			return false;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only preview fallback flag.
+		if ( isset( $_GET['wpmud_skin'] ) && 'off' === sanitize_key( (string) wp_unslash( $_GET['wpmud_skin'] ) ) ) {
+			return false;
+		}
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( is_object( $screen ) && method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor() ) {
+			return false;
+		}
+		return true;
 	}
 
 	/**
@@ -90,8 +124,8 @@ final class AdminSkin {
 			return;
 		}
 
-		// 1. Lightweight WP 7.x native-inherited skin ONLY when BypassGuard explicitly approves.
-		if ( ! $this->bypass_guard->should_bypass() ) {
+		// 1. Always enqueue admin-skin.css when global chrome is active; canvas rules self-scope via :not(.wpmud-skin-bypass).
+		if ( $this->is_chrome_active() || ! $this->bypass_guard->should_bypass() ) {
 			wp_enqueue_style(
 				'wpmud-admin-skin',
 				WP_MSD_PLUGIN_URL . 'assets/css/admin-skin.css',
@@ -102,7 +136,7 @@ final class AdminSkin {
 			if ( ! empty( $brand['whitelabel_active'] ) && '' !== $brand['accent_color'] ) {
 				$hex = $brand['accent_color'];
 				if ( 1 === preg_match( '/^#[0-9a-fA-F]{6}$/', $hex ) ) {
-					$css = 'body.wpmud-skin-active:not(.wpmud-skin-bypass), .wpmud-scope { --wp-admin-theme-color: ' . $hex . '; --wpmud-accent: ' . $hex . '; }';
+					$css = 'body.wpmud-chrome-active, body.wpmud-skin-active:not(.wpmud-skin-bypass), .wpmud-scope { --wp-admin-theme-color: ' . $hex . '; --wpmud-accent: ' . $hex . '; }';
 					wp_add_inline_style( 'wpmud-admin-skin', $css );
 				}
 			}
@@ -211,10 +245,10 @@ final class AdminSkin {
 		if ( UserPreferences::is_upgrade_banner_dismissed() ) {
 			return;
 		}
-		$url = function_exists( 'network_admin_url' ) ? (string) network_admin_url( 'settings.php?page=wpmud-settings' ) : '#';
+		$url = SettingsPage::network_url();
 		echo '<div class="notice notice-info is-dismissible wpmud-upgrade-banner" data-wpmud-upgrade-banner="1"><p>';
 		echo esc_html__( '多站点仪表盘已升级至 2.0 现代工作台，原生外观当前保持关闭以兼容旧版习惯。', 'wp-multisite-dashboard' ) . ' ';
-		echo '<a href="' . esc_url( $url ) . '">' . esc_html__( '前往外观设置体验新版', 'wp-multisite-dashboard' ) . '</a>';
+		echo '<a href="' . esc_url( $url ) . '">' . esc_html__( '打开外观设置', 'wp-multisite-dashboard' ) . '</a>';
 		echo '</p></div>';
 	}
 

@@ -55,20 +55,24 @@
 
 		var enterLbl = (cfg.i18n && cfg.i18n.enterAdmin) || '后台';
 		var frontLbl = (cfg.i18n && cfg.i18n.visitFront) || '前台';
+		var globeSvg = '<svg class="wpmud-gb-icon wpmud-site-ico %TONE%" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8Zm6.5 8c0 .6 0 1.2-.2 1.8h-2.7c0-.6.2-1.1.2-1.8s0-1.2-.2-1.8h2.7c.2.6.2 1.1.2 1.8Zm-.9-3.2h-2.4c-.3-.9-.7-1.8-1.1-2.4-.1-.2-.2-.4-.3-.5 1.6.5 3 1.6 3.8 3ZM12.8 17c-.3.5-.6 1-.8 1.3-.2-.3-.5-.8-.8-1.3-.3-.5-.6-1.1-.8-1.7h3.3c-.2.6-.5 1.2-.8 1.7Zm-2.9-3.2c-.1-.6-.2-1.1-.2-1.8s0-1.2.2-1.8H14c.1.6.2 1.1.2 1.8s0 1.2-.2 1.8H9.9ZM11.2 7c.3-.5.6-1 .8-1.3.2.3.5.8.8 1.3.3.5.6 1.1.8 1.7h-3.3c.2-.6.5-1.2.8-1.7Zm-1-1.2c-.1.2-.2.3-.3.5-.4.7-.8 1.5-1.1 2.4H6.4c.8-1.4 2.2-2.5 3.8-3Zm-1.8 8H5.7c-.2-.6-.2-1.1-.2-1.8s0-1.2.2-1.8h2.7c0 .6-.2 1.1-.2 1.8s0 1.2.2 1.8Zm-2 1.4h2.4c.3.9.7 1.8 1.1 2.4.1.2.2.4.3.5-1.6-.5-3-1.6-3.8-3Zm7.4 3c.1-.2.2-.3.3-.5.4-.7.8-1.5 1.1-2.4h2.4c-.8 1.4-2.2 2.5-3.8 3Z" /></svg>';
 		listEl.innerHTML = filtered.map(function (s) {
-			var dotCls = (s.status === 'active' || s.status === 'public') ? 'is-ok' : (s.status === 'archived' ? 'is-warn' : 'is-bad');
+			var toneCls = (s.status === 'active' || s.status === 'public') ? 'is-muted' : (s.status === 'archived' ? 'is-warn' : 'is-bad');
 			var host = (s.domain || '') + (s.path || '/');
 			var title = s.title || s.name || ('#' + s.blog_id);
 			var front = s.site_url || s.home_url || '';
+			var iconHtml = s.site_icon_url
+				? '<img class="wpmud-site-avatar" src="' + esc(s.site_icon_url) + '" width="22" height="22" alt="" />'
+				: globeSvg.replace('%TONE%', toneCls);
 			return '<div class="wpmud-sw-row" role="option">' +
-				'<span class="wpmud-dot ' + dotCls + '" aria-hidden="true"></span>' +
+				iconHtml +
 				'<div class="wpmud-sw-meta">' +
 				'<a class="wpmud-sw-title" href="' + esc(s.admin_url || '#') + '">' + esc(title) + '</a>' +
 				'<span class="wpmud-sw-host">' + esc(host) + '</span>' +
 				'</div>' +
 				'<div class="wpmud-sw-acts">' +
 				'<a class="wpmud-cell-act" href="' + esc(s.admin_url || '#') + '">' + esc(enterLbl) + '</a>' +
-				(front ? '<a class="wpmud-cell-act" href="' + esc(front) + '" target="_blank" rel="noopener noreferrer">' + esc(frontLbl) + '</a>' : '') +
+				(front ? '<a class="wpmud-cell-act" href="' + esc(front) + '" target="_blank" rel="noopener noreferrer">' + esc(frontLbl) + '<span aria-hidden="true">↗</span><span class="screen-reader-text">（在新标签页打开）</span></a>' : '') +
 				'</div></div>';
 		}).join('');
 	}

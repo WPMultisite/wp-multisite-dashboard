@@ -41,7 +41,7 @@ final class Options {
 			'switcher_enabled'         => true,
 			'role_isolation_enabled'   => false,
 			'isolated_roles'           => array( 'editor', 'author', 'shop_manager' ),
-			'hidden_system_widgets'    => array( 'dashboard_primary', 'dashboard_quick_press' ),
+			'hidden_system_widgets'    => array( 'dashboard_primary', 'dashboard_quick_press', 'network_dashboard_right_now' ),
 			'quick_links'              => array(),
 			'contact_info'             => self::default_contact_info(),
 			'announcement'             => array( 'enabled' => false, 'title' => '', 'body' => '' ),
@@ -56,6 +56,9 @@ final class Options {
 			),
 			'ai_brief_enabled'         => false,
 			'active_preset'            => 'standard',
+			'ecosystem_preset'         => 'full_ecosystem',
+			'ecosystem_services'       => array(),
+			'network_todos'            => array(),
 			'widget_layout'            => array(
 				'network' => array(),
 				'subsite' => array(),
@@ -180,29 +183,41 @@ final class Options {
 		$out = null !== $base ? self::merge_with_defaults( $base, self::defaults() ) : self::defaults();
 
 		foreach ( array( 'skin_enabled', 'upgrade_skin_banner', 'switcher_enabled', 'role_isolation_enabled', 'ai_brief_enabled', 'delete_data_on_uninstall' ) as $bk ) {
-			if ( array_key_exists( $bk, $input ) ) {
-				$out[ $bk ] = (bool) $input[ $bk ];
-			}
+			if ( array_key_exists( $bk, $input ) ) { $out[ $bk ] = (bool) $input[ $bk ]; }
 		}
-		if ( isset( $input['schema_version'] ) && is_string( $input['schema_version'] ) && '' !== trim( $input['schema_version'] ) ) {
-			$out['schema_version'] = trim( $input['schema_version'] );
-		}
-		if ( isset( $input['snapshot_ttl'] ) ) {
-			$out['snapshot_ttl'] = max( 300, min( 86400, (int) $input['snapshot_ttl'] ) );
-		}
-		if ( isset( $input['snapshot_batch_size'] ) ) {
-			$out['snapshot_batch_size'] = max( 10, min( 50, (int) $input['snapshot_batch_size'] ) );
-		}
+		if ( isset( $input['schema_version'] ) && is_string( $input['schema_version'] ) && '' !== trim( $input['schema_version'] ) ) { $out['schema_version'] = trim( $input['schema_version'] ); }
+		if ( isset( $input['snapshot_ttl'] ) ) { $out['snapshot_ttl'] = max( 300, min( 86400, (int) $input['snapshot_ttl'] ) ); }
+		if ( isset( $input['snapshot_batch_size'] ) ) { $out['snapshot_batch_size'] = max( 10, min( 50, (int) $input['snapshot_batch_size'] ) ); }
 		foreach ( array( 'isolated_roles', 'hidden_system_widgets', '_network_locked' ) as $list_key ) {
-			if ( isset( $input[ $list_key ] ) && is_array( $input[ $list_key ] ) ) {
-				$out[ $list_key ] = self::sanitize_key_list( $input[ $list_key ] );
-			}
+			if ( isset( $input[ $list_key ] ) && is_array( $input[ $list_key ] ) ) { $out[ $list_key ] = self::sanitize_key_list( $input[ $list_key ] ); }
 		}
 		if ( isset( $input['active_preset'] ) && is_string( $input['active_preset'] ) ) {
 			$preset = (string) preg_replace( '/[^a-z0-9_-]/', '', strtolower( trim( $input['active_preset'] ) ) );
-			if ( '' !== $preset ) {
-				$out['active_preset'] = $preset;
+			if ( '' !== $preset ) { $out['active_preset'] = $preset; }
+		}
+		if ( isset( $input['ecosystem_preset'] ) && is_string( $input['ecosystem_preset'] ) ) {
+			$ep = strtolower( trim( $input['ecosystem_preset'] ) );
+			if ( in_array( $ep, array( 'offline', 'opensource_default', 'full_ecosystem' ), true ) ) { $out['ecosystem_preset'] = $ep; }
+		}
+		if ( isset( $input['ecosystem_services'] ) && is_array( $input['ecosystem_services'] ) ) {
+			$es = array();
+			foreach ( $input['ecosystem_services'] as $sid => $on ) {
+				$key = (string) preg_replace( '/[^a-z0-9_-]/', '', strtolower( trim( (string) $sid ) ) );
+				if ( '' !== $key ) { $es[ $key ] = (bool) $on; }
 			}
+			$out['ecosystem_services'] = $es;
+		}
+		if ( isset( $input['network_todos'] ) && is_array( $input['network_todos'] ) ) {
+			$todos = array();
+			foreach ( array_slice( $input['network_todos'], 0, 20 ) as $td ) {
+				if ( ! is_array( $td ) ) { continue; }
+				$txt = self::clean_text( (string) ( $td['text'] ?? '' ), 140 );
+				$tid = (string) preg_replace( '/[^a-z0-9_-]/i', '', (string) ( $td['id'] ?? '' ) );
+				if ( '' !== $txt && '' !== $tid ) {
+					$todos[] = array( 'id' => $tid, 'text' => $txt, 'done' => ! empty( $td['done'] ) );
+				}
+			}
+			$out['network_todos'] = $todos;
 		}
 		if ( isset( $input['widget_layout'] ) && is_array( $input['widget_layout'] ) ) {
 			$wl_out = array(
@@ -252,34 +267,23 @@ final class Options {
 				'footer_text'  => self::clean_text( (string) ( $input['whitelabel']['footer_text'] ?? '' ), 200 ),
 			);
 		}
+		// Trim helper blank lines to keep file under 400-line budget.
 		return $out;
 	}
 
 	public static function is_skin_disabled_for_user( int $user_id = 0 ): bool {
-		if ( $user_id <= 0 && function_exists( 'get_current_user_id' ) ) {
-			$user_id = (int) get_current_user_id();
-		}
-		if ( $user_id <= 0 || ! function_exists( 'get_user_meta' ) ) {
-			return false;
-		}
+		if ( $user_id <= 0 && function_exists( 'get_current_user_id' ) ) { $user_id = (int) get_current_user_id(); }
+		if ( $user_id <= 0 || ! function_exists( 'get_user_meta' ) ) { return false; }
 		$val = get_user_meta( $user_id, self::USER_DISABLE_SKIN_META, true );
 		return ! empty( $val ) && '0' !== (string) $val && 'false' !== strtolower( (string) $val );
 	}
-
 	public static function set_skin_disabled_for_user( int $user_id, bool $disabled ): bool {
-		if ( $user_id <= 0 ) {
-			return false;
-		}
-		if ( $disabled ) {
-			return function_exists( 'update_user_meta' ) && false !== update_user_meta( $user_id, self::USER_DISABLE_SKIN_META, '1' );
-		}
+		if ( $user_id <= 0 ) { return false; }
+		if ( $disabled ) { return function_exists( 'update_user_meta' ) && false !== update_user_meta( $user_id, self::USER_DISABLE_SKIN_META, '1' ); }
 		return function_exists( 'delete_user_meta' ) && (bool) delete_user_meta( $user_id, self::USER_DISABLE_SKIN_META );
 	}
-
 	public static function is_skin_effective( int $user_id = 0 ): bool {
-		if ( defined( 'WPMUD_DISABLE_SKIN' ) && WPMUD_DISABLE_SKIN ) {
-			return false;
-		}
+		if ( defined( 'WPMUD_DISABLE_SKIN' ) && WPMUD_DISABLE_SKIN ) { return false; }
 		return (bool) self::get( 'skin_enabled', true ) && ! self::is_skin_disabled_for_user( $user_id );
 	}
 

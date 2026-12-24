@@ -26,8 +26,59 @@ final class WidgetRegistry {
 
 	private AccountGate $account_gate;
 
+	/**
+	 * External ecosystem widgets registered by sibling WenPai / WPMultisite plugins.
+	 *
+	 * @var array<string, array<string, mixed>>
+	 */
+	private static array $external_widgets = array();
+
 	public function __construct( AccountGate $account_gate ) {
 		$this->account_gate = $account_gate;
+	}
+
+	/**
+	 * Registers a dashboard widget contributed by a WenPai ecosystem or multisite plugin.
+	 *
+	 * Sibling plugins (e.g. wp-domain-mapping, wpmultisite-core, wpbee, wpmind) call this
+	 * on `wpmu_dashboard_register_widgets` or `init` to contribute network/subsite cards.
+	 *
+	 * @param array<string, mixed> $widget Widget descriptor (`id`, `scope`, `title`, `callback`, optional `icon`, `column`, `plugin`, `default_enabled`).
+	 * @return bool
+	 */
+	public static function register_external_widget( array $widget ): bool {
+		if ( empty( $widget['id'] ) || empty( $widget['title'] ) ) {
+			return false;
+		}
+		$slug = strtolower( (string) preg_replace( '/[^a-z0-9_-]/', '', (string) $widget['id'] ) );
+		if ( '' === $slug ) {
+			return false;
+		}
+		self::$external_widgets[ $slug ] = array_merge(
+			array(
+				'id'              => $slug,
+				'scope'           => 'network',
+				'title'           => $slug,
+				'description'     => '',
+				'category'        => 'ecosystem',
+				'span'            => 'half',
+				'icon'            => 'plugins',
+				'column'          => 'side',
+				'plugin'          => '',
+				'default_enabled' => true,
+				'callback'        => null,
+			),
+			$widget,
+			array( 'id' => $slug )
+		);
+		return true;
+	}
+
+	/**
+	 * Resets static external widget registry (unit tests only).
+	 */
+	public static function reset_external_widgets(): void {
+		self::$external_widgets = array();
 	}
 
 	/**
@@ -91,7 +142,10 @@ final class WidgetRegistry {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public function get_widgets( string $scope = 'all' ): array {
-		$widgets = WidgetCatalog::built_in_widgets();
+		if ( function_exists( 'do_action' ) && function_exists( 'did_action' ) && ! did_action( 'wpmu_dashboard_register_widgets' ) ) {
+			do_action( 'wpmu_dashboard_register_widgets', $this );
+		}
+		$widgets = array_merge( WidgetCatalog::built_in_widgets(), self::$external_widgets );
 
 		if ( function_exists( 'apply_filters' ) ) {
 			$filtered = apply_filters( 'wpmu_dashboard_widgets', $widgets );
@@ -107,13 +161,17 @@ final class WidgetRegistry {
 					$wscope = isset( $widget['scope'] ) && 'subsite' === $widget['scope'] ? 'subsite' : 'network';
 					$widgets[ $slug ] = array_merge(
 						array(
-							'id'          => $slug,
-							'scope'       => $wscope,
-							'title'       => $slug,
-							'description' => '',
-							'category'    => 'custom',
-							'span'        => 'half',
-							'callback'    => null,
+							'id'              => $slug,
+							'scope'           => $wscope,
+							'title'           => $slug,
+							'description'     => '',
+							'category'        => 'custom',
+							'span'            => 'half',
+							'icon'            => 'plugins',
+							'column'          => 'side',
+							'plugin'          => '',
+							'default_enabled' => false,
+							'callback'        => null,
 						),
 						$widget
 					);
@@ -154,7 +212,7 @@ final class WidgetRegistry {
 				'code'    => $account['connected'] ? 'wpmud_edition_not_allowed' : 'wpmud_account_required',
 				'message' => $account['connected']
 					? __( '当前账号版本尚未开放该站群预设。', 'wp-multisite-dashboard' )
-					: __( '薇晓朵站群预设仅在连接 weixiaoduo.com 账号后可选。', 'wp-multisite-dashboard' ),
+					: __( 'Weixiaoduo 站群预设仅在连接 Weixiaoduo.com 账号后可选。', 'wp-multisite-dashboard' ),
 			);
 		}
 		return array( 'allowed' => true, 'code' => 'ok', 'message' => '' );
@@ -183,30 +241,34 @@ final class WidgetRegistry {
 		$layout     = Options::get( 'widget_layout', array() );
 		$custom_ids = is_array( $layout ) && isset( $layout[ $scope ] ) && is_array( $layout[ $scope ] ) ? $layout[ $scope ] : array();
 
+		$out = array();
 		if ( array() !== $custom_ids ) {
-			$ordered = array();
 			foreach ( $custom_ids as $id ) {
 				$key = (string) $id;
 				if ( isset( $all[ $key ] ) ) {
-					$ordered[] = $all[ $key ];
+					$out[] = $all[ $key ];
 				}
-			}
-			if ( array() !== $ordered ) {
-				return $ordered;
 			}
 		}
 
-		$preset_id = $this->get_active_preset_id();
-		$presets   = $this->get_presets();
-		$key_name  = 'subsite' === $scope ? 'subsite_widgets' : 'network_widgets';
-		$ids       = isset( $presets[ $preset_id ][ $key_name ] ) && is_array( $presets[ $preset_id ][ $key_name ] )
-			? $presets[ $preset_id ][ $key_name ]
-			: array_keys( $all );
-
-		$out = array();
-		foreach ( $ids as $id ) {
-			if ( isset( $all[ $id ] ) ) {
-				$out[] = $all[ $id ];
+		if ( array() === $out ) {
+			$preset_id = $this->get_active_preset_id();
+			$presets   = $this->get_presets();
+			$key_name  = 'subsite' === $scope ? 'subsite_widgets' : 'network_widgets';
+			$ids       = isset( $presets[ $preset_id ][ $key_name ] ) && is_array( $presets[ $preset_id ][ $key_name ] )
+				? $presets[ $preset_id ][ $key_name ]
+				: array_keys( $all );
+			foreach ( $ids as $id ) {
+				if ( isset( $all[ $id ] ) ) {
+					$out[] = $all[ $id ];
+				}
+			}
+		}
+		// Automatically surface ecosystem-contributed widgets (`default_enabled => true`) when not explicitly customized out.
+		$seen = array_flip( array_column( $out, 'id' ) );
+		foreach ( $all as $wid => $wdef ) {
+			if ( ! isset( $seen[ $wid ] ) && ! empty( $wdef['default_enabled'] ) && isset( $wdef['callback'] ) && is_callable( $wdef['callback'] ) ) {
+				$out[] = $wdef;
 			}
 		}
 		return $out;

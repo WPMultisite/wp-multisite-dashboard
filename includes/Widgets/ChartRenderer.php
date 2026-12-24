@@ -12,6 +12,8 @@
 
 namespace WPMU_Dashboard\Widgets;
 
+use WPMU_Dashboard\Icons\GutenbergIcons;
+
 if ( ! defined( 'ABSPATH' ) && ! defined( 'WPMUD_UNIT_TEST' ) ) {
 	exit;
 }
@@ -45,22 +47,25 @@ final class ChartRenderer {
 
 		$w       = 560.0;
 		$h       = 176.0;
-		$pad_l   = 14.0;
-		$pad_r   = 14.0;
+		$pad_l   = 22.0;
+		$pad_r   = 22.0;
 		$pad_t   = 18.0;
 		$pad_b   = 26.0;
 		$plot_w  = $w - $pad_l - $pad_r;
 		$plot_h  = $h - $pad_t - $pad_b;
-		$max_val = max( 1.0, (float) max( $values ) );
-		$min_val = min( 0.0, (float) min( $values ) );
+		$max_raw = (float) max( $values );
+		$min_raw = (float) min( $values );
+		$is_flat = ( $max_raw === $min_raw );
+		$max_val = max( 1.0, $max_raw );
+		$min_val = min( 0.0, $min_raw );
 		$range   = max( 1.0, $max_val - $min_val );
 		$grad_id = 'wpmud-grad-' . preg_replace( '/[^a-z0-9_-]/i', '', $id );
 
 		$points = array();
 		for ( $i = 0; $i < $count; $i++ ) {
 			$x        = $pad_l + ( $plot_w * $i / ( $count - 1 ) );
-			$norm     = ( (float) $values[ $i ] - $min_val ) / $range;
-			$y        = $pad_t + $plot_h - ( $norm * ( $plot_h - 10.0 ) );
+			$norm     = $is_flat ? ( $max_raw > 0 ? 0.62 : 0.08 ) : ( ( (float) $values[ $i ] - $min_val ) / $range );
+			$y        = $pad_t + $plot_h - ( $norm * ( $plot_h - 14.0 ) );
 			$points[] = array(
 				'x'     => round( $x, 1 ),
 				'y'     => round( $y, 1 ),
@@ -198,17 +203,23 @@ final class ChartRenderer {
 		$html .= '<span class="wpmud-ring-cap">' . esc_html( $caption ) . '</span>';
 		$html .= '</div></div>';
 
+		$icon_map = array(
+			'ok'   => 'published',
+			'warn' => 'archive',
+			'bad'  => 'error',
+		);
 		$html .= '<ul class="wpmud-ring-legend">';
 		foreach ( $segments as $seg ) {
-			$cnt   = (int) ( $seg['count'] ?? 0 );
-			$tone  = preg_replace( '/[^a-z0-9_-]/', '', (string) ( $seg['tone'] ?? 'ok' ) );
-			$pct   = $total > 0 ? round( ( $cnt / $total ) * 100 ) : 0;
-			$html .= '<li class="wpmud-ring-legend-row">';
-			$html .= '<span class="wpmud-dot is-' . esc_attr( (string) $tone ) . '" aria-hidden="true"></span>';
-			$html .= '<span class="wpmud-ring-legend-label">' . esc_html( (string) ( $seg['label'] ?? '' ) ) . '</span>';
-			$html .= '<span class="wpmud-ring-legend-val">' . esc_html( (string) $cnt ) . '</span>';
-			$html .= '<span class="wpmud-ring-legend-pct">' . esc_html( (string) $pct ) . '%</span>';
-			$html .= '</li>';
+			$cnt      = (int) ( $seg['count'] ?? 0 );
+			$tone     = preg_replace( '/[^a-z0-9_-]/', '', (string) ( $seg['tone'] ?? 'ok' ) );
+			$pct      = $total > 0 ? round( ( $cnt / $total ) * 100 ) : 0;
+			$ico_name = $icon_map[ $tone ] ?? 'info';
+			$html    .= '<li class="wpmud-ring-legend-row">';
+			$html    .= GutenbergIcons::svg( $ico_name, 18, 'wpmud-tone-ico is-' . (string) $tone );
+			$html    .= '<span class="wpmud-ring-legend-label">' . esc_html( (string) ( $seg['label'] ?? '' ) ) . '</span>';
+			$html    .= '<span class="wpmud-ring-legend-val">' . esc_html( (string) $cnt ) . '</span>';
+			$html    .= '<span class="wpmud-ring-legend-pct">' . esc_html( (string) $pct ) . '%</span>';
+			$html    .= '</li>';
 		}
 		$html .= '</ul></div>';
 		return $html;
