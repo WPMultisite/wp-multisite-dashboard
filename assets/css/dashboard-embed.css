@@ -1297,7 +1297,8 @@
 .wpmud-w-body {
 	display: flex;
 	flex-direction: column;
-	gap: var(--wenpai-space-3-5);
+	gap: var(--wenpai-space-5);
+	padding: var(--wenpai-space-2) var(--wenpai-space-1) var(--wenpai-space-1);
 }
 
 /* --- Visual Hero Split (Commerce sparkline, Domain radial gauge, Core shield crest) --- */
@@ -1313,7 +1314,7 @@
 	flex: 1;
 	display: flex;
 	flex-direction: column;
-	gap: var(--wenpai-space-1);
+	gap: var(--wenpai-space-1-5);
 }
 
 .wpmud-w-eyebrow {
@@ -1323,8 +1324,8 @@
 }
 
 .wpmud-w-big-num {
-	font-size: 26px;
-	line-height: 1.15;
+	font-size: 28px;
+	line-height: 1.2;
 	letter-spacing: -0.025em;
 	color: var(--wpmud-ink);
 	font-variant-numeric: tabular-nums;
@@ -1381,13 +1382,13 @@
 .wpmud-w-store-legend {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: var(--wenpai-space-2-5);
+	gap: var(--wenpai-space-4);
 }
 
 .wpmud-w-store-col {
 	display: flex;
 	flex-direction: column;
-	gap: var(--wenpai-space-0-5);
+	gap: var(--wenpai-space-1-5);
 	min-width: 0;
 }
 
@@ -1441,7 +1442,7 @@
 
 .wpmud-w-store-pct {
 	color: var(--wpmud-ink-3);
-	font-size: 11px;
+	font-size: 12px;
 	margin-left: var(--wenpai-space-1);
 }
 
@@ -1531,7 +1532,7 @@
 }
 
 .wpmud-w-runway-site {
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.35;
 	color: var(--wpmud-ink-3);
 	overflow: hidden;
@@ -1637,7 +1638,7 @@
 }
 
 .wpmud-w-bp-sub {
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.35;
 	color: var(--wpmud-ink-3);
 	overflow: hidden;
@@ -1701,7 +1702,7 @@
 	border-radius: var(--wpmud-radius-sm);
 	background: var(--wpmud-surface-soft);
 	color: var(--wpmud-ink-2);
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.25;
 }
 
@@ -1787,7 +1788,7 @@
 	gap: var(--wenpai-space-1);
 	padding: var(--wenpai-space-0-5) var(--wenpai-space-2);
 	border-radius: 999px;
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.4;
 	background: var(--wpmud-surface-soft);
 	color: var(--wpmud-ink-3);
@@ -1815,7 +1816,7 @@
 }
 
 .wpmud-w-pane-label {
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.35;
 	color: var(--wpmud-ink-3);
 }
@@ -1831,7 +1832,7 @@
 }
 
 .wpmud-w-pane-sub {
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.4;
 	color: var(--wpmud-ink-3);
 	font-variant-numeric: tabular-nums;
@@ -1843,7 +1844,7 @@
 	align-items: center;
 	padding: var(--wenpai-space-0-5) var(--wenpai-space-2);
 	border-radius: 999px;
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.4;
 	white-space: nowrap;
 	font-variant-numeric: tabular-nums;
@@ -1874,7 +1875,7 @@
 }
 
 .wpmud-w-row-sub {
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.35;
 	color: var(--wpmud-ink-3);
 	font-variant-numeric: tabular-nums;
@@ -1908,7 +1909,8 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--wenpai-space-3);
-	padding-top: var(--wenpai-space-2-5);
+	padding-top: var(--wenpai-space-4);
+	margin-top: var(--wenpai-space-1);
 	border-top: 1px solid var(--wpmud-line-soft);
 	font-size: 12px;
 	line-height: 1.4;
@@ -1983,7 +1985,7 @@
 }
 
 .wpmud-view-group-title {
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.4;
 	color: var(--wpmud-ink-3);
 	padding: var(--wenpai-space-1) var(--wenpai-space-2-5);
@@ -2047,7 +2049,7 @@ button.wpmud-view-item:hover {
 }
 
 .wpmud-view-item-desc {
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.4;
 	color: var(--wpmud-ink-3);
 }
@@ -2155,7 +2157,7 @@ button.wpmud-view-item:hover {
 }
 
 .wpmud-health-cap {
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.2;
 	color: var(--wpmud-ink-3);
 	font-variant-numeric: tabular-nums;
@@ -2229,7 +2231,7 @@ button.wpmud-view-item:hover {
 	min-width: 32px;
 	text-align: right;
 	color: var(--wpmud-ink-3);
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .wpmud-hbar-track {
@@ -2362,7 +2364,7 @@ button.wpmud-view-item:hover {
 }
 
 .wpmud-lp-host {
-	font-size: 11px;
+	font-size: 12px;
 	line-height: 1.35;
 	color: var(--wpmud-ink-3);
 	overflow: hidden;
