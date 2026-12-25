@@ -263,13 +263,14 @@ final class SettingsPage {
 		$base_url = self::network_url();
 		$hide_wl  = ! empty( $brand['hide_vendor_links'] );
 
+		$kit_ico    = static fn( string $name ): string => class_exists( '\\Wenpai_Admin_Icons', false ) ? (string) \Wenpai_Admin_Icons::svg( $name ) : '';
 		$shell_tabs = array(
-			array( 'id' => 'overview', 'label' => __( '概览', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=overview' ),
-			array( 'id' => 'widgets', 'label' => __( '挂件拼装', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=widgets' ),
-			array( 'id' => 'workspace', 'label' => __( '客户工作台', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=workspace' ),
-			array( 'id' => 'services', 'label' => __( '生态服务', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=services' ),
-			array( 'id' => 'plugins', 'label' => __( '扩展插件', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=plugins' ),
-			array( 'id' => 'tools', 'label' => __( '工具', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=tools' ),
+			array( 'id' => 'overview', 'label' => __( '概览', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=overview', 'icon_html' => $kit_ico( 'overview' ) ),
+			array( 'id' => 'widgets', 'label' => __( '挂件拼装', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=widgets', 'icon_html' => $kit_ico( 'layout' ) ),
+			array( 'id' => 'workspace', 'label' => __( '客户工作台', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=workspace', 'icon_html' => $kit_ico( 'user' ) ),
+			array( 'id' => 'services', 'label' => __( '生态服务', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=services', 'icon_html' => $kit_ico( 'cloud' ) ),
+			array( 'id' => 'plugins', 'label' => __( '扩展插件', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=plugins', 'icon_html' => $kit_ico( 'plug' ) ),
+			array( 'id' => 'tools', 'label' => __( '工具', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=tools', 'icon_html' => $kit_ico( 'tools' ) ),
 		);
 
 		$ver        = defined( 'WP_MSD_VERSION' ) ? (string) WP_MSD_VERSION : '2.0.0';
@@ -282,6 +283,7 @@ final class SettingsPage {
 			'tabs'           => $shell_tabs,
 			'help_url'       => $base_url . '&tab=help',
 			'help_label'     => __( '帮助', 'wp-multisite-dashboard' ),
+			'help_icon_html' => $kit_ico( 'help' ),
 			'whitelabel'     => $hide_wl,
 			'version'        => $hide_wl ? $ver : 'WP Multisite Dashboard ' . $ver,
 			'row_icon_style' => 'bare',
