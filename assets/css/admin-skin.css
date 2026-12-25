@@ -461,3 +461,43 @@ body.wpmud-skin-active:not(.wpmud-skin-bypass) .button-primary {
 	background: var(--wpmud-accent);
 	border-color: var(--wpmud-accent);
 }
+
+/* Visual Craft Elevation & Quiet Metabox Chrome */
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #wpbody-content #dashboard-widgets {
+	gap: var(--wenpai-space-5);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #wpbody-content #dashboard-widgets .meta-box-sortables {
+	gap: var(--wenpai-space-5);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets .postbox {
+	border-radius: var(--wpmud-radius-lg);
+	border: 0;
+	box-shadow: var(--wpmud-card-shadow);
+	transition: box-shadow 0.18s ease;
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets .postbox:hover {
+	box-shadow: var(--wpmud-card-shadow-hover);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets .postbox .postbox-header {
+	border-bottom: 1px solid var(--wpmud-line-soft);
+	padding: var(--wenpai-space-3) var(--wenpai-space-5);
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets .postbox .inside {
+	padding: var(--wenpai-space-4) var(--wenpai-space-5) var(--wenpai-space-4);
+	margin: 0;
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets .postbox .handle-actions {
+	opacity: 0.2;
+	transition: opacity 0.16s ease;
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets .postbox:hover .handle-actions,
+body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets .postbox:focus-within .handle-actions {
+	opacity: 0.82;
+}
