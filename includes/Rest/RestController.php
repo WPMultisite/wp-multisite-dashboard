@@ -308,6 +308,13 @@ final class RestController {
 		if ( is_wp_error( $res ) ) {
 			return $res;
 		}
+		if ( function_exists( 'get_current_user_id' ) && function_exists( 'delete_user_meta' ) ) {
+			$uid = (int) get_current_user_id();
+			if ( $uid > 0 ) {
+				delete_user_meta( $uid, 'meta-box-order_dashboard-network' );
+				delete_user_meta( $uid, 'closedpostboxes_dashboard-network' );
+			}
+		}
 		return array(
 			'ok'             => true,
 			'active_preset'  => $preset_id,
