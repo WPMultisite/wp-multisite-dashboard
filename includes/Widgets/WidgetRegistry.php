@@ -168,7 +168,7 @@ final class WidgetRegistry {
 							'category'        => 'custom',
 							'span'            => 'half',
 							'icon'            => 'plugins',
-							'column'          => 'side',
+							'column'          => '',
 							'plugin'          => '',
 							'default_enabled' => false,
 							'callback'        => null,
