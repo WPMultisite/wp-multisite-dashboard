@@ -23,6 +23,7 @@ require_once dirname( __DIR__ ) . '/includes/Autoloader.php';
 require_once __DIR__ . '/cases-core.php';
 require_once __DIR__ . '/cases-security-and-static.php';
 require_once __DIR__ . '/cases-phase2.php';
+require_once __DIR__ . '/cases-demo.php';
 
 $passed = 0;
 $failed = 0;

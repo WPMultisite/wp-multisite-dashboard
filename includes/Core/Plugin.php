@@ -13,6 +13,7 @@ namespace WPMU_Dashboard\Core;
 
 use WPMU_Dashboard\Abilities\DashboardAbilities;
 use WPMU_Dashboard\Admin\AdminSkin;
+use WPMU_Dashboard\Cli\DemoCommand;
 use WPMU_Dashboard\Admin\RoleIsolation;
 use WPMU_Dashboard\Admin\SettingsPage;
 use WPMU_Dashboard\Admin\SiteSwitcher;
@@ -112,6 +113,7 @@ final class Plugin {
 		$this->network_widgets()->register_hooks();
 		$this->subsite_widgets()->register_hooks();
 		$this->settings_page()->register_hooks();
+		DemoCommand::register();
 
 		if ( class_exists( 'WP_Multisite_Dashboard_Updater' ) && defined( 'WP_MSD_PLUGIN_FILE' ) && function_exists( 'plugin_basename' ) ) {
 			new \WP_Multisite_Dashboard_Updater( plugin_basename( WP_MSD_PLUGIN_FILE ), WP_MSD_VERSION );
