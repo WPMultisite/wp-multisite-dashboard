@@ -217,6 +217,7 @@ final class NetworkWidgets {
 		$html .= '<span class="wpmud-crumb">' . esc_html( $crumb ) . '</span>';
 		$html .= '<span class="wpmud-status-line">' . GutenbergIcons::svg( 'published', 16, 'wpmud-tone-ico is-ok' ) . '<span>' . esc_html( $fresh_text ) . '</span></span>';
 		$html .= '</div><div class="wpmud-subhead-actions">';
+		$html .= NetworkViewModeAndCards::render_view_mode_switcher( $this->registry, $c['brand'], $c['settings_url'] );
 		$html .= '<button type="button" class="wpmud-btn is-ghost" data-wpmud-refresh-snapshot="1">' . GutenbergIcons::svg( 'rotate_right', 18 ) . '<span>' . esc_html__( '刷新快照', 'wp-multisite-dashboard' ) . '</span></button>';
 		$html .= '<a class="wpmud-btn is-primary" href="' . esc_url( $c['add_site_url'] ) . '">' . GutenbergIcons::svg( 'plus', 18 ) . '<span>' . esc_html__( '新建站点', 'wp-multisite-dashboard' ) . '</span></a>';
 		return $html . '</div></header>';
@@ -317,79 +318,11 @@ final class NetworkWidgets {
 	}
 
 	private function render_health_body( array $kpi, array $anomalies, string $sites_url ): string {
-		$total    = (int) ( $kpi['total_sites'] ?? 0 );
-		$segments = array(
-			array( 'label' => __( '公开正常', 'wp-multisite-dashboard' ), 'count' => (int) ( $kpi['public_sites'] ?? 0 ), 'tone' => 'ok' ),
-			array( 'label' => __( '已归档', 'wp-multisite-dashboard' ), 'count' => (int) ( $kpi['archived_sites'] ?? 0 ), 'tone' => 'warn' ),
-			array( 'label' => __( '异常标记', 'wp-multisite-dashboard' ), 'count' => (int) ( $kpi['spam_sites'] ?? 0 ) + (int) ( $kpi['deleted_sites'] ?? 0 ), 'tone' => 'bad' ),
-		);
-		$html  = '<div class="wpmud-card-body">' . ChartRenderer::render_segmented_ring( $segments, $total, __( '站点数', 'wp-multisite-dashboard' ) );
-		$html .= '<div class="wpmud-anomaly-list">';
-		if ( array() === $anomalies ) {
-			$html .= '<div class="wpmud-box-foot-row"><p class="wpmud-calm-empty">' . esc_html__( '当前未发现异常站点，全部子站状态稳定。', 'wp-multisite-dashboard' ) . '</p>';
-			$html .= '<a class="wpmud-text-link" href="' . esc_url( $sites_url ) . '"><span>' . esc_html__( '全部站点', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a></div>';
-		} else {
-			$reason_map = array(
-				'site_spam'       => __( '垃圾站点', 'wp-multisite-dashboard' ),
-				'site_deleted'    => __( '已删除', 'wp-multisite-dashboard' ),
-				'site_archived'   => __( '已归档', 'wp-multisite-dashboard' ),
-				'policy_drift'    => __( '配置漂移', 'wp-multisite-dashboard' ),
-				'high_404_errors' => __( '404 异常', 'wp-multisite-dashboard' ),
-				'site_non_public' => __( '非公开', 'wp-multisite-dashboard' ),
-			);
-			foreach ( array_slice( $anomalies, 0, 4 ) as $item ) {
-				$bid        = (int) ( $item['blog_id'] ?? 0 );
-				$label      = (string) ( $item['title'] ?? $item['name'] ?? ( '#' . $bid ) );
-				$raw_reason = '';
-				if ( ! empty( $item['reason'] ) && is_string( $item['reason'] ) ) {
-					$raw_reason = $item['reason'];
-				} elseif ( ! empty( $item['reasons'] ) && is_array( $item['reasons'] ) ) {
-					$raw_reason = (string) reset( $item['reasons'] );
-				}
-				$reason_txt = $reason_map[ $raw_reason ] ?? ( '' !== $raw_reason ? $raw_reason : __( '需要核查', 'wp-multisite-dashboard' ) );
-				$html      .= '<button type="button" class="wpmud-anomaly-row" data-wpmud-inspect="' . esc_attr( (string) $bid ) . '"><span class="wpmud-anomaly-name">' . esc_html( $label ) . '</span><span class="wpmud-pill is-warn">' . esc_html( $reason_txt ) . '</span></button>';
-			}
-		}
-		return $html . '</div></div>';
+		return NetworkViewModeAndCards::render_health_body( $kpi, $anomalies, $sites_url );
 	}
 
 	private function render_site_launchpad_body( array $sites, string $sites_url ): string {
-		$starred = UserPreferences::get_starred_sites();
-		usort(
-			$sites,
-			static function ( array $a, array $b ) use ( $starred ): int {
-				$as = in_array( (int) ( $a['blog_id'] ?? 0 ), $starred, true ) ? 0 : 1;
-				$bs = in_array( (int) ( $b['blog_id'] ?? 0 ), $starred, true ) ? 0 : 1;
-				return $as <=> $bs;
-			}
-		);
-		$top = array_slice( $sites, 0, 6 );
-		if ( array() === $top ) {
-			return '<div class="wpmud-card-body"><p class="wpmud-calm-empty">' . esc_html__( '暂无可显示的站点。', 'wp-multisite-dashboard' ) . '</p></div>';
-		}
-		$html = '<div class="wpmud-site-matrix is-compact">';
-		foreach ( $top as $site ) {
-			$bid      = (int) ( $site['blog_id'] ?? 0 );
-			$name     = (string) ( $site['title'] ?? $site['name'] ?? ( '#' . $bid ) );
-			$host     = (string) ( ( $site['domain'] ?? '' ) . ( $site['path'] ?? '/' ) );
-			$admin    = (string) ( $site['admin_url'] ?? '#' );
-			$icon_url = (string) ( $site['site_icon_url'] ?? '' );
-			$is_star  = in_array( $bid, $starred, true );
-			$status   = (string) ( $site['status'] ?? 'active' );
-			$tone_cls = ( 'active' === $status || 'public' === $status ) ? 'is-muted' : ( 'archived' === $status ? 'is-warn' : 'is-bad' );
-			$visual   = '' !== $icon_url
-				? '<img class="wpmud-site-avatar" src="' . esc_url( $icon_url ) . '" width="22" height="22" alt="" />'
-				: GutenbergIcons::svg( 'globe', 19, 'wpmud-site-ico ' . $tone_cls );
-			$html    .= '<div class="wpmud-site-cell"><div class="wpmud-site-cell-top">' . $visual;
-			$html    .= '<a class="wpmud-site-name" href="' . esc_url( $admin ) . '">' . esc_html( $name ) . '</a>';
-			$html    .= '<button type="button" class="wpmud-star-btn' . ( $is_star ? ' is-starred' : '' ) . '" data-wpmud-star="' . esc_attr( (string) $bid ) . '" aria-label="' . esc_attr__( '星标站点', 'wp-multisite-dashboard' ) . '">';
-			$html    .= GutenbergIcons::svg( 'star_empty', 19, 'wpmud-ico-empty' ) . GutenbergIcons::svg( 'star_filled', 19, 'wpmud-ico-filled' ) . '</button></div>';
-			$html    .= '<div class="wpmud-site-host">' . esc_html( $host ) . '</div><div class="wpmud-site-cell-foot">';
-			$html    .= '<a class="wpmud-cell-act" href="' . esc_url( $admin ) . '">' . GutenbergIcons::svg( 'arrow_right', 16 ) . '<span>' . esc_html__( '进后台', 'wp-multisite-dashboard' ) . '</span></a>';
-			$html    .= '<button type="button" class="wpmud-cell-act" data-wpmud-inspect="' . esc_attr( (string) $bid ) . '">' . GutenbergIcons::svg( 'drawer_right', 16 ) . '<span>' . esc_html__( '侧栏速览', 'wp-multisite-dashboard' ) . '</span></button></div></div>';
-		}
-		$html .= '</div><div class="wpmud-box-foot-bar"><a class="wpmud-text-link" href="' . esc_url( $sites_url ) . '"><span>' . esc_html__( '管理全部站点', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a></div>';
-		return $html;
+		return NetworkViewModeAndCards::render_site_launchpad_body( $sites, $sites_url );
 	}
 
 	public static function render_inspector_drawer_shell(): string {

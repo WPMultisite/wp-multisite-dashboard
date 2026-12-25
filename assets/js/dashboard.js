@@ -341,3 +341,67 @@
 		}
 	});
 })();
+
+/* Dashboard View Mode Switcher & Auto Free-Drag Detection */
+(function () {
+	var root = document.querySelector('[data-wpmud-view-switcher]');
+	if (!root) return;
+	var btn = root.querySelector('[data-wpmud-view-toggle]');
+	var menu = root.querySelector('[data-wpmud-view-menu]');
+	var labelEl = root.querySelector('[data-wpmud-view-label]');
+	if (!btn || !menu) return;
+
+	function closeMenu() {
+		menu.hidden = true;
+		btn.setAttribute('aria-expanded', 'false');
+	}
+	function toggleMenu() {
+		var open = menu.hidden;
+		menu.hidden = !open;
+		btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+	}
+
+	btn.addEventListener('click', function (e) {
+		e.stopPropagation();
+		toggleMenu();
+	});
+	document.addEventListener('click', function (e) {
+		if (!root.contains(e.target)) closeMenu();
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape') closeMenu();
+	});
+
+	menu.addEventListener('click', function (e) {
+		var item = e.target.closest('[data-wpmud-apply-preset]');
+		if (!item) return;
+		var presetId = item.getAttribute('data-wpmud-apply-preset');
+		if (!presetId || !window.wpmudData || !window.wpmudData.restBase) return;
+		item.disabled = true;
+		fetch(window.wpmudData.restBase.replace(/\/$/, '') + '/settings/preset', {
+			method: 'POST',
+			credentials: 'same-origin',
+			headers: {
+				'Content-Type': 'application/json',
+				'X-WP-Nonce': window.wpmudData.nonce || ''
+			},
+			body: JSON.stringify({ preset_id: presetId })
+		})
+			.then(function (r) { return r.json(); })
+			.then(function (data) {
+				if (data && data.ok) {
+					window.location.reload();
+				} else {
+					item.disabled = false;
+				}
+			})
+			.catch(function () { item.disabled = false; });
+	});
+
+	// Detect native WP metabox drag-drop -> switch header indicator to Free Layout immediately
+	if (window.jQuery) {
+		window.jQuery(document).on('sortstop', '#dashboard-widgets .meta-box-sortables', function () {
+			if (labelEl) labelEl.textContent = '自由排版';
+		});
+	}
+})();
