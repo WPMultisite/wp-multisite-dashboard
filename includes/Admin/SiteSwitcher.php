@@ -130,6 +130,7 @@ final class SiteSwitcher {
 					'visitFront'  => __( '前台', 'wp-multisite-dashboard' ),
 					'cmdSwitch'   => __( '切换多站点', 'wp-multisite-dashboard' ),
 					'cmdNetwork'  => __( '打开网络仪表盘', 'wp-multisite-dashboard' ),
+					'newTab'      => __( '（在新标签页打开）', 'wp-multisite-dashboard' ),
 				),
 			)
 		);

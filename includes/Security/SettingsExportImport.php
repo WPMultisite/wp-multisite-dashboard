@@ -254,9 +254,10 @@ final class SettingsExportImport {
 		}
 		$json = isset( $_POST['wpmud_import_json'] ) && is_string( $_POST['wpmud_import_json'] ) ? wp_unslash( $_POST['wpmud_import_json'] ) : '';
 		if ( '' === trim( $json ) && isset( $_FILES['wenpai_settings_file']['tmp_name'] ) && is_string( $_FILES['wenpai_settings_file']['tmp_name'] ) ) {
-			$tmp  = $_FILES['wenpai_settings_file']['tmp_name'];
-			$size = isset( $_FILES['wenpai_settings_file']['size'] ) ? (int) $_FILES['wenpai_settings_file']['size'] : 0;
-			if ( '' !== $tmp && is_uploaded_file( $tmp ) && $size > 0 && $size <= self::MAX_IMPORT_BYTES ) {
+			$up_err = isset( $_FILES['wenpai_settings_file']['error'] ) ? (int) $_FILES['wenpai_settings_file']['error'] : UPLOAD_ERR_OK;
+			$tmp    = $_FILES['wenpai_settings_file']['tmp_name'];
+			$size   = isset( $_FILES['wenpai_settings_file']['size'] ) ? (int) $_FILES['wenpai_settings_file']['size'] : 0;
+			if ( UPLOAD_ERR_OK === $up_err && '' !== $tmp && is_uploaded_file( $tmp ) && $size > 0 && $size <= self::MAX_IMPORT_BYTES ) {
 				$raw = file_get_contents( $tmp );
 				if ( is_string( $raw ) ) {
 					$json = $raw;

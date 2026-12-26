@@ -355,12 +355,12 @@ final class Options {
 
 	private static function clean_text( string $text, int $max_len ): string {
 		$val = function_exists( 'sanitize_text_field' ) ? (string) sanitize_text_field( $text ) : trim( strip_tags( $text ) );
-		return substr( $val, 0, $max_len );
+		return function_exists( 'mb_substr' ) ? (string) mb_substr( $val, 0, $max_len, 'UTF-8' ) : substr( $val, 0, $max_len );
 	}
 
 	private static function clean_textarea( string $text, int $max_len ): string {
 		$val = function_exists( 'sanitize_textarea_field' ) ? (string) sanitize_textarea_field( $text ) : trim( strip_tags( $text ) );
-		return substr( $val, 0, $max_len );
+		return function_exists( 'mb_substr' ) ? (string) mb_substr( $val, 0, $max_len, 'UTF-8' ) : substr( $val, 0, $max_len );
 	}
 
 	private static function clean_url( string $url ): string {

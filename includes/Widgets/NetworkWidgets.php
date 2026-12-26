@@ -104,7 +104,7 @@ final class NetworkWidgets {
 		}
 		$c          = $this->load_context();
 		$hero_ids   = array( 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad' );
-		$side_slots = array( 'health_ring_anomalies', 'ai_daily_brief', 'server_environment', 'storage_quota_overview', 'quick_links', 'ecosystem_status' );
+		$side_slots = array( 'health_ring_anomalies', 'wpmu_directory_overview', 'ai_daily_brief', 'server_environment', 'storage_quota_overview', 'quick_links', 'ecosystem_status' );
 		$icon_map   = array(
 			'network_activity_chart'  => 'chart_bar',
 			'health_ring_anomalies'   => 'published',
@@ -118,6 +118,7 @@ final class NetworkWidgets {
 			'network_todo'            => 'post_list',
 			'recent_network_activity' => 'time',
 			'storage_quota_overview'  => 'cloud',
+			'wpmu_directory_overview' => 'category',
 		);
 
 		foreach ( $c['active_widgets'] as $widget ) {

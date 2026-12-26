@@ -55,7 +55,7 @@ final class SiteInspectorEnricher {
 			? (string) network_admin_url( 'site-info.php?id=' . $blog_id )
 			: '';
 
-		$summary['local'] = self::read_local_site_facts( $blog_id );
+		$summary['local'] = ( is_object( $site_obj ) || ! empty( $summary['found'] ) || ! function_exists( 'get_site' ) ) ? self::read_local_site_facts( $blog_id ) : self::read_local_site_facts( 0 );
 
 		$account   = $account_gate->get_wxd_account_status();
 		$brand     = $account_gate->get_brand_identity();

@@ -123,6 +123,7 @@ final class SuiteIntegration {
 			'wpmultisite-provision' => class_exists( 'WPMU_Provision', false ) || defined( 'WPMU_PROVISION_VERSION' ) || $this->is_plugin_basename_active( 'wpmultisite-provision/wpmultisite-provision.php' ),
 			'wpmultisite-sync'      => class_exists( 'WPMU_Sync', false ) || defined( 'WPMU_SYNC_VERSION' ) || $this->is_plugin_basename_active( 'wpmultisite-sync/wpmultisite-sync.php' ),
 			'wpmultisite-commerce'  => class_exists( 'WPMU_Commerce', false ) || defined( 'WPMU_COMMERCE_VERSION' ) || $this->is_plugin_basename_active( 'wpmultisite-commerce/wpmultisite-commerce.php' ),
+			'wpmultisite-directory' => class_exists( 'WPMU_Directory', false ) || defined( 'WPMU_DIRECTORY_VERSION' ) || $this->is_plugin_basename_active( 'wpmultisite-directory/wpmultisite-directory.php' ),
 			'wp-china-yes'          => $this->is_wpcy_active(),
 			'wpmind'                => $this->is_wpmind_active(),
 			'wp_ai_client'          => $this->is_wp_ai_client_available(),

@@ -72,7 +72,7 @@
 				'</div>' +
 				'<div class="wpmud-sw-acts">' +
 				'<a class="wpmud-cell-act" href="' + esc(s.admin_url || '#') + '">' + esc(enterLbl) + '</a>' +
-				(front ? '<a class="wpmud-cell-act" href="' + esc(front) + '" target="_blank" rel="noopener noreferrer">' + esc(frontLbl) + '<span aria-hidden="true">↗</span><span class="screen-reader-text">（在新标签页打开）</span></a>' : '') +
+				(front ? '<a class="wpmud-cell-act" href="' + esc(front) + '" target="_blank" rel="noopener noreferrer">' + esc(frontLbl) + '<span aria-hidden="true">↗</span><span class="screen-reader-text">' + esc((cfg.i18n && cfg.i18n.newTab) || '（在新标签页打开）') + '</span></a>' : '') +
 				'</div></div>';
 		}).join('');
 	}
@@ -131,8 +131,20 @@
 
 	document.addEventListener('keydown', function (ev) {
 		if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
+			var isHidden = panel.hasAttribute('hidden');
+			if (isHidden) {
+				var tgt = ev.target;
+				var tag = tgt && tgt.tagName ? tgt.tagName.toUpperCase() : '';
+				if (
+					(document.body && document.body.classList.contains('block-editor-page')) ||
+					tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' ||
+					(tgt && tgt.isContentEditable)
+				) {
+					return;
+				}
+			}
 			ev.preventDefault();
-			if (panel.hasAttribute('hidden')) {
+			if (isHidden) {
 				openSwitcher();
 			} else {
 				closeSwitcher();

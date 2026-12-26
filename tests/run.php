@@ -24,6 +24,7 @@ require_once __DIR__ . '/cases-core.php';
 require_once __DIR__ . '/cases-security-and-static.php';
 require_once __DIR__ . '/cases-phase2.php';
 require_once __DIR__ . '/cases-demo.php';
+require_once __DIR__ . '/cases-audit-20261227.php';
 
 $passed = 0;
 $failed = 0;
@@ -47,6 +48,7 @@ wpmud_test_phase2_presets_and_account_gate( $assert );
 wpmud_test_phase2_widget_registry_and_zero_load( $assert );
 wpmud_test_phase2_rest_auth_and_idor( $assert );
 wpmud_test_phase2_whitelabel_charts_and_surfaces( $assert );
+wpmud_test_audit_20261227_regressions( $assert );
 wpmud_test_static_compliance( $assert );
 
 $total = $passed + $failed;

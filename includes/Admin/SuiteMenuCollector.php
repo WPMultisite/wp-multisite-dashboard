@@ -38,6 +38,7 @@ final class SuiteMenuCollector {
 		'wpmultisite-provision',
 		'wpmultisite-sync',
 		'wpmultisite-commerce',
+		'wpmultisite-directory',
 		'wp-multisite-activator',
 		'wp-multisite-cache',
 		'wp-multisite-marketing',
@@ -368,14 +369,14 @@ final class SuiteMenuCollector {
 	public static function canonical_submenu_label( string $slug, string $raw_label = '' ): string {
 		$comm = \WPMU_Dashboard\Ecosystem\BrandTerminology::commercial_menu_label( $slug );
 		if ( '' !== $comm ) { return $comm; }
-		$map = array( SettingsPage::PAGE_SLUG => __( '仪表盘设置', 'wp-multisite-dashboard' ), 'wpmultisite-core' => __( '核心', 'wp-multisite-dashboard' ), 'domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'wp-domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'domains' => __( '域名', 'wp-multisite-dashboard' ), 'wpmu-domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'dm_domains_admin' => __( '域名', 'wp-multisite-dashboard' ), 'wpmultisite-provision' => __( '蓝图', 'wp-multisite-dashboard' ), 'wpmultisite-sync' => __( '同步', 'wp-multisite-dashboard' ), 'wpmultisite-commerce' => __( '电商', 'wp-multisite-dashboard' ) );
+		$map = array( SettingsPage::PAGE_SLUG => __( '仪表盘设置', 'wp-multisite-dashboard' ), 'wpmultisite-core' => __( '核心', 'wp-multisite-dashboard' ), 'domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'wp-domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'domains' => __( '域名', 'wp-multisite-dashboard' ), 'wpmu-domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'dm_domains_admin' => __( '域名', 'wp-multisite-dashboard' ), 'wpmultisite-provision' => __( '蓝图', 'wp-multisite-dashboard' ), 'wpmultisite-sync' => __( '同步', 'wp-multisite-dashboard' ), 'wpmultisite-commerce' => __( '电商', 'wp-multisite-dashboard' ), 'wpmultisite-directory' => __( '目录', 'wp-multisite-dashboard' ) );
 		if ( isset( $map[ $slug ] ) ) { return $map[ $slug ]; }
 		$clean = trim( (string) preg_replace( '/^(?:文派多站点|多站点|薇晓朵站群|站群)/u', '', trim( $raw_label ) ) ); // wenpai-lint-disable-line copy-hard-bans -- prefix stripping regex, not UI copy
 		return '' !== $clean ? $clean : ( '' !== trim( $raw_label ) ? trim( $raw_label ) : $slug );
 	}
 
 	private static function normalize_hub_submenus( array &$items ): void {
-		$order   = array( SettingsPage::PAGE_SLUG => 10, 'wpmultisite-core' => 20, 'domain-mapping' => 30, 'wp-domain-mapping' => 30, 'domains' => 30, 'wpmu-domain-mapping' => 30, 'dm_domains_admin' => 30, 'wpmultisite-provision' => 40, 'wpmultisite-sync' => 50, 'wpmultisite-commerce' => 60 );
+		$order   = array( SettingsPage::PAGE_SLUG => 10, 'wpmultisite-core' => 20, 'domain-mapping' => 30, 'wp-domain-mapping' => 30, 'domains' => 30, 'wpmu-domain-mapping' => 30, 'dm_domains_admin' => 30, 'wpmultisite-provision' => 40, 'wpmultisite-sync' => 50, 'wpmultisite-commerce' => 60, 'wpmultisite-directory' => 70 );
 		$indexed = array();
 		$seq     = 0;
 		foreach ( $items as $item ) {
