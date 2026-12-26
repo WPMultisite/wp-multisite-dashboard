@@ -361,7 +361,7 @@ final class SettingsPage {
 			echo '</div>';
 			return;
 		}
-		echo '<section class="card"><h2 class="card-title">' . esc_html__( '帮助与支持', 'wp-multisite-dashboard' ) . '</h2></section>';
+		echo '<section class="wpmud-help-fallback"><h2 class="wpmud-help-fallback-title">' . esc_html__( '帮助与支持', 'wp-multisite-dashboard' ) . '</h2></section>';
 	}
 
 	private function register_plugin_links(): void {
