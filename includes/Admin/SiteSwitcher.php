@@ -95,6 +95,9 @@ final class SiteSwitcher {
 			return;
 		}
 		if ( ! wp_style_is( 'wpmud-switcher', 'enqueued' ) ) {
+			if ( class_exists( '\\Wenpai_Admin_Loader', false ) ) {
+				\Wenpai_Admin_Loader::enqueue( array( 'full' => false ) );
+			}
 			wp_enqueue_style(
 				'wpmud-switcher',
 				WP_MSD_PLUGIN_URL . 'assets/css/switcher.css',

@@ -58,8 +58,8 @@ final class WidgetCatalog {
 			'enterprise' => array(
 				'id'              => 'enterprise',
 				'tier'            => 'weixiaoduo',
-				'name'            => __( '企业站群版', 'wp-multisite-dashboard' ),
-				'group_label'     => __( '薇晓朵站群', 'wp-multisite-dashboard' ),
+				'name'            => __( '企业站群版', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
+				'group_label'     => __( '薇晓朵站群', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'description'     => __( '总部通知、品牌白标工作台与标准化客户快捷导航，面向集团与代理商交付。', 'wp-multisite-dashboard' ),
 				'network_widgets' => array( 'kpi_strip', 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad', 'announcement_board', 'quick_links', 'ai_daily_brief' ),
 				'subsite_widgets' => array( 'store_kpi_strip', 'quick_shortcuts', 'pending_queue', 'hq_notice_support' ),
@@ -70,7 +70,7 @@ final class WidgetCatalog {
 				'id'              => 'commerce',
 				'tier'            => 'weixiaoduo',
 				'name'            => __( '电商与零售版', 'wp-multisite-dashboard' ),
-				'group_label'     => __( '薇晓朵站群', 'wp-multisite-dashboard' ),
+				'group_label'     => __( '薇晓朵站群', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'description'     => __( '面向多店铺网络，强化子站营收曲线、待处理订单与商品快捷入口。', 'wp-multisite-dashboard' ),
 				'network_widgets' => array( 'kpi_strip', 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad', 'quick_links', 'ai_daily_brief' ),
 				'subsite_widgets' => array( 'store_kpi_strip', 'store_revenue_chart', 'quick_shortcuts', 'pending_queue', 'hq_notice_support' ),
@@ -81,7 +81,7 @@ final class WidgetCatalog {
 				'id'              => 'multicity',
 				'tier'            => 'weixiaoduo',
 				'name'            => __( '多城市分站版', 'wp-multisite-dashboard' ),
-				'group_label'     => __( '薇晓朵站群', 'wp-multisite-dashboard' ),
+				'group_label'     => __( '薇晓朵站群', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'description'     => __( '面向区域与多城市分站网络，聚焦分站健康巡检、批量任务与总部公告分发。', 'wp-multisite-dashboard' ),
 				'network_widgets' => array( 'kpi_strip', 'health_ring_anomalies', 'site_launchpad', 'network_activity_chart', 'recent_jobs', 'announcement_board', 'ai_daily_brief' ),
 				'subsite_widgets' => array( 'store_kpi_strip', 'quick_shortcuts', 'pending_queue', 'hq_notice_support' ),

@@ -114,7 +114,7 @@ final class SettingsPage {
 			'activePreset'  => $this->registry->get_active_preset_id(),
 			'presets'       => $this->registry->get_presets(),
 			'accountStatus' => $this->account_gate->get_wxd_account_status(),
-			'i18n'          => array( 'lockedAlert' => __( '薇晓朵站群预设需先连接薇晓朵账号后才可启用。', 'wp-multisite-dashboard' ) ),
+			'i18n'          => array( 'lockedAlert' => __( '薇晓朵站群预设需先连接薇晓朵账号后才可启用。', 'wp-multisite-dashboard' ) ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 		) );
 	}
 
@@ -222,7 +222,7 @@ final class SettingsPage {
 		$enabled = ! empty( $_POST['enabled'] ) && '0' !== (string) $_POST['enabled'];
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		$res = EcosystemServices::set_service_enabled( $sid, $enabled );
-		if ( is_wp_error( $res ) ) { wp_send_json_error( array( 'message' => $res->get_error_message() ), 400 ); }
+		if ( is_wp_error( $res ) ) { wp_send_json_error( array( 'message' => __( '暂时无法更新该生态服务状态，请检查服务依赖或离线锁定设置。', 'wp-multisite-dashboard' ) ), 400 ); }
 		wp_send_json_success( array(
 			'service_id' => $sid, 'enabled' => ! empty( $res['enabled'] ),
 			'cascaded_disabled' => is_array( $res['cascaded_disabled'] ?? null ) ? $res['cascaded_disabled'] : array(),
@@ -267,7 +267,7 @@ final class SettingsPage {
 		$shell_tabs = array(
 			array( 'id' => 'overview', 'label' => __( '概览', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=overview', 'icon_html' => $kit_ico( 'overview' ) ),
 			array( 'id' => 'widgets', 'label' => __( '挂件拼装', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=widgets', 'icon_html' => $kit_ico( 'layout' ) ),
-			array( 'id' => 'workspace', 'label' => __( '客户工作台', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=workspace', 'icon_html' => $kit_ico( 'user' ) ),
+			array( 'id' => 'workspace', 'label' => __( '工作台', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=workspace', 'icon_html' => $kit_ico( 'user' ) ),
 			array( 'id' => 'services', 'label' => __( '生态服务', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=services', 'icon_html' => $kit_ico( 'cloud' ) ),
 			array( 'id' => 'plugins', 'label' => __( '扩展插件', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=plugins', 'icon_html' => $kit_ico( 'plug' ) ),
 			array( 'id' => 'tools', 'label' => __( '工具', 'wp-multisite-dashboard' ), 'url' => $base_url . '&tab=tools', 'icon_html' => $kit_ico( 'tools' ) ),
@@ -323,7 +323,7 @@ final class SettingsPage {
 			'reset'            => array( 'ok', true, __( '已恢复默认设置。', 'wp-multisite-dashboard' ) ),
 			'install_err'      => array( 'bad', false, __( '插件安装未成功，可在「插件 → 安装插件 → 文派」查看或重试。', 'wp-multisite-dashboard' ) ),
 			'activate_err'     => array( 'bad', false, __( '插件启用未成功，请检查插件文件权限或依赖状态。', 'wp-multisite-dashboard' ) ),
-			'wxd_connected'    => array( 'ok', true, __( '已通过薇晓朵账户中心完成授权连接，薇晓朵站群预设已解锁。', 'wp-multisite-dashboard' ) ),
+			'wxd_connected'    => array( 'ok', true, __( '已通过薇晓朵账户中心完成授权连接，薇晓朵站群预设已解锁。', 'wp-multisite-dashboard' ) ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology
 			'wxd_disconnected' => array( 'ok', true, __( '已断开薇晓朵授权连接。', 'wp-multisite-dashboard' ) ),
 			'wxd_err'          => array( 'bad', false, __( '薇晓朵授权连接未完成，请重试或检查站点与 account.weixiaoduo.com 的连通状态。', 'wp-multisite-dashboard' ) ),
 		);
@@ -346,7 +346,7 @@ final class SettingsPage {
 				array( 'title' => __( '仪表盘卡片可以自由拖拽排布吗？', 'wp-multisite-dashboard' ), 'body' => __( '可以。所有挂件均以原生 WordPress 仪表盘元框挂载，支持拖拽换列、折叠收起，并可在右上角「显示选项」中随时开关。', 'wp-multisite-dashboard' ) ),
 			);
 			if ( ! $hide_wl ) {
-				$faq[] = array( 'title' => __( '为何薇晓朵站群预设显示未解锁？', 'wp-multisite-dashboard' ), 'body' => __( '默认提供文派多站点开源预设与全部挂件自由拼装；连接薇晓朵账号后可解锁薇晓朵站群预设。', 'wp-multisite-dashboard' ) );
+				$faq[] = array( 'title' => __( '为何薇晓朵站群预设显示未解锁？', 'wp-multisite-dashboard' ), 'body' => __( '默认提供文派多站点开源预设与全部挂件自由拼装；连接薇晓朵账号后可解锁薇晓朵站群预设。', 'wp-multisite-dashboard' ) ); // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology
 			}
 			echo '<div class="wenpai-stack wenpai-measure-wide">';
 			\Wenpai_Admin_UI::help_page( array(
@@ -355,11 +355,9 @@ final class SettingsPage {
 					array( 'title' => __( '多站点快速入门', 'wp-multisite-dashboard' ), 'desc' => __( '了解外观统一、挂件拼装与角色隔离配置', 'wp-multisite-dashboard' ), 'href' => 'https://wpcy.com/document', 'official' => true ),
 					array( 'title' => __( '社区与工单支持', 'wp-multisite-dashboard' ), 'desc' => __( '遇到多站点兼容问题时获取协助', 'wp-multisite-dashboard' ), 'href' => 'https://meta.cyberforums.com/c/wenpai-org/2', 'official' => true ),
 				),
-				'groups'      => array( array( 'title' => __( '常见问题', 'wp-multisite-dashboard' ), 'items' => $faq ) ),
+				'slug'        => SuiteIntegration::SLUG,
+				'groups'      => array( array( 'title' => __( '常见问题', 'wp-multisite-dashboard' ), 'open' => true, 'steps' => $faq ) ),
 			) );
-			if ( method_exists( '\\Wenpai_Admin_UI', 'affiliated_plugins' ) ) {
-				\Wenpai_Admin_UI::affiliated_plugins( array( 'title' => __( '核心联动推荐', 'wp-multisite-dashboard' ), 'only' => array( 'wp-china-yes', 'wpmind' ), 'whitelabel' => $hide_wl, 'synergies' => array( 'wp-china-yes' => __( '启用后解锁全网白标品牌定制与统一站点通行证。', 'wp-multisite-dashboard' ), 'wpmind' => __( '启用后解锁网络仪表盘每日巡检智能简报。', 'wp-multisite-dashboard' ) ) ) );
-			}
 			echo '</div>';
 			return;
 		}
@@ -372,14 +370,7 @@ final class SettingsPage {
 		if ( class_exists( '\\Wenpai_Admin_Shell', false ) && method_exists( '\\Wenpai_Admin_Shell', 'register_plugin_links' ) ) {
 			\Wenpai_Admin_Shell::register_plugin_links( WP_MSD_PLUGIN_FILE, array( 'slug' => SuiteIntegration::SLUG, 'settings_url' => $settings_url, 'capability' => 'manage_network_options', 'homepage_url' => 'https://wpmultisite.com/plugins/wp-multisite-dashboard', 'docs_url' => 'https://wpcy.com/document' ) );
 		}
-		if ( function_exists( 'add_filter' ) ) {
-			add_filter( 'network_admin_plugin_action_links_' . plugin_basename( WP_MSD_PLUGIN_FILE ), static function ( $links ) use ( $settings_url ) {
-				$links = is_array( $links ) ? $links : array();
-				if ( function_exists( 'current_user_can' ) && ! current_user_can( 'manage_network_options' ) ) { return $links; }
-				array_unshift( $links, '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( '设置', 'wp-multisite-dashboard' ) . '</a>' );
-				return $links;
-			} );
-		}
+
 	}
 
 	private function assert_super_admin_or_die( string $cap ): void {

@@ -41,21 +41,21 @@ final class WeixiaoduoAuthSection {
 		$wxd_logo      = defined( 'WP_MSD_PLUGIN_URL' )
 			? '<img class="wpmud-wxd-wordmark" src="' . esc_url( WP_MSD_PLUGIN_URL . 'assets/images/weixiaoduo-logo.svg' ) . '" alt="' . esc_attr__( '薇晓朵', 'wp-multisite-dashboard' ) . '" />'
 			: '';
-		$wxd_tip       = __( '包含企业站群版、电商与零售版与多城市分站版。通过薇晓朵账户中心完成安全授权连接后解锁商业预设；也可直接进入工作空间管理多站点。', 'wp-multisite-dashboard' );
+		$wxd_tip       = __( '包含企业站群版、电商与零售版与多城市分站版。通过薇晓朵账户中心完成安全授权连接后解锁商业预设；也可直接进入工作空间管理多站点。', 'wp-multisite-dashboard' ); // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 
 		$wxd_ctl = '<button type="button" class="btn ' . ( $connected ? 'btn-ghost' : 'btn-secondary' ) . ' btn-sm" data-wpmud-toggle-panel="wpmud-wxd-panel" aria-controls="wpmud-wxd-panel" aria-expanded="false">'
 			. esc_html( $connected ? __( '管理授权', 'wp-multisite-dashboard' ) : __( '连接授权', 'wp-multisite-dashboard' ) )
 			. '</button>';
 		if ( '' !== $workspace_url ) {
 			$ws_cls   = $connected ? 'btn btn-secondary btn-sm' : 'btn btn-ghost btn-sm';
-			$ws_label = $connected ? __( '站群管理', 'wp-multisite-dashboard' ) : __( '工作空间', 'wp-multisite-dashboard' );
+			$ws_label = $connected ? __( '站群管理', 'wp-multisite-dashboard' ) : __( '工作空间', 'wp-multisite-dashboard' ); // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 			$wxd_ctl .= self::external_link_html( $workspace_url, $ws_label, $ws_cls );
 		}
 
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			$row_args = array(
 				'logo_html'    => $wxd_logo,
-				'title'        => __( '薇晓朵站群版本', 'wp-multisite-dashboard' ),
+				'title'        => __( '薇晓朵站群版本', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'tip'          => $wxd_tip,
 				'control_html' => $wxd_ctl,
 			);
@@ -74,7 +74,7 @@ final class WeixiaoduoAuthSection {
 		} elseif ( $connected ) {
 			echo '<p class="meta">' . esc_html( sprintf( __( '当前已通过薇晓朵账户中心连接：%s。断开连接不会影响已保存的开源挂件布局。', 'wp-multisite-dashboard' ), (string) $account['account_label'] ) ) . '</p>';
 			$disc_confirm = class_exists( '\\Wenpai_Admin_UI', false ) && method_exists( '\\Wenpai_Admin_UI', 'confirm_attrs' )
-				? \Wenpai_Admin_UI::confirm_attrs( __( '断开后将停用薇晓朵站群预设并保留开源挂件布局，确认断开？', 'wp-multisite-dashboard' ), array( 'title' => __( '确认断开连接', 'wp-multisite-dashboard' ), 'danger' => true, 'ok_label' => __( '确认断开', 'wp-multisite-dashboard' ) ) )
+				? \Wenpai_Admin_UI::confirm_attrs( __( '断开后将停用薇晓朵站群预设并保留开源挂件布局，确认断开？', 'wp-multisite-dashboard' ), array( 'title' => __( '确认断开连接', 'wp-multisite-dashboard' ), 'danger' => true, 'ok_label' => __( '确认断开', 'wp-multisite-dashboard' ) ) ) // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				: '';
 			echo '<div class="wpmud-wxd-panel__foot"><button type="submit" form="wpmud-wxd-disconnect-form" class="btn btn-ghost btn-sm"' . $disc_confirm . '>' . esc_html__( '断开连接', 'wp-multisite-dashboard' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo self::external_link_html( (string) $account['connect_url'], __( '管理账户', 'wp-multisite-dashboard' ), 'btn btn-ghost btn-sm' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

@@ -74,13 +74,13 @@ final class NetworkViewModeAndCards {
 		if ( ! empty( $wxd_group ) ) {
 			$html .= '<div class="wpmud-view-divider"></div>';
 			if ( ! $any_locked ) {
-				$html .= '<div class="wpmud-view-group-title">' . esc_html__( '薇晓朵站群', 'wp-multisite-dashboard' ) . '</div>';
+				$html .= '<div class="wpmud-view-group-title">' . esc_html__( '薇晓朵站群', 'wp-multisite-dashboard' ) . '</div>'; // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				foreach ( $wxd_group as $pid => $p ) {
 					$is_cur = ! $is_free_mode && $pid === $active_id;
 					$html  .= self::render_preset_menu_item( (string) $pid, $p, $is_cur );
 				}
 			} else {
-				$html .= '<a class="wpmud-view-link-row" role="menuitem" href="' . esc_url( $connect_url ) . '"><span>' . esc_html__( '薇晓朵站群版本', 'wp-multisite-dashboard' ) . '</span><span class="wpmud-view-link-hint">' . esc_html__( '连接解锁', 'wp-multisite-dashboard' ) . ' &rsaquo;</span></a>';
+				$html .= '<a class="wpmud-view-link-row" role="menuitem" href="' . esc_url( $connect_url ) . '"><span>' . esc_html__( '薇晓朵站群版本', 'wp-multisite-dashboard' ) . '</span><span class="wpmud-view-link-hint">' . esc_html__( '连接解锁', 'wp-multisite-dashboard' ) . ' &rsaquo;</span></a>'; // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 			}
 		}
 
@@ -190,7 +190,7 @@ final class NetworkViewModeAndCards {
 
 		if ( array() === $anomalies ) {
 			$html .= '<div class="wpmud-w-foot">';
-			$html .= '<span class="wpmud-w-foot-meta">' . esc_html( $total > 0 ? __( '全网运行稳定，暂无异常站点', 'wp-multisite-dashboard' ) : __( '尚未检测到子站数据', 'wp-multisite-dashboard' ) ) . '</span>';
+			$html .= '<span class="wpmud-w-foot-meta">' . esc_html( $total > 0 ? __( '全网运行稳定，没有异常站点', 'wp-multisite-dashboard' ) : __( '尚未检测到子站数据', 'wp-multisite-dashboard' ) ) . '</span>';
 			$html .= '<a class="wpmud-text-link" href="' . esc_url( $sites_url ) . '">' . esc_html__( '全部站点', 'wp-multisite-dashboard' ) . ' &rsaquo;</a>';
 			$html .= '</div>';
 		} else {
@@ -236,7 +236,7 @@ final class NetworkViewModeAndCards {
 		);
 		$top = array_slice( $sites, 0, 6 );
 		if ( array() === $top ) {
-			return '<div class="wpmud-card-body"><p class="wpmud-calm-empty">' . esc_html__( '暂无可显示的站点。', 'wp-multisite-dashboard' ) . '</p></div>';
+			return '<div class="wpmud-card-body"><p class="wpmud-calm-empty">' . esc_html__( '没有可显示的站点。', 'wp-multisite-dashboard' ) . '</p></div>';
 		}
 
 		$tones = array( 'is-t1', 'is-t2', 'is-t3', 'is-t4', 'is-t5', 'is-t6' );

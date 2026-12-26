@@ -155,7 +155,7 @@
 					wsFootHtml =
 						'<div class="wpmud-ins-ws-foot">' +
 						(!wsConnected && ws.connect_settings ? '<a class="wpmud-btn is-ghost" href="' + esc(ws.connect_settings) + '">' + esc(i18n.connectAuth || '连接授权') + '</a>' : '<span></span>') +
-						(ws.workspace_url ? '<a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">' + esc(wsConnected ? (i18n.fullReport || '查看完整报告') : (i18n.openWorkspace || '前往工作空间')) + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">' + srNewTab + '</span></a>' : '') +
+						(ws.workspace_url ? '<a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">' + esc(wsConnected ? (i18n.fullReport || '查看完整报告') : (i18n.openWorkspace || '打开工作空间')) + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">' + srNewTab + '</span></a>' : '') +
 						'</div>';
 				}
 				var insightsHtml =

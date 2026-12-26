@@ -118,7 +118,7 @@ final class WidgetRegistry {
 							'id'              => $slug,
 							'tier'            => $tier,
 							'name'            => $slug,
-							'group_label'     => 'weixiaoduo' === $tier ? __( '薇晓朵站群', 'wp-multisite-dashboard' ) : __( '文派多站点', 'wp-multisite-dashboard' ),
+							'group_label'     => 'weixiaoduo' === $tier ? __( '薇晓朵站群', 'wp-multisite-dashboard' ) : __( '文派多站点', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 							'description'     => '',
 							'network_widgets' => array( 'kpi_strip', 'site_launchpad' ),
 							'subsite_widgets' => array( 'store_kpi_strip', 'quick_shortcuts' ),
@@ -211,8 +211,8 @@ final class WidgetRegistry {
 				'allowed' => false,
 				'code'    => $account['connected'] ? 'wpmud_edition_not_allowed' : 'wpmud_account_required',
 				'message' => $account['connected']
-					? __( '当前账号版本尚未开放该薇晓朵站群预设。', 'wp-multisite-dashboard' )
-					: __( '薇晓朵站群预设仅在连接薇晓朵账号后可选。', 'wp-multisite-dashboard' ),
+					? __( '当前账号版本尚未开放该薇晓朵站群预设。', 'wp-multisite-dashboard' ) // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
+					: __( '薇晓朵站群预设仅在连接薇晓朵账号后可选。', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 			);
 		}
 		return array( 'allowed' => true, 'code' => 'ok', 'message' => '' );

@@ -66,15 +66,15 @@ final class BrandTerminology {
 			return array(
 				'edition'       => 'weixiaoduo_commercial',
 				'commercial'    => true,
-				'brand_name'    => __( '薇晓朵站群', 'wp-multisite-dashboard' ),
-				'suite_term'    => __( '站群', 'wp-multisite-dashboard' ),
+				'brand_name'    => __( '薇晓朵站群', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
+				'suite_term'    => __( '站群', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'commerce_term' => __( '店群', 'wp-multisite-dashboard' ),
 				'plugin_names'  => array(
-					'wp-multisite-dashboard' => __( '薇晓朵站群', 'wp-multisite-dashboard' ),
-					'wpmultisite-core'       => __( '薇晓朵站群核心', 'wp-multisite-dashboard' ),
-					'wp-domain-mapping'      => __( '薇晓朵站群域名', 'wp-multisite-dashboard' ),
-					'wpmultisite-provision'  => __( '薇晓朵站群蓝图', 'wp-multisite-dashboard' ),
-					'wpmultisite-sync'       => __( '薇晓朵站群同步', 'wp-multisite-dashboard' ),
+					'wp-multisite-dashboard' => __( '薇晓朵站群', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
+					'wpmultisite-core'       => __( '薇晓朵站群核心', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
+					'wp-domain-mapping'      => __( '薇晓朵站群域名', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
+					'wpmultisite-provision'  => __( '薇晓朵站群蓝图', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
+					'wpmultisite-sync'       => __( '薇晓朵站群同步', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 					'wpmultisite-commerce'   => __( '薇晓朵店群', 'wp-multisite-dashboard' ),
 				),
 				'menu_labels'   => array(
@@ -160,10 +160,10 @@ final class BrandTerminology {
 			$text,
 			array(
 				'文派多站点电商'   => '薇晓朵店群',
-				'文派多站点域名绑定' => '薇晓朵站群域名',
-				'文派多站点'       => '薇晓朵站群',
+				'文派多站点域名绑定' => '薇晓朵站群域名', // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
+				'文派多站点'       => '薇晓朵站群', // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'多店铺'           => '店群',
-				'多站点'           => '站群',
+				'多站点'           => '站群', // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 			)
 		);
 	}

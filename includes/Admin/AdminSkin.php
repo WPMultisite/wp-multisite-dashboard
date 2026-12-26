@@ -126,6 +126,9 @@ final class AdminSkin {
 
 		// 1. Always enqueue admin-skin.css when global chrome is active; canvas rules self-scope via :not(.wpmud-skin-bypass).
 		if ( $this->is_chrome_active() || ! $this->bypass_guard->should_bypass() ) {
+			if ( class_exists( '\\Wenpai_Admin_Loader', false ) ) {
+				\Wenpai_Admin_Loader::enqueue( array( 'full' => false ) );
+			}
 			wp_enqueue_style(
 				'wpmud-admin-skin',
 				WP_MSD_PLUGIN_URL . 'assets/css/admin-skin.css',

@@ -64,7 +64,7 @@ final class NetworkExtraWidgets {
 	public static function render_recent_jobs_body( array $jobs ): string {
 		$html = '<div class="wpmud-card-body">';
 		if ( array() === $jobs ) {
-			$html .= '<p class="wpmud-calm-empty">' . esc_html__( '暂无后台作业记录。', 'wp-multisite-dashboard' ) . '</p>';
+			$html .= '<p class="wpmud-calm-empty">' . esc_html__( '还没有后台作业记录。', 'wp-multisite-dashboard' ) . '</p>';
 		} else {
 			$html .= '<table class="wpmud-table"><thead><tr><th>' . esc_html__( '任务名称', 'wp-multisite-dashboard' ) . '</th><th>' . esc_html__( '状态', 'wp-multisite-dashboard' ) . '</th><th class="wpmud-num-col">' . esc_html__( '处理数', 'wp-multisite-dashboard' ) . '</th></tr></thead><tbody>';
 			$st_map = array(
@@ -183,7 +183,7 @@ final class NetworkExtraWidgets {
 					. '<input type="hidden" name="companion_slug" value="' . esc_attr( $slug ) . '" />'
 					. '<input type="hidden" name="return_tab" value="dashboard" />'
 					. '<input type="hidden" name="_wpnonce" value="' . esc_attr( $act_nonce ) . '" />'
-					. '<button type="submit" class="wpmud-mini-ghost">' . esc_html__( '立即启用', 'wp-multisite-dashboard' ) . '</button></form>';
+					. '<button type="submit" class="wpmud-mini-ghost">' . esc_html__( '启用插件', 'wp-multisite-dashboard' ) . '</button></form>';
 			} elseif ( 'missing' === $state && ! $hide_wl && $can_inst ) {
 				$act_html = '<form class="wpmud-inline-act" method="post" action="' . esc_url( $post_url ) . '">'
 					. '<input type="hidden" name="action" value="wpmud_install_companion" />'

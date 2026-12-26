@@ -201,7 +201,7 @@ final class SettingsExportImport {
 		if ( class_exists( '\\WenPai\\PluginCore\\Http\\UrlValidator' ) ) {
 			$res = UrlValidator::validate_url_syntax( $trimmed, true );
 			if ( is_wp_error( $res ) ) {
-				return $this->error( 'wpmud_ssrf_blocked', 'Blocked unsafe or private URL: ' . $res->get_error_message(), 400 );
+				return $this->error( 'wpmud_ssrf_blocked', __( '不允许使用不安全或内网地址。', 'wp-multisite-dashboard' ), 400 );
 			}
 			return true;
 		}
@@ -222,7 +222,7 @@ final class SettingsExportImport {
 		$auth = $this->verify_export_request( $_REQUEST );
 		if ( is_wp_error( $auth ) ) {
 			if ( function_exists( 'wp_die' ) ) {
-				wp_die( esc_html( $auth->get_error_message() ), '', array( 'response' => 403 ) );
+				wp_die( esc_html__( '权限校验未通过，无法导出网络配置。', 'wp-multisite-dashboard' ), '', array( 'response' => 403 ) );
 			}
 			return;
 		}
@@ -266,7 +266,7 @@ final class SettingsExportImport {
 		$result = $this->apply_import( $json, $_POST );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		if ( is_wp_error( $result ) && function_exists( 'wp_die' ) ) {
-			wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 400 ) );
+			wp_die( esc_html__( '配置导入未通过校验，请检查备份文件格式后重试。', 'wp-multisite-dashboard' ), '', array( 'response' => 400 ) );
 		}
 		if ( function_exists( 'network_admin_url' ) && function_exists( 'wp_safe_redirect' ) ) {
 			wp_safe_redirect( \WPMU_Dashboard\Admin\SettingsPage::network_url( array( 'tab' => 'tools', 'imported' => '1' ) ) );

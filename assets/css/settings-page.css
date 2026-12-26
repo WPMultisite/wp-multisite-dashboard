@@ -85,6 +85,10 @@
 	border-top: 1px solid var(--wenpai-line-soft);
 }
 
+.wenpai-app .wpmud-kit-list-item:first-child {
+	border-top: 0;
+}
+
 .wenpai-app .wpmud-kit-list-title {
 	display: inline-flex;
 	align-items: center;

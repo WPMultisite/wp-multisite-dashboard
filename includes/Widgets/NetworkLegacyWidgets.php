@@ -124,7 +124,7 @@ final class NetworkLegacyWidgets {
 		$html .= '<button type="submit" class="wpmud-btn is-ghost">' . GutenbergIcons::svg( 'plus', 17 ) . '<span>' . esc_html__( '添加', 'wp-multisite-dashboard' ) . '</span></button>';
 		$html .= '</form><ul class="wpmud-todo-list" data-wpmud-todo-list="1">';
 		if ( array() === $todos ) {
-			$html .= '<li class="wpmud-todo-empty">' . esc_html__( '暂无运维待办，可随时记录版本升级、证书续期或子站核查事项。', 'wp-multisite-dashboard' ) . '</li>';
+			$html .= '<li class="wpmud-todo-empty">' . esc_html__( '还没有运维待办，可随时记录版本升级、证书续期或子站核查事项。', 'wp-multisite-dashboard' ) . '</li>';
 		} else {
 			foreach ( array_slice( $todos, 0, 12 ) as $item ) {
 				$tid   = (string) ( $item['id'] ?? '' );
@@ -150,7 +150,7 @@ final class NetworkLegacyWidgets {
 		$recent = array_slice( $sites, 0, 5 );
 		$html   = '<div class="wpmud-card-body">';
 		if ( array() === $recent ) {
-			$html .= '<p class="wpmud-calm-empty">' . esc_html__( '暂无近期站点更新记录。', 'wp-multisite-dashboard' ) . '</p>';
+			$html .= '<p class="wpmud-calm-empty">' . esc_html__( '还没有近期站点更新记录。', 'wp-multisite-dashboard' ) . '</p>';
 		} else {
 			$html .= '<ul class="wpmud-activity-list">';
 			foreach ( $recent as $site ) {

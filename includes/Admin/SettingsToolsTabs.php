@@ -104,87 +104,28 @@ final class SettingsToolsTabs {
 	 * Tab 4: ARCH-STD-2026-12 v1.2 per-service governance panel (zero 3-tier presets, 4-state WP carrier loop).
 	 */
 	public static function render_services_tab( SuiteIntegration $suite, array $opts, bool $hide_wl = false ): void {
-		$items      = EcosystemServices::build_panel_services( $suite );
-		$allow_txt  = EcosystemServices::format_allowlist_text( $suite );
-		$offline    = EcosystemServices::is_offline_mode_forced();
-		$ajax_url   = function_exists( 'admin_url' ) ? (string) admin_url( 'admin-ajax.php' ) : 'admin-ajax.php';
-		$nonce      = function_exists( 'wp_create_nonce' ) ? (string) wp_create_nonce( SettingsPage::ECOSVC_NONCE ) : '';
-		$chev_svg   = class_exists( '\\Wenpai_Admin_Icons', false ) ? \Wenpai_Admin_Icons::svg( 'chevron-right' ) : '';
-		$lock_svg   = class_exists( '\\Wenpai_Admin_Icons', false ) ? \Wenpai_Admin_Icons::svg( 'shield-check' ) : '';
-		$dl_svg     = class_exists( '\\Wenpai_Admin_Icons', false ) ? \Wenpai_Admin_Icons::svg( 'download' ) : '';
-		$prefix     = 'wenpai-ecosvc-wpmud';
-		$json_allow = wp_json_encode( array( 'filename' => 'wenpai-allowlist-wp-multisite-dashboard.txt', 'text' => $allow_txt ) );
-
-		$dl_btn     = '<button type="button" class="btn btn-secondary btn-sm" data-wenpai-ecosvc-allowlist data-filename="wenpai-allowlist-wp-multisite-dashboard.txt">' . $dl_svg . esc_html__( '导出白名单', 'wp-multisite-dashboard' ) . '</button>';
+		unset( $opts, $hide_wl );
+		$items     = EcosystemServices::build_panel_services( $suite );
+		$allow_txt = EcosystemServices::format_allowlist_text( $suite );
+		$offline   = EcosystemServices::is_offline_mode_forced();
+		$nonce     = function_exists( 'wp_create_nonce' ) ? (string) wp_create_nonce( SettingsPage::ECOSVC_NONCE ) : '';
 
 		echo '<div class="wenpai-stack wenpai-measure-wide">';
-		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
-			\Wenpai_Admin_UI::card_open( array(
-				'title' => __( '生态服务', 'wp-multisite-dashboard' ), 'sub' => __( '按需逐项管理外部连接。插件承载的服务须先启用对应插件并完成配置后才可开启，停用时保留本地配置。', 'wp-multisite-dashboard' ),
-				'tile' => false, 'class' => 'wenpai-ecosvc',
-				'head_actions_html' => ( $offline ? SettingsTabs::pill_badge( __( '已启用全局离线锁定', 'wp-multisite-dashboard' ), 'mute' ) . ' ' : '' ) . $dl_btn,
-				'attrs' => array( 'data-wenpai-ecosvc' => '1', 'data-ajax' => $ajax_url, 'data-nonce' => $nonce, 'data-toggle-action' => 'wpmud_ecosvc_toggle' ),
+		if ( class_exists( '\\Wenpai_Admin_UI', false ) && method_exists( '\\Wenpai_Admin_UI', 'ecosystem_services_panel' ) ) {
+			\Wenpai_Admin_UI::ecosystem_services_panel( array(
+				'plugin_slug'    => SuiteIntegration::SLUG,
+				'services'       => $items,
+				'allowlist_txt'  => $allow_txt,
+				'offline_locked' => $offline,
+				'nonce'          => $nonce,
+				'toggle_action'  => 'wpmud_ecosvc_toggle',
+				'strings'        => array(
+					'title'      => __( '生态服务', 'wp-multisite-dashboard' ),
+					'sub'        => __( '按需逐项管理外部连接。插件承载的服务须先启用对应插件并完成配置后才可开启，停用时保留本地配置。', 'wp-multisite-dashboard' ),
+					'export_btn' => __( '导出白名单', 'wp-multisite-dashboard' ),
+				),
 			) );
 		}
-		echo '<div class="wenpai-ecosvc-status" role="status" aria-live="polite" hidden></div>';
-		echo '<div class="wenpai-table-wrap"><table class="tbl wenpai-ecosvc-tbl"><thead><tr>';
-		echo '<th scope="col">' . esc_html__( '生态服务', 'wp-multisite-dashboard' ) . '</th><th scope="col">' . esc_html__( '服务类型', 'wp-multisite-dashboard' ) . '</th><th scope="col">' . esc_html__( '禁用影响', 'wp-multisite-dashboard' ) . '</th><th scope="col" class="num">' . esc_html__( '状态与操作', 'wp-multisite-dashboard' ) . '</th>';
-		echo '</tr></thead><tbody>';
-
-		foreach ( $items as $it ) {
-			$sid     = (string) $it['id'];
-			$detail  = $prefix . '-detail-' . $sid;
-			$state   = (string) ( $it['carrier_state'] ?? 'core' );
-			$badge   = 0 === (int) $it['tier'] ? __( '核心必选', 'wp-multisite-dashboard' ) : __( '插件联动', 'wp-multisite-dashboard' );
-			$ico_k   = (string) ( $it['icon'] ?? 'plug' );
-			$ico_sv  = class_exists( '\\Wenpai_Admin_Icons', false ) && \Wenpai_Admin_Icons::has( $ico_k ) ? \Wenpai_Admin_Icons::svg( $ico_k ) : '';
-			echo '<tr data-wenpai-ecosvc-id="' . esc_attr( $sid ) . '">';
-			echo '<td><button type="button" class="wenpai-ecosvc-rowbtn" data-wenpai-ecosvc-toggle="' . esc_attr( $sid ) . '" aria-expanded="false" aria-controls="' . esc_attr( $detail ) . '"><span class="wpmud-svc-ico" aria-hidden="true">' . $ico_sv . '</span><span class="t">' . esc_html( (string) $it['label'] ) . '</span></button></td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<td><span class="meta">' . esc_html( $badge ) . '</span></td>';
-			echo '<td class="wenpai-ecosvc-impact">' . esc_html( (string) $it['disable_impact'] ) . '</td>';
-			echo '<td class="num"><div class="wenpai-ecosvc-ctl">';
-			if ( 'missing' === $state ) {
-				echo SettingsTabs::pill_badge( __( '未安装', 'wp-multisite-dashboard' ), 'mute' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				if ( ! $hide_wl && '' !== (string) $it['carrier_url'] ) {
-					echo WeixiaoduoAuthSection::external_link_html( (string) $it['carrier_url'], __( '安装', 'wp-multisite-dashboard' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				}
-			} elseif ( 'installed' === $state ) {
-				echo SettingsTabs::pill_badge( __( '已安装', 'wp-multisite-dashboard' ), 'warn' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				echo self::activate_companion_form_html( (string) $it['carrier_slug'], 'services', __( '立即启用', 'wp-multisite-dashboard' ), 'wpmud_activate_companion', SettingsPage::ACTIVATE_NONCE, 'ghost' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			} elseif ( 'unconfigured' === $state ) {
-				echo SettingsTabs::pill_badge( __( '待配置', 'wp-multisite-dashboard' ), 'mute' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				if ( '' !== (string) $it['settings_url'] ) {
-					echo '<a class="btn btn-secondary btn-sm" href="' . esc_url( (string) $it['settings_url'] ) . '">' . esc_html__( '打开设置', 'wp-multisite-dashboard' ) . '</a>';
-				}
-			} elseif ( ! empty( $it['locked'] ) ) {
-				echo '<span class="meta">' . esc_html__( '核心锁定', 'wp-multisite-dashboard' ) . '</span>';
-			} else {
-				echo '<span class="wenpai-switch"><input type="checkbox" role="switch" id="' . esc_attr( $prefix . '-sw-' . $sid ) . '" class="wenpai-switch__input" data-wenpai-ecosvc-switch="' . esc_attr( $sid ) . '" data-wenpai-human-write="1" aria-label="' . esc_attr( (string) $it['label'] ) . '"' . checked( ! empty( $it['enabled'] ), true, false ) . ' /><span class="wenpai-switch__track" aria-hidden="true"></span></span>';
-			}
-			echo '<button type="button" class="wenpai-ecosvc-chev" data-wenpai-ecosvc-toggle="' . esc_attr( $sid ) . '" aria-expanded="false" aria-controls="' . esc_attr( $detail ) . '" aria-label="' . esc_attr( sprintf( __( '展开「%s」详情', 'wp-multisite-dashboard' ), (string) $it['label'] ) ) . '">' . $chev_svg . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '</div></td></tr>';
-			echo '<tr class="wenpai-ecosvc-detail" id="' . esc_attr( $detail ) . '" data-wenpai-ecosvc-detail="' . esc_attr( $sid ) . '" hidden><td colspan="4"><div class="wenpai-ecosvc-detail__inner"><dl class="wenpai-ecosvc-meta">';
-			$domain_html = '';
-			foreach ( (array) ( $it['domains'] ?? array() ) as $host ) {
-				$domain_html .= '<code class="wenpai-ecosvc-code">' . esc_html( (string) $host ) . '</code> ';
-			}
-			echo '<div class="wenpai-ecosvc-meta__row"><dt>' . esc_html__( '通信域名', 'wp-multisite-dashboard' ) . '</dt><dd>' . ( '' !== trim( $domain_html ) ? trim( $domain_html ) : '—' ) . '</dd></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<div class="wenpai-ecosvc-meta__row"><dt>' . esc_html__( '外发数据边界', 'wp-multisite-dashboard' ) . '</dt><dd>' . esc_html( (string) $it['data_boundary'] ) . '</dd></div>';
-			if ( '' !== (string) $it['lock_reason'] ) {
-				echo '<div class="wenpai-ecosvc-meta__row"><dt>' . esc_html__( '依赖与保护说明', 'wp-multisite-dashboard' ) . '</dt><dd>' . esc_html( (string) $it['lock_reason'] ) . '</dd></div>';
-			}
-			echo '</dl></div></td></tr>';
-		}
-
-		echo '</tbody></table></div>';
-		if ( '' !== $allow_txt && class_exists( '\\Wenpai_Admin_UI', false ) ) {
-			echo '<div class="wenpai-ecosvc-allowlist-bar"><span class="meta">' . esc_html__( '已启用服务的出站白名单可复制或导出给防火墙放行。', 'wp-multisite-dashboard' ) . '</span>';
-			echo \Wenpai_Admin_UI::copy_button_html( array( 'text' => $allow_txt, 'label' => __( '复制白名单', 'wp-multisite-dashboard' ), 'variant' => 'ghost', 'class' => 'btn-sm' ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		}
-		if ( is_string( $json_allow ) ) {
-			echo '<script type="application/json" data-wenpai-ecosvc-allowlist-json>' . str_replace( '</', '<\/', $json_allow ) . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		}
-		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) { \Wenpai_Admin_UI::card_close(); }
 		echo '</div>';
 	}
 
@@ -203,7 +144,7 @@ final class SettingsToolsTabs {
 		echo '<div class="wenpai-stack wenpai-measure-wide">';
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			$commercial  = ! $hide_wl && ! empty( $brand['commercial'] );
-			$suite_title = $hide_wl ? __( '多站点套件', 'wp-multisite-dashboard' ) : ( $commercial ? __( '薇晓朵站群套件', 'wp-multisite-dashboard' ) : __( '文派多站点套件', 'wp-multisite-dashboard' ) );
+			$suite_title = $hide_wl ? __( '多站点套件', 'wp-multisite-dashboard' ) : ( $commercial ? __( '薇晓朵站群套件', 'wp-multisite-dashboard' ) : __( '文派多站点套件', 'wp-multisite-dashboard' ) ); // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology
 			\Wenpai_Admin_UI::card_open( array( 'title' => $suite_title, 'sub' => __( '与多站点核心、域名绑定、蓝图、跨站同步及多站点电商模块自动协同。', 'wp-multisite-dashboard' ), 'tile' => false ) );
 			self::render_plugin_group_rows( $suite_list, $hide_wl, $commercial );
 			\Wenpai_Admin_UI::card_close();
@@ -231,9 +172,6 @@ final class SettingsToolsTabs {
 					self::render_plugin_group_rows( $eco_list, false, false );
 					\Wenpai_Admin_UI::card_close();
 				}
-				if ( method_exists( '\\Wenpai_Admin_UI', 'partner_plugins_html' ) ) {
-					echo \Wenpai_Admin_UI::partner_plugins_html( array( 'current_slug' => SuiteIntegration::SLUG, 'title' => __( '配套运维通知服务', 'wp-multisite-dashboard' ), 'sub' => __( '按需接入事务邮件服务，保障全网告警与开站通知稳定送达。', 'wp-multisite-dashboard' ), 'only' => array( 'feimail-smtp' ), 'whitelabel' => false, 'synergies' => array( 'feimail-smtp' => __( '承接多站点新站开通、管理员通知与异常告警事务发信。', 'wp-multisite-dashboard' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				}
 			}
 		}
 		echo '</div>';
@@ -255,7 +193,7 @@ final class SettingsToolsTabs {
 				$ctl  = '' !== $murl ? '<a class="btn btn-ghost btn-sm" href="' . esc_url( $murl ) . '">' . esc_html__( '打开设置', 'wp-multisite-dashboard' ) . '</a>' : '';
 			} elseif ( 'installed' === $item['status'] ) {
 				$pill = array( 'text' => __( '已安装', 'wp-multisite-dashboard' ), 'state' => 'warn' );
-				$ctl  = self::activate_companion_form_html( $slug, 'plugins', __( '立即启用', 'wp-multisite-dashboard' ), 'wpmud_activate_companion', SettingsPage::ACTIVATE_NONCE, 'ghost' );
+				$ctl  = self::activate_companion_form_html( $slug, 'plugins', __( '启用插件', 'wp-multisite-dashboard' ), 'wpmud_activate_companion', SettingsPage::ACTIVATE_NONCE, 'ghost' );
 			} else {
 				$pill = array( 'text' => __( '未安装', 'wp-multisite-dashboard' ), 'state' => 'mute' );
 				$ctl  = $hide_wl ? '' : self::activate_companion_form_html( $slug, 'plugins', __( '安装', 'wp-multisite-dashboard' ), 'wpmud_install_companion', SettingsPage::INSTALL_NONCE );

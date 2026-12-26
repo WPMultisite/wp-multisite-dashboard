@@ -85,6 +85,7 @@ final class SuiteMenuCollector {
 		add_action( 'network_admin_menu', array( __CLASS__, 'collect_suite_submenus' ), 999 );
 		add_action( 'admin_init', array( __CLASS__, 'maybe_redirect_legacy_network_url' ), 1 );
 		add_action( 'admin_page_access_denied', array( __CLASS__, 'maybe_redirect_legacy_network_url' ), 1 );
+		add_action( 'wp_admin_page_not_found', array( __CLASS__, 'maybe_redirect_legacy_network_url' ), 1 );
 	}
 
 	/**
@@ -369,7 +370,7 @@ final class SuiteMenuCollector {
 		if ( '' !== $comm ) { return $comm; }
 		$map = array( SettingsPage::PAGE_SLUG => __( '仪表盘设置', 'wp-multisite-dashboard' ), 'wpmultisite-core' => __( '核心', 'wp-multisite-dashboard' ), 'domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'wp-domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'domains' => __( '域名', 'wp-multisite-dashboard' ), 'wpmu-domain-mapping' => __( '域名', 'wp-multisite-dashboard' ), 'dm_domains_admin' => __( '域名', 'wp-multisite-dashboard' ), 'wpmultisite-provision' => __( '蓝图', 'wp-multisite-dashboard' ), 'wpmultisite-sync' => __( '同步', 'wp-multisite-dashboard' ), 'wpmultisite-commerce' => __( '电商', 'wp-multisite-dashboard' ) );
 		if ( isset( $map[ $slug ] ) ) { return $map[ $slug ]; }
-		$clean = trim( (string) preg_replace( '/^(?:文派多站点|多站点|薇晓朵站群|站群)/u', '', trim( $raw_label ) ) );
+		$clean = trim( (string) preg_replace( '/^(?:文派多站点|多站点|薇晓朵站群|站群)/u', '', trim( $raw_label ) ) ); // wenpai-lint-disable-line copy-hard-bans -- prefix stripping regex, not UI copy
 		return '' !== $clean ? $clean : ( '' !== trim( $raw_label ) ? trim( $raw_label ) : $slug );
 	}
 

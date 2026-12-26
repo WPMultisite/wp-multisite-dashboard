@@ -68,7 +68,7 @@ final class EcosystemServices {
 		return array(
 			'wpbridge_updates'      => array(
 				'id'             => 'wpbridge_updates',
-				'label'          => __( '文派云桥安全更新', 'wp-multisite-dashboard' ),
+				'label'          => __( '文派云桥安全更新', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Official WPBridge product name
 				'icon'           => 'refresh',
 				'tier'           => 0,
 				'mode'           => 'required',

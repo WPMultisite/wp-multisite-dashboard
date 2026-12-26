@@ -8,21 +8,21 @@
 body.wpmud-chrome-active,
 body.wpmud-skin-active:not(.wpmud-skin-bypass) {
 	--wpmud-accent: var(--wp-admin-theme-color, var(--wenpai-accent));
-	--wpmud-bg: #f5f6f8;
-	--wpmud-surface: #ffffff;
-	--wpmud-surface-soft: #f8f9fb;
-	--wpmud-chrome-bg: #1d2327;
-	--wpmud-chrome-ink: #e5e8ec;
-	--wpmud-chrome-muted: #9da4ae;
-	--wpmud-chrome-white: #ffffff;
-	--wpmud-chrome-pill-bg: rgba(255, 255, 255, 0.08);
-	--wpmud-chrome-pill-line: rgba(255, 255, 255, 0.16);
-	--wpmud-ink: #16181f;
-	--wpmud-ink-2: #4b5263;
-	--wpmud-ink-3: #777f90;
-	--wpmud-line: rgba(15, 23, 42, 0.075);
-	--wpmud-line-strong: rgba(15, 23, 42, 0.13);
-	--wpmud-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.042), 0 6px 20px rgba(15, 23, 42, 0.022), 0 0 0 1px rgba(15, 23, 42, 0.068);
+	--wpmud-bg: var(--wenpai-bg);
+	--wpmud-surface: var(--wenpai-card);
+	--wpmud-surface-soft: var(--wenpai-surface-soft);
+	--wpmud-chrome-bg: var(--wenpai-ink);
+	--wpmud-chrome-ink: var(--wenpai-line-soft);
+	--wpmud-chrome-muted: var(--wenpai-ink-4);
+	--wpmud-chrome-white: var(--wenpai-on-accent);
+	--wpmud-chrome-pill-bg: color-mix(in srgb, var(--wenpai-on-accent) 8%, transparent);
+	--wpmud-chrome-pill-line: color-mix(in srgb, var(--wenpai-on-accent) 16%, transparent);
+	--wpmud-ink: var(--wenpai-ink);
+	--wpmud-ink-2: var(--wenpai-ink-2);
+	--wpmud-ink-3: var(--wenpai-ink-3);
+	--wpmud-line: var(--wenpai-line);
+	--wpmud-line-strong: var(--wenpai-line-strong);
+	--wpmud-card-shadow: var(--wenpai-shadow), 0 0 0 1px var(--wenpai-line-card);
 	--wpmud-bar-h: 46px;
 	--wpmud-row-h: 46px;
 	--wpmud-radius-sm: 5px;

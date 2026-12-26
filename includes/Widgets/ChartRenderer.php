@@ -42,7 +42,7 @@ final class ChartRenderer {
 	): string {
 		$count = count( $values );
 		if ( $count < 2 ) {
-			return '<div class="wpmud-empty-chart">' . esc_html__( '暂无足够的趋势采样数据，快照刷新后将自动绘制。', 'wp-multisite-dashboard' ) . '</div>';
+			return '<div class="wpmud-empty-chart">' . esc_html__( '还没有足够的趋势采样数据，快照刷新后将自动绘制。', 'wp-multisite-dashboard' ) . '</div>';
 		}
 
 		$w       = 560.0;
@@ -138,7 +138,7 @@ final class ChartRenderer {
 	public static function render_pulse_strip( array $sites ): string {
 		$slice = array_slice( $sites, 0, 24 );
 		if ( array() === $slice ) {
-			return '<div class="wpmud-pulse-empty">' . esc_html__( '暂无站点脉搏样本', 'wp-multisite-dashboard' ) . '</div>';
+			return '<div class="wpmud-pulse-empty">' . esc_html__( '还没有站点脉搏样本', 'wp-multisite-dashboard' ) . '</div>';
 		}
 
 		$html = '<div class="wpmud-pulse-strip" role="list" aria-label="' . esc_attr__( '站点运行状态', 'wp-multisite-dashboard' ) . '">';
