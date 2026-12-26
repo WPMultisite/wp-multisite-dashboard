@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T14:50:28+08:00\n"
+"POT-Creation-Date: 2026-12-26T15:31:00+08:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-multisite-dashboard\n"
@@ -64,7 +64,7 @@ msgid "待办操作失败，请稍后重试。"
 msgstr ""
 
 #: includes/Admin/AdminSkin.php:176
-#: includes/Widgets/NetworkViewModeAndCards.php:267
+#: includes/Widgets/NetworkViewModeAndCards.php:273
 msgid "进入后台"
 msgstr ""
 
@@ -260,7 +260,7 @@ msgid "打开外观设置"
 msgstr ""
 
 #: includes/Admin/RoleIsolation.php:146
-#: includes/Widgets/NetworkViewModeAndCards.php:266
+#: includes/Widgets/NetworkViewModeAndCards.php:272
 msgid "侧栏速览"
 msgstr ""
 
@@ -1095,7 +1095,7 @@ msgid "站群管理"
 msgstr ""
 
 #: includes/Admin/WeixiaoduoAuthSection.php:58
-#: includes/Widgets/NetworkViewModeAndCards.php:77
+#: includes/Widgets/NetworkViewModeAndCards.php:83
 msgid "薇晓朵站群版本"
 msgstr ""
 
@@ -1225,6 +1225,7 @@ msgstr ""
 
 #: includes/Ecosystem/BrandTerminology.php:69
 #: includes/Ecosystem/BrandTerminology.php:73
+#: includes/Widgets/NetworkViewModeAndCards.php:77
 #: includes/Widgets/WidgetCatalog.php:62
 #: includes/Widgets/WidgetCatalog.php:73
 #: includes/Widgets/WidgetCatalog.php:84
@@ -1721,6 +1722,7 @@ msgid "已统计站点数"
 msgstr ""
 
 #: includes/Widgets/NetworkViewModeAndCards.php:37
+#: includes/Widgets/NetworkViewModeAndCards.php:89
 msgid "自由排版"
 msgstr ""
 
@@ -1730,27 +1732,15 @@ msgid "标准版"
 msgstr ""
 
 #: includes/Widgets/NetworkViewModeAndCards.php:68
-msgid "推荐视图预设"
-msgstr ""
-
-#: includes/Widgets/NetworkViewModeAndCards.php:68
-msgid "文派多站点预设"
+msgid "视图模式"
 msgstr ""
 
 #: includes/Widgets/NetworkViewModeAndCards.php:83
-msgid "连接薇晓朵账号解锁商业视图"
+msgid "连接解锁"
 msgstr ""
 
-#: includes/Widgets/NetworkViewModeAndCards.php:89
-msgid "自由排版模式"
-msgstr ""
-
-#: includes/Widgets/NetworkViewModeAndCards.php:89
-msgid "当前"
-msgstr ""
-
-#: includes/Widgets/NetworkViewModeAndCards.php:90
-msgid "直接拖拽任意挂件即可自定义；点选上方预设可恢复推荐排布。"
+#: includes/Widgets/NetworkViewModeAndCards.php:91
+msgid "自定义挂件"
 msgstr ""
 
 #: includes/Widgets/NetworkViewModeAndCards.php:135
@@ -1801,16 +1791,16 @@ msgstr ""
 msgid "暂无可显示的站点。"
 msgstr ""
 
-#: includes/Widgets/NetworkViewModeAndCards.php:268
+#: includes/Widgets/NetworkViewModeAndCards.php:274
 msgid "星标站点"
 msgstr ""
 
-#: includes/Widgets/NetworkViewModeAndCards.php:273
+#: includes/Widgets/NetworkViewModeAndCards.php:279
 #, php-format
 msgid "已显示 %d 个高频站点 · 悬停可速览或进后台"
 msgstr ""
 
-#: includes/Widgets/NetworkViewModeAndCards.php:274
+#: includes/Widgets/NetworkViewModeAndCards.php:280
 msgid "管理全部站点"
 msgstr ""
 
@@ -1867,16 +1857,16 @@ msgstr ""
 msgid "共安装 %d 款插件"
 msgstr ""
 
-#: includes/Widgets/NetworkWidgets.php:314
+#: includes/Widgets/NetworkWidgets.php:315
 #, php-format
 msgid "公开可用 %d / 共 %d 个站点 · 点击刻度快速检视"
 msgstr ""
 
-#: includes/Widgets/NetworkWidgets.php:315
+#: includes/Widgets/NetworkWidgets.php:316
 msgid "个可用站点"
 msgstr ""
 
-#: includes/Widgets/NetworkWidgets.php:316
+#: includes/Widgets/NetworkWidgets.php:317
 msgid "站点健康脉搏"
 msgstr ""
 

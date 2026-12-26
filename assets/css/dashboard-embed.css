@@ -2004,14 +2004,14 @@
 	position: absolute;
 	right: 0;
 	top: calc(100% + 6px);
-	width: 268px;
+	width: 212px;
 	max-height: calc(100vh - 120px);
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	background: var(--wpmud-surface);
-	border-radius: var(--wpmud-radius-lg);
-	box-shadow: var(--wpmud-panel-shadow);
-	padding: var(--wenpai-space-2);
+	border: 1px solid var(--wpmud-line);
+	border-radius: var(--wpmud-radius-md);
+	padding: var(--wenpai-space-1-5);
 	z-index: 90;
 	display: flex;
 	flex-direction: column;
@@ -2040,14 +2040,39 @@
 	text-align: left;
 	border: 0;
 	background: transparent;
-	border-radius: var(--wpmud-radius-md);
+	border-radius: var(--wpmud-radius-sm);
 	padding: var(--wenpai-space-2) var(--wenpai-space-2-5);
 	display: flex;
-	flex-direction: column;
-	gap: var(--wenpai-space-0-5);
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wenpai-space-2);
 	cursor: pointer;
 	color: var(--wpmud-ink);
-	transition: background 0.14s ease;
+	transition: background 0.12s ease;
+}
+
+.wpmud-view-link-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wenpai-space-2);
+	padding: var(--wenpai-space-2) var(--wenpai-space-2-5);
+	border-radius: var(--wpmud-radius-sm);
+	font-size: 13px;
+	line-height: 1.35;
+	color: var(--wpmud-ink-2);
+	text-decoration: none;
+	transition: background 0.12s ease, color 0.12s ease;
+}
+
+.wpmud-view-link-row:hover {
+	background: var(--wpmud-surface-soft);
+	color: var(--wpmud-accent);
+}
+
+.wpmud-view-link-hint {
+	font-size: 12px;
+	color: var(--wpmud-ink-3);
 }
 
 button.wpmud-view-item:hover {
@@ -2347,7 +2372,8 @@ button.wpmud-view-item:hover {
 }
 
 .wpmud-lp-img,
-.wpmud-lp-mono {
+.wpmud-lp-mono,
+.wpmud-lp-fallback {
 	width: 34px;
 	height: 34px;
 	border-radius: var(--wpmud-radius-md);
@@ -2357,6 +2383,19 @@ button.wpmud-view-item:hover {
 	font-size: 14px;
 	line-height: 1;
 	object-fit: cover;
+}
+
+.wpmud-lp-img {
+	border: 1px solid var(--wpmud-line-soft);
+	background: var(--wpmud-surface);
+	box-sizing: border-box;
+}
+
+.wpmud-lp-fallback {
+	background: var(--wpmud-surface);
+	border: 1px solid var(--wpmud-line);
+	color: var(--wpmud-ink-3);
+	box-sizing: border-box;
 }
 
 .wpmud-lp-mono.is-t1 { background: var(--wpmud-mono-1-bg); color: var(--wpmud-mono-1-fg); }

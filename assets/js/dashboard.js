@@ -376,14 +376,20 @@
 		var item = e.target.closest('[data-wpmud-apply-preset]');
 		if (!item) return;
 		var presetId = item.getAttribute('data-wpmud-apply-preset');
-		if (!presetId || !window.wpmudData || !window.wpmudData.restBase) return;
+		var dashCfg = window.wpmudDashboardConfig || {};
+		var restBase = dashCfg.restUrl || '';
+		if (!presetId || !restBase) return;
 		item.disabled = true;
-		fetch(window.wpmudData.restBase.replace(/\/$/, '') + '/settings/preset', {
+		closeMenu();
+		if (labelEl && item.dataset && item.dataset.wpmudPresetLabel) {
+			labelEl.textContent = item.dataset.wpmudPresetLabel;
+		}
+		fetch(restBase.replace(/\/$/, '') + '/settings/preset', {
 			method: 'POST',
 			credentials: 'same-origin',
 			headers: {
 				'Content-Type': 'application/json',
-				'X-WP-Nonce': window.wpmudData.nonce || ''
+				'X-WP-Nonce': dashCfg.nonce || ''
 			},
 			body: JSON.stringify({ preset_id: presetId })
 		})
@@ -393,9 +399,13 @@
 					window.location.reload();
 				} else {
 					item.disabled = false;
+					if (window.wenpaiToast) { window.wenpaiToast((data && data.message) || '切换视图失败，请稍后重试。', 'bad'); }
 				}
 			})
-			.catch(function () { item.disabled = false; });
+			.catch(function () {
+				item.disabled = false;
+				if (window.wenpaiToast) { window.wenpaiToast('切换视图失败，请稍后重试。', 'bad'); }
+			});
 	});
 
 	// Detect native WP metabox drag-drop -> switch header indicator to Free Layout immediately
