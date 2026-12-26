@@ -73,7 +73,7 @@ final class AdminSkin {
 		if ( ! $this->is_chrome_active() ) {
 			return $classes;
 		}
-		return trim( $classes . ' wpmud-chrome-active' );
+		return trim( $classes . ' wenpai-native wpmud-chrome-active' );
 	}
 
 	/**
