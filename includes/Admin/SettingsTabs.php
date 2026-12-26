@@ -118,7 +118,7 @@ final class SettingsTabs {
 			);
 			return;
 		}
-		echo '<div class="card-foot"><button type="submit" class="btn btn-primary">' . esc_html( $text ) . '</button></div>';
+		echo '<div class="wpmud-foot-fallback"><button type="submit" class="btn btn-primary">' . esc_html( $text ) . '</button></div>';
 	}
 
 	private function open_form( string $tab ): void {

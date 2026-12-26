@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T00:39:48+08:00\n"
+"POT-Creation-Date: 2026-12-27T01:19:50+08:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-multisite-dashboard\n"
@@ -39,45 +39,45 @@ msgstr ""
 msgid "https://wpcy.com"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:176
+#: includes/Admin/AdminSkin.php:181
 msgid "正在加载站点信息..."
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:177
+#: includes/Admin/AdminSkin.php:182
 msgid "加载失败，请稍后重试。"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:178
+#: includes/Admin/AdminSkin.php:183
 msgid "正在刷新快照..."
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:179
+#: includes/Admin/AdminSkin.php:184
 msgid "快照已更新"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:180
+#: includes/Admin/AdminSkin.php:185
 msgid "快照刷新失败，请稍后重试。"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:181
+#: includes/Admin/AdminSkin.php:186
 msgid "待办操作失败，请稍后重试。"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:182
+#: includes/Admin/AdminSkin.php:187
 #: includes/Widgets/NetworkViewModeAndCards.php:273
 msgid "进入后台"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:183
+#: includes/Admin/AdminSkin.php:188
 #: includes/Widgets/SubsiteWidgets.php:178
 msgid "访问前台"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:184
+#: includes/Admin/AdminSkin.php:189
 msgid "站点设置"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:185
+#: includes/Admin/AdminSkin.php:190
 #: includes/Admin/SiteSwitcher.php:133
 #: includes/Admin/WeixiaoduoAuthSection.php:138
 #: includes/Widgets/NetworkExtraWidgets.php:133
@@ -85,89 +85,89 @@ msgstr ""
 msgid "（在新标签页打开）"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:186
+#: includes/Admin/AdminSkin.php:191
 msgid "同步截图"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:187
+#: includes/Admin/AdminSkin.php:192
 msgid "暂未接入实景快照"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:188
+#: includes/Admin/AdminSkin.php:193
 msgid "连接工作空间后自动同步首屏快照"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:189
+#: includes/Admin/AdminSkin.php:194
 msgid "站点信息"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:190
+#: includes/Admin/AdminSkin.php:195
 #: includes/Widgets/ChartRenderer.php:262
 #: includes/Widgets/ChartRenderer.php:263
 msgid "正常运行"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:191
+#: includes/Admin/AdminSkin.php:196
 msgid "站点编号"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:192
+#: includes/Admin/AdminSkin.php:197
 msgid "当前主题"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:193
+#: includes/Admin/AdminSkin.php:198
 msgid "内容数量"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:194
+#: includes/Admin/AdminSkin.php:199
 msgid "篇文章"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:195
+#: includes/Admin/AdminSkin.php:200
 msgid "个页面"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:196
+#: includes/Admin/AdminSkin.php:201
 msgid "已启用插件"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:197
+#: includes/Admin/AdminSkin.php:202
 msgid "款"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:198
+#: includes/Admin/AdminSkin.php:203
 msgid "搜索引擎收录"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:199
+#: includes/Admin/AdminSkin.php:204
 msgid "允许收录"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:200
+#: includes/Admin/AdminSkin.php:205
 msgid "禁止收录"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:201
+#: includes/Admin/AdminSkin.php:206
 msgid "站点语言"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:202
+#: includes/Admin/AdminSkin.php:207
 msgid "创建时间"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:203
+#: includes/Admin/AdminSkin.php:208
 msgid "最近更新"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:204
+#: includes/Admin/AdminSkin.php:209
 msgid "站外巡检与 SEO / GEO"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:205
+#: includes/Admin/AdminSkin.php:210
 msgid "薇晓朵工作空间"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:206
+#: includes/Admin/AdminSkin.php:211
 #: includes/Admin/WeixiaoduoAuthSection.php:64
 #: includes/Ecosystem/AccountGate.php:51
 #: includes/Ecosystem/AccountGate.php:60
@@ -175,98 +175,98 @@ msgstr ""
 msgid "已连接"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:207
+#: includes/Admin/AdminSkin.php:212
 #: includes/Ecosystem/AccountGate.php:46
 #: includes/Ecosystem/AccountGate.php:126
 msgid "未连接"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:208
+#: includes/Admin/AdminSkin.php:213
 msgid "运行监测"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:209
+#: includes/Admin/AdminSkin.php:214
 msgid "24 小时可用率"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:210
+#: includes/Admin/AdminSkin.php:215
 msgid "连接后同步可用性"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:211
+#: includes/Admin/AdminSkin.php:216
 msgid "SEO 收录"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:212
+#: includes/Admin/AdminSkin.php:217
 msgid "搜索引擎收录状态"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:213
+#: includes/Admin/AdminSkin.php:218
 msgid "连接后查看收录数据"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:214
+#: includes/Admin/AdminSkin.php:219
 msgid "GEO 引用"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:215
+#: includes/Admin/AdminSkin.php:220
 msgid "AI 搜索引用表现"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:216
+#: includes/Admin/AdminSkin.php:221
 msgid "连接后查看 AI 引用"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:217
+#: includes/Admin/AdminSkin.php:222
 msgid "巡检记录"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:218
+#: includes/Admin/AdminSkin.php:223
 msgid "最近一次巡检快照"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:219
+#: includes/Admin/AdminSkin.php:224
 msgid "连接后保留健康记录"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:220
+#: includes/Admin/AdminSkin.php:225
 #: includes/Admin/WeixiaoduoAuthSection.php:47
 #: includes/Admin/WeixiaoduoAuthSection.php:83
 msgid "连接授权"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:221
+#: includes/Admin/AdminSkin.php:226
 msgid "查看完整报告"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:222
+#: includes/Admin/AdminSkin.php:227
 #: includes/Admin/WeixiaoduoAuthSection.php:51
 msgid "工作空间"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:223
+#: includes/Admin/AdminSkin.php:228
 msgid "切换视图失败，请稍后重试。"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:224
+#: includes/Admin/AdminSkin.php:229
 #: includes/Widgets/NetworkViewModeAndCards.php:37
 #: includes/Widgets/NetworkViewModeAndCards.php:89
 msgid "自由排版"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:247
+#: includes/Admin/AdminSkin.php:252
 msgid "现代后台外观"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:251
+#: includes/Admin/AdminSkin.php:256
 msgid "仅为我的账号停用现代外观，恢复默认 WordPress 后台界面"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:294
+#: includes/Admin/AdminSkin.php:299
 msgid "多站点仪表盘已升级至 2.0 现代工作台，原生外观当前保持关闭以兼容旧版习惯。"
 msgstr ""
 
-#: includes/Admin/AdminSkin.php:295
+#: includes/Admin/AdminSkin.php:300
 msgid "打开外观设置"
 msgstr ""
 
@@ -1350,7 +1350,7 @@ msgid "提供 WooCommerce 多店铺订单总账、商品分发与风险巡检。
 msgstr ""
 
 #: includes/Ecosystem/EcosystemServices.php:341
-msgid "提供全网公开站点黄页、分站导航、分类筛选与 O(1) 缓存站点目录组件。"
+msgid "提供全网公开站点导航、分类筛选与缓存加速展示组件。"
 msgstr ""
 
 #: includes/Ecosystem/EcosystemServices.php:354
@@ -1930,7 +1930,7 @@ msgid "草稿箱 %d 篇"
 msgstr ""
 
 #: includes/Widgets/SubsiteWidgets.php:230
-msgid "独立栏目与落地页"
+msgid "独立栏目与专题页"
 msgstr ""
 
 #: includes/Widgets/SubsiteWidgets.php:231

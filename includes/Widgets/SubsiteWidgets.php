@@ -227,7 +227,7 @@ final class SubsiteWidgets {
 			)
 			: array(
 				array( 'ico' => 'post', 'label' => __( '已发布文章', 'wp-multisite-dashboard' ), 'val' => (int) $m['published_posts'], 'meta' => sprintf( __( '草稿箱 %d 篇', 'wp-multisite-dashboard' ), (int) $m['draft_posts'] ) ),
-				array( 'ico' => 'pages', 'label' => __( '已发布页面', 'wp-multisite-dashboard' ), 'val' => (int) $m['published_pages'], 'meta' => __( '独立栏目与落地页', 'wp-multisite-dashboard' ) ),
+				array( 'ico' => 'pages', 'label' => __( '已发布页面', 'wp-multisite-dashboard' ), 'val' => (int) $m['published_pages'], 'meta' => __( '独立栏目与专题页', 'wp-multisite-dashboard' ) ),
 				array( 'ico' => 'comment', 'label' => __( '待审评论', 'wp-multisite-dashboard' ), 'val' => (int) $m['pending_comments'], 'meta' => __( '等待审核的访客评论', 'wp-multisite-dashboard' ) ),
 				array( 'ico' => 'drafts', 'label' => __( '草稿待完成', 'wp-multisite-dashboard' ), 'val' => (int) $m['draft_posts'], 'meta' => __( '尚未发布的草稿内容', 'wp-multisite-dashboard' ) ),
 			);

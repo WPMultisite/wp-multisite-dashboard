@@ -811,7 +811,7 @@ msgstr "网络管理员邮箱"
 
 #: includes/class-plugin-core.php:458
 msgid "Site Upload Quota"
-msgstr "站点上传配额"
+msgstr "站点上传空间限制"
 
 #: includes/class-plugin-core.php:466
 msgid "Default Language"
@@ -1023,7 +1023,7 @@ msgstr "优先级"
 
 #: includes/class-plugin-core.php:635
 msgid "Save"
-msgstr "保存"
+msgstr "保存设置"
 
 #: includes/class-plugin-core.php:637
 msgid "Delete"
