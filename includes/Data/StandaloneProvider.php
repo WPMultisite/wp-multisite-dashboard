@@ -195,7 +195,7 @@ final class StandaloneProvider implements DataProviderInterface {
 				'path'          => $path,
 				'site_url'      => $site_url,
 				'admin_url'     => '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '',
-				'site_icon_url' => '',
+				'site_icon_url' => function_exists( 'get_site_icon_url' ) ? (string) get_site_icon_url( 64, '', $blog_id ) : '',
 				'registered'    => (string) ( $site->registered ?? '' ),
 				'last_updated'  => (string) ( $site->last_updated ?? '' ),
 				'status'        => $st,

@@ -313,6 +313,7 @@ final class RestController {
 			if ( $uid > 0 ) {
 				delete_user_meta( $uid, 'meta-box-order_dashboard-network' );
 				delete_user_meta( $uid, 'closedpostboxes_dashboard-network' );
+				delete_user_meta( $uid, 'metaboxhidden_dashboard-network' );
 			}
 		}
 		return array(

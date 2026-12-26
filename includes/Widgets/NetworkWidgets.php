@@ -282,7 +282,8 @@ final class NetworkWidgets {
 			$html   .= '<span class="wpmud-kpi-meta">' . esc_html( $it['meta'] ) . '</span>';
 			$html   .= GutenbergIcons::svg( $it['icon'], 76, 'wpmud-kpi-watermark' ) . '</div>';
 		}
-		return $html . '</div>' . NetworkLegacyWidgets::render_kpi_envbar( $env ) . '</section>';
+		$is_ops_open = 'ops' === $this->registry->get_active_preset_id();
+		return $html . '</div>' . NetworkLegacyWidgets::render_kpi_envbar( $env, $is_ops_open ) . '</section>';
 	}
 
 	private function render_activity_chart_body( array $kpi, array $sites ): string {

@@ -65,8 +65,7 @@ final class NetworkViewModeAndCards {
 		$html .= '</button>';
 
 		$html .= '<div class="wpmud-view-popover" role="menu" data-wpmud-view-menu="1" hidden>';
-		$grp_lbl = $is_whitelabel ? __( '推荐视图预设', 'wp-multisite-dashboard' ) : __( '文派多站点预设', 'wp-multisite-dashboard' );
-		$html .= '<div class="wpmud-view-group-title">' . esc_html( $grp_lbl ) . '</div>';
+		$html .= '<div class="wpmud-view-group-title">' . esc_html__( '视图模式', 'wp-multisite-dashboard' ) . '</div>';
 		foreach ( $wenpai_group as $pid => $p ) {
 			$is_cur = ! $is_free_mode && $pid === $active_id;
 			$html  .= self::render_preset_menu_item( (string) $pid, $p, $is_cur );
@@ -74,21 +73,22 @@ final class NetworkViewModeAndCards {
 
 		if ( ! empty( $wxd_group ) ) {
 			$html .= '<div class="wpmud-view-divider"></div>';
-			$html .= '<div class="wpmud-view-group-title">' . esc_html__( '薇晓朵站群版本', 'wp-multisite-dashboard' ) . '</div>';
-			foreach ( $wxd_group as $pid => $p ) {
-				$is_cur = ! $is_free_mode && $pid === $active_id;
-				$html  .= self::render_preset_menu_item( (string) $pid, $p, $is_cur );
-			}
-			if ( $any_locked ) {
-				$html .= '<a class="wpmud-view-unlock-link" href="' . esc_url( $connect_url ) . '">' . esc_html__( '连接薇晓朵账号解锁商业视图', 'wp-multisite-dashboard' ) . ' &rsaquo;</a>';
+			if ( ! $any_locked ) {
+				$html .= '<div class="wpmud-view-group-title">' . esc_html__( '薇晓朵站群', 'wp-multisite-dashboard' ) . '</div>';
+				foreach ( $wxd_group as $pid => $p ) {
+					$is_cur = ! $is_free_mode && $pid === $active_id;
+					$html  .= self::render_preset_menu_item( (string) $pid, $p, $is_cur );
+				}
+			} else {
+				$html .= '<a class="wpmud-view-link-row" role="menuitem" href="' . esc_url( $connect_url ) . '"><span>' . esc_html__( '薇晓朵站群版本', 'wp-multisite-dashboard' ) . '</span><span class="wpmud-view-link-hint">' . esc_html__( '连接解锁', 'wp-multisite-dashboard' ) . ' &rsaquo;</span></a>';
 			}
 		}
 
 		$html .= '<div class="wpmud-view-divider"></div>';
-		$html .= '<div class="wpmud-view-free-note' . ( $is_free_mode ? ' is-active' : '' ) . '">';
-		$html .= '<span class="wpmud-view-item-name">' . esc_html__( '自由排版模式', 'wp-multisite-dashboard' ) . ( $is_free_mode ? ' · ' . esc_html__( '当前', 'wp-multisite-dashboard' ) : '' ) . '</span>';
-		$html .= '<span class="wpmud-view-item-desc">' . esc_html__( '直接拖拽任意挂件即可自定义；点选上方预设可恢复推荐排布。', 'wp-multisite-dashboard' ) . '</span>';
-		$html .= '</div>';
+		if ( $is_free_mode ) {
+			$html .= '<div class="wpmud-view-item is-active" role="menuitemradio" aria-checked="true"><span class="wpmud-view-item-name">' . esc_html__( '自由排版', 'wp-multisite-dashboard' ) . '</span><svg class="wpmud-view-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></div>';
+		}
+		$html .= '<a class="wpmud-view-link-row" role="menuitem" href="' . esc_url( $connect_url ) . '"><span>' . esc_html__( '自定义挂件', 'wp-multisite-dashboard' ) . '</span><span class="wpmud-view-link-hint">&rsaquo;</span></a>';
 
 		return $html . '</div></div>';
 	}
@@ -253,13 +253,19 @@ final class NetworkViewModeAndCards {
 			$tone     = $tones[ $idx % count( $tones ) ];
 			$initial  = self::extract_initial( $name );
 
+			if ( '' === $icon_url && $bid > 0 && function_exists( 'get_site_icon_url' ) ) {
+				$icon_url = (string) get_site_icon_url( 64, '', $bid );
+			}
 			$avatar = '' !== $icon_url
 				? '<img class="wpmud-lp-img" src="' . esc_url( $icon_url ) . '" width="34" height="34" alt="" />'
-				: '<span class="wpmud-lp-mono ' . esc_attr( $tone ) . '">' . esc_html( $initial ) . '</span>';
+				: '<span class="wpmud-lp-fallback" aria-hidden="true">' . GutenbergIcons::svg( 'globe', 18 ) . '</span>';
+			$badge  = 'is-ok' !== $dot_cls
+				? '<span class="wpmud-lp-dot ' . esc_attr( $dot_cls ) . '" aria-hidden="true"></span>'
+				: '';
 
 			$html .= '<div class="wpmud-lp-tile">';
 			$html .= '<a class="wpmud-lp-main" href="' . esc_url( $admin ) . '">';
-			$html .= '<span class="wpmud-lp-avatar">' . $avatar . '<span class="wpmud-lp-dot ' . esc_attr( $dot_cls ) . '" aria-hidden="true"></span></span>';
+			$html .= '<span class="wpmud-lp-avatar">' . $avatar . $badge . '</span>';
 			$html .= '<span class="wpmud-lp-text"><span class="wpmud-lp-name">' . esc_html( $name ) . '</span><span class="wpmud-lp-host">' . esc_html( $host ) . '</span></span>';
 			$html .= '</a>';
 			$html .= '<div class="wpmud-lp-actions">';
@@ -282,15 +288,13 @@ final class NetworkViewModeAndCards {
 	private static function render_preset_menu_item( string $pid, array $p, bool $is_cur ): string {
 		$unlocked = ! empty( $p['unlocked'] );
 		$name     = (string) ( $p['name'] ?? $pid );
-		$desc     = (string) ( $p['description'] ?? '' );
 		if ( ! $unlocked ) {
-			$lock_ico = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-			return '<div class="wpmud-view-item is-locked" role="menuitem" aria-disabled="true"><div class="wpmud-view-item-head"><span class="wpmud-view-item-name">' . esc_html( $name ) . '</span><span class="wpmud-view-lock">' . $lock_ico . '</span></div><span class="wpmud-view-item-desc">' . esc_html( $desc ) . '</span></div>';
+			return '';
 		}
 		$check = $is_cur
 			? '<svg class="wpmud-view-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>'
 			: '';
-		return '<button type="button" class="wpmud-view-item' . ( $is_cur ? ' is-active' : '' ) . '" role="menuitemradio" aria-checked="' . ( $is_cur ? 'true' : 'false' ) . '" data-wpmud-apply-preset="' . esc_attr( $pid ) . '"><div class="wpmud-view-item-head"><span class="wpmud-view-item-name">' . esc_html( $name ) . '</span>' . $check . '</div><span class="wpmud-view-item-desc">' . esc_html( $desc ) . '</span></button>';
+		return '<button type="button" class="wpmud-view-item' . ( $is_cur ? ' is-active' : '' ) . '" role="menuitemradio" aria-checked="' . ( $is_cur ? 'true' : 'false' ) . '" data-wpmud-apply-preset="' . esc_attr( $pid ) . '" data-wpmud-preset-label="' . esc_attr( $name ) . '"><span class="wpmud-view-item-name">' . esc_html( $name ) . '</span>' . $check . '</button>';
 	}
 
 	private static function resolve_display_host( int $blog_id, array $site ): string {

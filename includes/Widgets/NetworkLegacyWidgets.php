@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) && ! defined( 'WPMUD_UNIT_TEST' ) ) {
  */
 final class NetworkLegacyWidgets {
 
-	public static function render_kpi_envbar( array $env ): string {
+	public static function render_kpi_envbar( array $env, bool $default_open = false ): string {
 		$wp_ver    = isset( $env['wp_version'] ) ? (string) $env['wp_version'] : ( function_exists( 'get_bloginfo' ) ? (string) get_bloginfo( 'version' ) : '-' );
 		$php_ver   = (string) ( $env['php_version'] ?? PHP_VERSION );
 		$db_raw    = strtolower( trim( (string) ( $env['db_engine'] ?? 'sql' ) ) );
@@ -56,7 +56,7 @@ final class NetworkLegacyWidgets {
 			array( __( '上传上限', 'wp-multisite-dashboard' ), $max_lbl ),
 		);
 
-		$html  = '<details class="wpmud-kpi-envbar">';
+		$html  = '<details class="wpmud-kpi-envbar"' . ( $default_open ? ' open' : '' ) . '>';
 		$html .= '<summary class="wpmud-kpi-envbar-head"><span class="wpmud-kpi-env-items">';
 		$html .= GutenbergIcons::svg( 'cog', 16, 'wpmud-muted-ico' );
 		$html .= '<span class="wpmud-kpi-env-open-title">' . esc_html__( '运行环境', 'wp-multisite-dashboard' ) . '</span>';

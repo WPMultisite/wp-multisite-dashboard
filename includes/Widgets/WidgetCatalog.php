@@ -50,7 +50,7 @@ final class WidgetCatalog {
 				'name'            => __( '运维增强版', 'wp-multisite-dashboard' ),
 				'group_label'     => __( '文派多站点', 'wp-multisite-dashboard' ),
 				'description'     => __( '强化异常站点告警、运行环境、运维待办与生态服务诊断，面向多站点运维团队。', 'wp-multisite-dashboard' ),
-				'network_widgets' => array( 'kpi_strip', 'health_ring_anomalies', 'network_activity_chart', 'site_launchpad', 'network_todo', 'recent_jobs', 'ecosystem_status' ),
+				'network_widgets' => array( 'kpi_strip', 'health_ring_anomalies', 'recent_jobs', 'network_todo', 'ecosystem_status', 'recent_network_activity', 'site_launchpad' ),
 				'subsite_widgets' => array( 'store_kpi_strip', 'pending_queue', 'quick_shortcuts', 'hq_notice_support' ),
 				'unlocked'        => true,
 				'lock_reason'     => '',
