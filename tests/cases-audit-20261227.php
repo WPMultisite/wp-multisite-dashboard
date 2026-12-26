@@ -165,4 +165,6 @@ function wpmud_test_audit_20261227_regressions( callable $assert ): void {
 	$skin_obj = new \WPMU_Dashboard\Admin\AdminSkin( new \WPMU_Dashboard\Skin\BypassGuard(), new \WPMU_Dashboard\Ecosystem\AccountGate( new \WPMU_Dashboard\Ecosystem\SuiteIntegration() ) );
 	$chrome_cls = $skin_obj->filter_chrome_body_class( 'wp-admin' );
 	$assert( false !== strpos( $chrome_cls, 'wenpai-native' ) && false !== strpos( $chrome_cls, 'wpmud-chrome-active' ), 'Audit20261227: AdminSkin chrome body class includes wenpai-native for global --wenpai-* token inheritance' );
+	$skin_src = (string) file_get_contents( dirname( __DIR__ ) . '/includes/Admin/AdminSkin.php' );
+	$assert( false !== strpos( $skin_src, 'enqueue_kit_tokens' ) && false !== strpos( $skin_src, 'wenpai-tokens.css' ), 'Audit20261227: AdminSkin enqueues wenpai-tokens.css on native wp-admin chrome screens' );
 }
