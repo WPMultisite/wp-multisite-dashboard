@@ -1,65 +1,141 @@
 {
-  "schema_version": "1.0",
-  "slug": "wp-multisite-dashboard",
-  "name": "文派多站点仪表盘",
-  "site_bed": "wenpai-showcase-ms",
+  "name": "wp-multisite-dashboard",
+  "title": "文派多站点仪表盘使用与配置教程",
+  "plugin": "wp-multisite-dashboard",
+  "preset": "tutorial",
+  "scope": "network",
   "locale": "zh_CN",
   "sidebar": "expanded",
-  "viewport": {
-    "width": 1440,
-    "height": 900,
-    "device_scale_factor": 2
-  },
+  "wpAdminPath": "/wp-admin/network/index.php",
+  "readyWait": 900,
+  "setup": [
+    {
+      "waitFor": "[data-wpmud-scope=\"network\"]",
+      "timeout": 12000
+    }
+  ],
   "shots": [
     {
-      "id": "01-network-dashboard",
-      "title": "网络仪表盘总览",
-      "url": "/wp-admin/network/index.php",
-      "wait_for": "[data-wpmud-scope='network']",
-      "full_page": true
+      "name": "network-dashboard",
+      "title": "查看网络仪表盘总览与视图模式切换",
+      "caption": "进入网络管理仪表盘，可在一屏内掌握全网站点健康、关键指标与各多站点套件挂件，并随时切换视图模式。",
+      "do": [
+        {
+          "waitFor": "[data-wpmud-scope=\"network\"]",
+          "timeout": 10000
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": ".wpmud-view-switcher",
+          "label": "按需切换标准版、运维增强版或自由排版模式"
+        },
+        {
+          "n": 2,
+          "sel": ".wpmud-kpi-strip",
+          "label": "汇总全网站点数、待关注项、全网用户与网络插件"
+        }
+      ]
     },
     {
-      "id": "02-site-inspector",
-      "title": "站点侧栏速览抽屉",
-      "url": "/wp-admin/network/index.php",
-      "wait_for": "[data-wpmud-scope='network']",
-      "click": "[data-wpmud-inspect]",
-      "wait_after_ms": 500
+      "name": "site-inspector",
+      "title": "打开站点侧栏速览抽屉",
+      "caption": "在站点快捷启动台点击任意子站速览，即可在右侧抽屉检视基础信息、快捷操作与工作空间接入状态。",
+      "do": [
+        {
+          "click": "[data-wpmud-inspect]"
+        },
+        {
+          "waitFor": "#wpmud-site-inspector:not([hidden])",
+          "timeout": 8000
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "#wpmud-site-inspector",
+          "label": "检视子站预览占位图、基础信息与后台直达入口"
+        }
+      ]
     },
     {
-      "id": "03-site-switcher",
-      "title": "顶栏搜索式快速切站器",
-      "url": "/wp-admin/network/index.php",
-      "wait_for": "[data-wpmud-scope='network']",
-      "click": "[data-wpmud-open-switcher]",
-      "wait_after_ms": 500
+      "name": "subsite-workspace",
+      "title": "查看子站工作台精简仪表盘",
+      "caption": "子站管理员进入各自站点仪表盘时，呈现高频内容快捷入口、当前域名状态与总部通知。",
+      "do": [
+        {
+          "goto": "/wp-admin/index.php"
+        },
+        {
+          "waitFor": "[data-wpmud-scope=\"subsite\"]",
+          "timeout": 10000
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": "[data-wpmud-scope=\"subsite\"] .wpmud-kpi-strip",
+          "label": "查看当前子站内容与评论概况"
+        }
+      ]
     },
     {
-      "id": "04-network-sites",
-      "title": "站点管理与速览入口",
-      "url": "/wp-admin/network/sites.php",
-      "wait_for": ".wp-list-table"
+      "name": "settings-overview",
+      "title": "配置全局现代后台外观与白标能力",
+      "caption": "在主控概览页统一管理全后台顶栏与侧边栏外观、快捷切站器以及文派叶子白标联动。",
+      "do": [
+        {
+          "goto": "/wp-admin/network/admin.php?page=wpmud-settings&tab=overview"
+        },
+        {
+          "waitFor": ".wenpai-app",
+          "timeout": 10000
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": ".wenpai-app .card",
+          "label": "调整全局后台外观开关与站点切换器"
+        }
+      ]
     },
     {
-      "id": "05-subsite-workspace",
-      "title": "子站工作台视图",
-      "url": "/shop/wp-admin/index.php",
-      "wait_for": "[data-wpmud-scope='subsite']",
-      "full_page": true
-    },
-    {
-      "id": "06-settings-appearance",
-      "title": "外观与白标实时预览",
-      "url": "/wp-admin/network/settings.php?page=wpmud-settings&tab=appearance",
-      "wait_for": "[data-wpmud-mini-admin]",
-      "full_page": true
-    },
-    {
-      "id": "07-settings-widgets",
-      "title": "挂件拼装与版本预设",
-      "url": "/wp-admin/network/settings.php?page=wpmud-settings&tab=widgets",
-      "wait_for": "[data-wpmud-sortable='network']",
-      "full_page": true
+      "name": "settings-widgets",
+      "title": "拼装仪表盘挂件与选择版本预设",
+      "caption": "在挂件拼装页快速套用预设组合，或针对网络仪表盘与子站工作台分别启停与排序挂件。",
+      "do": [
+        {
+          "goto": "/wp-admin/network/admin.php?page=wpmud-settings&tab=widgets"
+        },
+        {
+          "waitFor": ".wenpai-app",
+          "timeout": 10000
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "marks": [
+        {
+          "n": 1,
+          "sel": ".wenpai-app .card:nth-of-type(1)",
+          "label": "选择开源预设或连接薇晓朵站群解锁商业预设"
+        }
+      ]
     }
   ]
 }

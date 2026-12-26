@@ -1,0 +1,2277 @@
+# Copyright (C) 2026 文派开源
+# This file is distributed under the GPLv2+.
+msgid ""
+msgstr ""
+"Project-Id-Version: 文派多站点仪表盘 2.0.0-alpha.1\n"
+"Report-Msgid-Bugs-To: https://meta.cyberforums.com/\n"
+"Last-Translator: 文派开源 <hello@wpcy.com>\n"
+"Language-Team: 文派开源 <hello@wpcy.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-26T14:50:28+08:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wp-multisite-dashboard\n"
+
+#. Plugin Name of the plugin
+#: wp-multisite-dashboard.php
+msgid "文派多站点仪表盘"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wp-multisite-dashboard.php
+msgid "https://wpmultisite.com/plugins/wp-multisite-dashboard"
+msgstr ""
+
+#. Description of the plugin
+#: wp-multisite-dashboard.php
+msgid "文派多站点仪表盘（WP Multisite Dashboard）：现代 WordPress 多站点仪表盘、顶栏站点切换器、客户工作台隔离与多站点套件主控中心。"
+msgstr ""
+
+#. Author of the plugin
+#: wp-multisite-dashboard.php
+msgid "文派开源"
+msgstr ""
+
+#. Author URI of the plugin
+#: wp-multisite-dashboard.php
+msgid "https://wpcy.com"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:170
+msgid "正在加载站点信息..."
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:171
+msgid "加载失败，请稍后重试。"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:172
+msgid "正在刷新快照..."
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:173
+msgid "快照已更新"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:174
+msgid "快照刷新失败，请稍后重试。"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:175
+msgid "待办操作失败，请稍后重试。"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:176
+#: includes/Widgets/NetworkViewModeAndCards.php:267
+msgid "进入后台"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:177
+#: includes/Widgets/SubsiteWidgets.php:178
+msgid "访问前台"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:178
+msgid "站点设置"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:179
+#: includes/Admin/WeixiaoduoAuthSection.php:138
+#: includes/Widgets/NetworkExtraWidgets.php:118
+#: includes/Widgets/SubsiteWidgets.php:178
+msgid "（在新标签页打开）"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:180
+msgid "同步截图"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:181
+msgid "暂未接入实景快照"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:182
+msgid "连接工作空间后自动同步首屏快照"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:183
+msgid "站点信息"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:184
+#: includes/Widgets/ChartRenderer.php:262
+#: includes/Widgets/ChartRenderer.php:263
+msgid "正常运行"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:185
+msgid "站点编号"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:186
+msgid "当前主题"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:187
+msgid "内容数量"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:188
+msgid "篇文章"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:189
+msgid "个页面"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:190
+msgid "已启用插件"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:191
+msgid "款"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:192
+msgid "搜索引擎收录"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:193
+msgid "允许收录"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:194
+msgid "禁止收录"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:195
+msgid "站点语言"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:196
+msgid "创建时间"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:197
+msgid "最近更新"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:198
+msgid "站外巡检与 SEO / GEO"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:199
+msgid "薇晓朵工作空间"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:200
+#: includes/Admin/WeixiaoduoAuthSection.php:64
+#: includes/Ecosystem/AccountGate.php:51
+#: includes/Ecosystem/AccountGate.php:60
+#: includes/Ecosystem/AccountGate.php:116
+msgid "已连接"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:201
+#: includes/Ecosystem/AccountGate.php:46
+#: includes/Ecosystem/AccountGate.php:126
+msgid "未连接"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:202
+msgid "运行监测"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:203
+msgid "24 小时可用率"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:204
+msgid "连接后同步可用性"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:205
+msgid "SEO 收录"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:206
+msgid "搜索引擎收录状态"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:207
+msgid "连接后查看收录数据"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:208
+msgid "GEO 引用"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:209
+msgid "AI 搜索引用表现"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:210
+msgid "连接后查看 AI 引用"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:211
+msgid "巡检记录"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:212
+msgid "最近一次巡检快照"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:213
+msgid "连接后保留健康记录"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:214
+#: includes/Admin/WeixiaoduoAuthSection.php:47
+#: includes/Admin/WeixiaoduoAuthSection.php:83
+msgid "连接授权"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:215
+msgid "查看完整报告"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:216
+#: includes/Admin/WeixiaoduoAuthSection.php:51
+msgid "工作空间"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:239
+msgid "现代后台外观"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:243
+msgid "仅为我的账号停用现代外观，恢复默认 WordPress 后台界面"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:286
+msgid "多站点仪表盘已升级至 2.0 现代工作台，原生外观当前保持关闭以兼容旧版习惯。"
+msgstr ""
+
+#: includes/Admin/AdminSkin.php:287
+msgid "打开外观设置"
+msgstr ""
+
+#: includes/Admin/RoleIsolation.php:146
+#: includes/Widgets/NetworkViewModeAndCards.php:266
+msgid "侧栏速览"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:117
+msgid "薇晓朵站群预设需先连接薇晓朵账号后才可启用。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:218
+msgid "权限校验未通过。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:229
+msgid "服务状态已更新。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:268
+msgid "概览"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:269
+msgid "挂件拼装"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:270
+msgid "客户工作台"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:271
+#: includes/Admin/SettingsToolsTabs.php:123
+#: includes/Admin/SettingsToolsTabs.php:131
+msgid "生态服务"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:272
+msgid "扩展插件"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:273
+msgid "工具"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:285
+msgid "帮助"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:293
+msgid "使用文档"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:320
+msgid "设置已保存。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:321
+msgid "已完成新一轮多站点快照刷新。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:322
+msgid "备份配置已校验并导入生效。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:323
+msgid "已恢复默认设置。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:324
+msgid "插件安装未成功，可在「插件 → 安装插件 → 文派」查看或重试。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:325
+msgid "插件启用未成功，请检查插件文件权限或依赖状态。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:326
+msgid "已通过薇晓朵账户中心完成授权连接，薇晓朵站群预设已解锁。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:327
+msgid "已断开薇晓朵授权连接。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:328
+msgid "薇晓朵授权连接未完成，请重试或检查站点与 account.weixiaoduo.com 的连通状态。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:336
+#: includes/Widgets/NetworkWidgets.php:80
+#, php-format
+msgid "已在全网启用「%s」。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:336
+#: includes/Widgets/NetworkWidgets.php:84
+#, php-format
+msgid "已安装「%s」，点击启用即可生效。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:345
+msgid "如何临时退回原生 WordPress 后台外观？"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:345
+msgid "任一用户均可在个人资料页勾选停用现代外观，或在地址栏追加 ?wpmud_skin=off 预览原生样式。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:346
+msgid "仪表盘卡片可以自由拖拽排布吗？"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:346
+msgid "可以。所有挂件均以原生 WordPress 仪表盘元框挂载，支持拖拽换列、折叠收起，并可在右上角「显示选项」中随时开关。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:349
+msgid "为何薇晓朵站群预设显示未解锁？"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:349
+msgid "默认提供文派多站点开源预设与全部挂件自由拼装；连接薇晓朵账号后可解锁薇晓朵站群预设。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:355
+msgid "多站点快速入门"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:355
+msgid "了解外观统一、挂件拼装与角色隔离配置"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:356
+msgid "社区与工单支持"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:356
+msgid "遇到多站点兼容问题时获取协助"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:358
+msgid "常见问题"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:361
+msgid "核心联动推荐"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:361
+msgid "启用后解锁全网白标品牌定制与统一站点通行证。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:361
+msgid "启用后解锁网络仪表盘每日巡检智能简报。"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:366
+msgid "帮助与支持"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:379
+#: includes/Widgets/NetworkExtraWidgets.php:179
+msgid "设置"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:387
+msgid "无权执行此网络管理操作。"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:110
+#: includes/Admin/SettingsToolsTabs.php:312
+msgid "保存设置"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:152
+#: includes/Widgets/NetworkWidgets.php:271
+msgid "全网站点"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:153
+msgid "网络挂件"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:154
+msgid "子站挂件"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:155
+#: includes/Widgets/NetworkWidgets.php:274
+msgid "网络启用插件"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:161
+msgid "后台外观"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:164
+msgid "现代顶栏与侧栏外观"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:165
+msgid "在全部后台页面应用统一顶栏与侧栏行距，第三方插件内容区自动旁路保持原样；任一用户可在个人资料单独退回原生外观。"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:170
+msgid "顶栏搜索式站点切换器"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:171
+msgid "支持快捷键快速检索、星标收藏与最近访问，并与核心治理插件自动协同。"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:180
+#: includes/Admin/SettingsTabs.php:205
+msgid "品牌白标定制"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:181
+msgid "将后台品牌名称、主色与页脚文字替换为企业自有标识，隐藏插件厂商信息。"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:183
+msgid "已由文派叶子解锁"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:187
+msgid "网络白标模式"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:192
+msgid "自定义品牌名称"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:192
+msgid "例如：星云多站点平台"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:193
+msgid "自定义品牌主色"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:194
+msgid "品牌标志图片地址"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:195
+msgid "后台页脚品牌文字"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:195
+msgid "由企业数字化中心维护"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:211
+#: includes/Ecosystem/EcosystemServices.php:347
+msgid "文派叶子"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:212
+msgid "启用后可自定义后台品牌名、主色、标志与页脚文字。"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:213
+#: includes/Admin/SettingsToolsTabs.php:152
+#: includes/Admin/SettingsToolsTabs.php:257
+#: includes/Widgets/NetworkExtraWidgets.php:176
+msgid "已安装"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:214
+#: includes/Admin/SettingsToolsTabs.php:153
+#: includes/Admin/SettingsToolsTabs.php:258
+#: includes/Widgets/NetworkExtraWidgets.php:186
+msgid "立即启用"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:219
+msgid "启用文派叶子后解锁全网白标定制"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:220
+msgid "支持自定义品牌名称、主色、标志图片与页脚文字。"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:221
+msgid "查看详情"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:222
+#: includes/Admin/SettingsToolsTabs.php:157
+#: includes/Admin/SettingsToolsTabs.php:219
+#: includes/Admin/SettingsToolsTabs.php:255
+#: includes/Widgets/NetworkExtraWidgets.php:53
+#: includes/Widgets/NetworkExtraWidgets.php:59
+msgid "打开设置"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:250
+msgid "仪表盘预设"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:251
+msgid "选择一套基础组合后，仍可在下方按需增删与排序。"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:267
+#: includes/Admin/SiteSwitcher.php:171
+msgid "网络仪表盘"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:268
+msgid "子站工作台"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:271
+msgid "挂件显示与排序"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:272
+msgid "关闭的挂件不执行任何查询；在仪表盘页内同样支持直接拖拽排版。"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:298
+msgid "上移"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:298
+msgid "下移"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:315
+msgid "角色隔离"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:318
+#: includes/Widgets/SubsiteWidgets.php:366
+msgid "客户角色菜单隔离"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:319
+msgid "为子站运营或店铺管理员隐藏复杂技术菜单，超级管理员始终不受影响。"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:325
+msgid "适用子站角色"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:326
+msgid "编辑"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:326
+msgid "作者"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:326
+msgid "店铺经理"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:330
+msgid "隐藏原生小工具"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:331
+msgid "WordPress 活动与新闻"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:331
+msgid "快速草稿"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:331
+msgid "站点健康状态"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:339
+#: includes/Widgets/SubsiteWidgets.php:367
+#: includes/Widgets/WidgetCatalog.php:240
+msgid "总部公告"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:342
+msgid "子站仪表盘总部公告"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:343
+msgid "开启后统一展示在子站工作台的「总部公告与专属顾问」卡片中。"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:349
+msgid "公告标题"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:349
+msgid "例如：本周五凌晨系统例行维护通知"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:350
+msgid "公告正文"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:355
+msgid "专属顾问 / 服务团队"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:356
+#: includes/Widgets/SubsiteWidgets.php:343
+msgid "支持邮箱"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:357
+#: includes/Widgets/SubsiteWidgets.php:342
+msgid "联系电话"
+msgstr ""
+
+#: includes/Admin/SettingsTabs.php:358
+msgid "微信联系"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:98
+msgid "启用"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:118
+msgid "导出白名单"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:123
+msgid "按需逐项管理外部连接。插件承载的服务须先启用对应插件并完成配置后才可开启，停用时保留本地配置。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:125
+msgid "已启用全局离线锁定"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:131
+msgid "服务类型"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:131
+msgid "禁用影响"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:131
+msgid "状态与操作"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:138
+msgid "核心必选"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:138
+msgid "插件联动"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:147
+#: includes/Admin/SettingsToolsTabs.php:260
+#: includes/Widgets/NetworkExtraWidgets.php:176
+msgid "未安装"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:149
+#: includes/Admin/SettingsToolsTabs.php:261
+#: includes/Widgets/NetworkExtraWidgets.php:193
+msgid "安装"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:155
+msgid "待配置"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:160
+msgid "核心锁定"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:164
+#, php-format
+msgid "展开「%s」详情"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:171
+msgid "通信域名"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:172
+msgid "外发数据边界"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:174
+msgid "依赖与保护说明"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:181
+msgid "已启用服务的出站白名单可复制或导出给防火墙放行。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:182
+msgid "复制白名单"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:206
+msgid "多站点套件"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:206
+msgid "薇晓朵站群套件"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:206
+msgid "文派多站点套件"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:207
+msgid "与多站点核心、域名绑定、蓝图、跨站同步及多站点电商模块自动协同。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:212
+#, php-format
+msgid "已检测到可用 AI 网关（%s），开启后在网络仪表盘生成每日巡检摘要。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:212
+msgid "配置可用的 AI 模型网关后才可开启每日巡检简报。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:212
+#: includes/Widgets/NetworkExtraWidgets.php:57
+msgid "需先启用文派心思并配置模型网关，或在 WordPress 中配置 AI 连接器后才可开启。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:213
+msgid "智能巡检简报"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:214
+msgid "网络仪表盘每日巡检简报"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:218
+#: includes/Widgets/NetworkExtraWidgets.php:41
+msgid "未配置"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:226
+#: includes/Ecosystem/EcosystemServices.php:347
+msgid "解锁全网品牌白标定制、国内加速镜像与统一站点通行证。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:226
+#: includes/Ecosystem/EcosystemServices.php:348
+msgid "配置多模型 AI 网关后，解锁网络仪表盘每日巡检简报。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:226
+#: includes/Ecosystem/EcosystemServices.php:349
+msgid "多站点集中托管、健康巡检与远程运维配对。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:226
+#: includes/Ecosystem/EcosystemServices.php:350
+msgid "为多站点登录、新站注册与表单提供人机校验防护。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:228
+#: includes/Admin/SettingsToolsTabs.php:230
+msgid "关联生态插件"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:235
+msgid "配套运维通知服务"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:235
+msgid "按需接入事务邮件服务，保障全网告警与开站通知稳定送达。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:235
+#: includes/Ecosystem/EcosystemServices.php:351
+msgid "承接多站点新站开通、管理员通知与异常告警事务发信。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:253
+#: includes/Widgets/NetworkExtraWidgets.php:176
+msgid "已启用"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:293
+msgid "快照与清理"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:294
+msgid "控制全网统计快照缓存时长，并可按需触发一轮增量统计刷新。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:299
+#: includes/Admin/SettingsToolsTabs.php:301
+msgid "快照缓存周期（秒）"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:300
+msgid "建议保持在 900 秒以上，避免多站点后台高频扫库。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:305
+msgid "卸载插件时清理所有配置与快照缓存"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:306
+msgid "开启后在卸载本插件时自动移除网络配置与快照缓存，停用插件不受影响。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:314
+#: includes/Widgets/NetworkWidgets.php:221
+msgid "刷新快照"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:322
+#: includes/Admin/SettingsToolsTabs.php:329
+msgid "导出设置"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:323
+msgid "下载当前网络设置的 JSON 备份文件，不包含密钥或凭证。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:335
+#: includes/Admin/SettingsToolsTabs.php:344
+msgid "导入设置"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:336
+msgid "从先前导出的 JSON 备份文件恢复外观、挂件布局与客户工作台设置。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:342
+msgid "选择配置文件"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:343
+msgid "我已确认使用该备份文件覆盖当前网络设置"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:350
+msgid "恢复默认设置"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:351
+msgid "将外观、挂件布局、角色隔离与总部公告全部重置为初始状态，操作前建议先导出备份。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:358
+msgid "我已确认要把当前网络设置恢复为默认值"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:359
+msgid "恢复默认"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:365
+msgid "数据源模式"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:365
+#: includes/Widgets/NetworkExtraWidgets.php:147
+msgid "核心治理联动"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:365
+msgid "独立轻量模式"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:366
+#: includes/Widgets/NetworkLegacyWidgets.php:49
+#: includes/Widgets/NetworkLegacyWidgets.php:96
+msgid "WordPress"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:367
+#: includes/Widgets/NetworkLegacyWidgets.php:50
+#: includes/Widgets/NetworkLegacyWidgets.php:97
+msgid "PHP 运行时"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:368
+#: includes/Widgets/NetworkLegacyWidgets.php:51
+#: includes/Widgets/NetworkLegacyWidgets.php:98
+msgid "数据库引擎"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:373
+msgid "运行环境诊断"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:374
+msgid "排查兼容性问题时可复制当前环境摘要。"
+msgstr ""
+
+#: includes/Admin/SettingsToolsTabs.php:378
+msgid "复制环境信息"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:72
+msgid "切换站点"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:82
+msgid "搜索并切换多站点 (Ctrl/Cmd + K)"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:123
+#: includes/Admin/SiteSwitcher.php:160
+msgid "输入站点名称、域名或路径快速跳转..."
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:124
+msgid "未找到匹配的站点"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:125
+msgid "正在检索站点..."
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:126
+msgid "后台"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:127
+msgid "前台"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:128
+msgid "切换多站点"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:129
+msgid "打开网络仪表盘"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:157
+msgid "快速切换站点"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:161
+#: includes/Widgets/NetworkExtraWidgets.php:207
+#: includes/Widgets/SubsiteWidgets.php:359
+msgid "关闭"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:164
+#: includes/Admin/SiteSwitcher.php:172
+#: includes/Widgets/NetworkLegacyWidgets.php:175
+#: includes/Widgets/NetworkViewModeAndCards.php:194
+msgid "全部站点"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:165
+msgid "星标收藏"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:166
+msgid "最近访问"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:173
+#: includes/Widgets/NetworkWidgets.php:222
+msgid "新建站点"
+msgstr ""
+
+#: includes/Admin/SiteSwitcher.php:174
+#: includes/Admin/SuiteMenuCollector.php:134
+#: includes/Admin/SuiteMenuCollector.php:370
+msgid "仪表盘设置"
+msgstr ""
+
+#: includes/Admin/SuiteMenuCollector.php:113
+msgid "主控"
+msgstr ""
+
+#: includes/Admin/SuiteMenuCollector.php:116
+#: includes/Ecosystem/AccountGate.php:247
+#: includes/Ecosystem/AccountGate.php:288
+#: includes/Ecosystem/BrandTerminology.php:94
+#: includes/Ecosystem/BrandTerminology.php:98
+#: includes/Widgets/WidgetCatalog.php:40
+#: includes/Widgets/WidgetCatalog.php:51
+#: includes/Widgets/WidgetRegistry.php:121
+msgid "文派多站点"
+msgstr ""
+
+#: includes/Admin/SuiteMenuCollector.php:370
+#: includes/Ecosystem/BrandTerminology.php:81
+#: includes/Ecosystem/BrandTerminology.php:106
+msgid "核心"
+msgstr ""
+
+#: includes/Admin/SuiteMenuCollector.php:370
+#: includes/Ecosystem/BrandTerminology.php:82
+#: includes/Ecosystem/BrandTerminology.php:83
+#: includes/Ecosystem/BrandTerminology.php:107
+#: includes/Ecosystem/BrandTerminology.php:108
+msgid "域名"
+msgstr ""
+
+#: includes/Admin/SuiteMenuCollector.php:370
+#: includes/Ecosystem/BrandTerminology.php:84
+#: includes/Ecosystem/BrandTerminology.php:109
+msgid "蓝图"
+msgstr ""
+
+#: includes/Admin/SuiteMenuCollector.php:370
+#: includes/Ecosystem/BrandTerminology.php:85
+#: includes/Ecosystem/BrandTerminology.php:110
+msgid "同步"
+msgstr ""
+
+#: includes/Admin/SuiteMenuCollector.php:370
+#: includes/Ecosystem/BrandTerminology.php:111
+msgid "电商"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:42
+msgid "薇晓朵"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:44
+msgid "包含企业站群版、电商与零售版与多城市分站版。通过薇晓朵账户中心完成安全授权连接后解锁商业预设；也可直接进入工作空间管理多站点。"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:47
+msgid "管理授权"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:51
+msgid "站群管理"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:58
+#: includes/Widgets/NetworkViewModeAndCards.php:77
+msgid "薇晓朵站群版本"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:73
+#, php-format
+msgid "当前授权账号：%1$s（%2$s）。如需更换或解绑，请在对应插件的授权页管理。"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:75
+#, php-format
+msgid "当前已通过薇晓朵账户中心连接：%s。断开连接不会影响已保存的开源挂件布局。"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:77
+msgid "断开后将停用薇晓朵站群预设并保留开源挂件布局，确认断开？"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:77
+msgid "确认断开连接"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:77
+msgid "确认断开"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:79
+msgid "断开连接"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:80
+msgid "管理账户"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:82
+msgid "点击下方按钮将跳转至 account.weixiaoduo.com 完成安全授权确认，无需在后台手动输入密码或明文密钥。"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:84
+msgid "查看账户中心"
+msgstr ""
+
+#: includes/Admin/WeixiaoduoAuthSection.php:92
+msgid "适配已装套件"
+msgstr ""
+
+#: includes/Core/Plugin.php:212
+#: wp-multisite-dashboard.php:95
+msgid "文派多站点仪表盘需要在 WordPress 多站点模式下运行。"
+msgstr ""
+
+#: includes/Data/SiteInspectorEnricher.php:158
+msgid "简体中文"
+msgstr ""
+
+#: includes/Data/SiteInspectorEnricher.php:159
+msgid "繁體中文（台湾）"
+msgstr ""
+
+#: includes/Data/SiteInspectorEnricher.php:160
+msgid "繁體中文（香港）"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:71
+msgid "已由薇晓朵套件继承"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:84
+msgid "已由云桥继承"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:95
+msgid "已由叶子继承"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:105
+msgid "已由通行证继承"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:176
+#: includes/Widgets/WidgetCatalog.php:72
+msgid "电商与零售版"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:179
+#: includes/Widgets/WidgetCatalog.php:83
+msgid "多城市分站版"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:182
+#: includes/Widgets/WidgetCatalog.php:61
+msgid "企业站群版"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:223
+msgid "检测到电商或 WooCommerce 组件，推荐使用电商与零售版挂件组合。"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:226
+msgid "当前网络站点规模较大，推荐使用多城市与区域分站版布局。"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:229
+msgid "已连接薇晓朵账号，推荐使用企业站群版工作台组合。"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:233
+msgid "检测到文派多站点套件组件，推荐使用运维增强版视图。"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:235
+msgid "默认轻量组合，兼顾全网概览与极简管理体验。"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:268
+msgid "多站点管理中心"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:289
+#: includes/Ecosystem/BrandTerminology.php:95
+msgid "多站点"
+msgstr ""
+
+#: includes/Ecosystem/AccountGate.php:290
+#: includes/Ecosystem/BrandTerminology.php:96
+msgid "多店铺"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:69
+#: includes/Ecosystem/BrandTerminology.php:73
+#: includes/Widgets/WidgetCatalog.php:62
+#: includes/Widgets/WidgetCatalog.php:73
+#: includes/Widgets/WidgetCatalog.php:84
+#: includes/Widgets/WidgetRegistry.php:121
+msgid "薇晓朵站群"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:70
+msgid "站群"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:71
+#: includes/Ecosystem/BrandTerminology.php:86
+msgid "店群"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:74
+msgid "薇晓朵站群核心"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:75
+msgid "薇晓朵站群域名"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:76
+msgid "薇晓朵站群蓝图"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:77
+msgid "薇晓朵站群同步"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:78
+msgid "薇晓朵店群"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:99
+#: includes/Ecosystem/EcosystemServices.php:331
+#: includes/Widgets/NetworkExtraWidgets.php:154
+msgid "文派多站点核心"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:100
+#: includes/Ecosystem/EcosystemServices.php:332
+#: includes/Widgets/NetworkExtraWidgets.php:155
+msgid "文派多站点域名绑定"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:101
+#: includes/Ecosystem/EcosystemServices.php:333
+msgid "文派多站点蓝图"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:102
+#: includes/Ecosystem/EcosystemServices.php:334
+msgid "文派多站点同步"
+msgstr ""
+
+#: includes/Ecosystem/BrandTerminology.php:103
+#: includes/Ecosystem/EcosystemServices.php:335
+msgid "文派多站点电商"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:71
+msgid "文派云桥安全更新"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:76
+msgid "仅发送插件标识与已安装版本号，用于校验安全更新包签名。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:77
+msgid "安全更新通道不可停用，保障多站点仪表盘补丁及时获取。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:82
+msgid "文派商业授权检测"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:87
+msgid "仅在连接薇晓朵账号后校验商业授权状态，默认开源态零付费外呼。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:88
+msgid "商业授权基线不可绕过，断网期间自动享有 7 天本地宽限。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:93
+msgid "文派心思 AI 每日简报"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:98
+msgid "仅在配置模型网关并开启简报后，发送不含敏感信息的统计摘要生成巡检建议。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:99
+msgid "停用后暂停生成每日巡检简报，保留历史摘要与模型配置。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:104
+msgid "菲邮事务告警发信"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:110
+msgid "经菲邮 SMTP 插件发送多站点异常告警与新站开通通知邮件（使用自配 SMTP 时按所填主机通信）。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:111
+msgid "停用后告警与通知自动回退 WordPress 原生邮件发送。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:116
+msgid "文派验证人机防护"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:122
+msgid "经文派验证插件为多站点登录、新站注册与后台关键表单提供人机校验。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:123
+msgid "停用后暂停多站点统一验证码校验，保留既有验证引擎与密钥配置。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:174
+msgid "需先在文派心思中配置模型网关，或在 WordPress 中配置 AI 连接器后才可开启。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:175
+msgid "需先在菲邮 SMTP 中配置发信通道后才可开启。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:176
+msgid "需先在文派验证中配置验证引擎密钥后才可开启。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:184
+msgid "核心安全更新与授权底线不可禁用。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:207
+#, php-format
+msgid "需先启用「%s」插件并完成配置后才可开启。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:212
+#, php-format
+msgid "需先安装并启用「%s」插件后才可开启。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:218
+msgid "已由站点全局离线配置锁定，当前不发起外部请求。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:331
+msgid "提供全网站点清单、健康巡检、插件权限治理与配置漂移审计。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:332
+msgid "为多站点子站绑定独立域名、规范主域与管理双主机访问路由。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:333
+msgid "支持站点蓝图模板、批量开站与分批站点克隆。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:334
+msgid "跨站队列同步设计资产、菜单页脚、配置与角色，支持 30 天快照回滚。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:335
+msgid "提供 WooCommerce 多店铺订单总账、商品分发与风险巡检。"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:348
+msgid "文派心思"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:349
+#: includes/Widgets/NetworkExtraWidgets.php:156
+msgid "文派小蜜蜂"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:350
+msgid "文派验证"
+msgstr ""
+
+#: includes/Ecosystem/EcosystemServices.php:351
+msgid "菲邮 SMTP"
+msgstr ""
+
+#: includes/Ecosystem/WenPaiInstallTab.php:179
+msgid "当前账号无权安装插件。"
+msgstr ""
+
+#: includes/Rest/EcosystemRestController.php:57
+#: includes/Rest/RestController.php:103
+msgid "需要登录后访问。"
+msgstr ""
+
+#: includes/Rest/EcosystemRestController.php:62
+#: includes/Rest/RestController.php:181
+msgid "需要网络设置管理权限。"
+msgstr ""
+
+#: includes/Rest/RestController.php:119
+#: includes/Rest/RestController.php:148
+msgid "无效的站点编号。"
+msgstr ""
+
+#: includes/Rest/RestController.php:134
+msgid "无权查看该站点详情。"
+msgstr ""
+
+#: includes/Rest/RestController.php:157
+msgid "无权收藏该站点。"
+msgstr ""
+
+#: includes/Rest/RestController.php:169
+msgid "需要网络管理员权限。"
+msgstr ""
+
+#: includes/Security/SettingsExportImport.php:251
+msgid "请先勾选确认覆写当前配置后再导入。"
+msgstr ""
+
+#: includes/Widgets/ChartRenderer.php:45
+msgid "暂无足够的趋势采样数据，快照刷新后将自动绘制。"
+msgstr ""
+
+#: includes/Widgets/ChartRenderer.php:84
+msgid "活跃趋势折线图"
+msgstr ""
+
+#: includes/Widgets/ChartRenderer.php:141
+msgid "暂无站点脉搏样本"
+msgstr ""
+
+#: includes/Widgets/ChartRenderer.php:144
+msgid "站点运行状态"
+msgstr ""
+
+#: includes/Widgets/ChartRenderer.php:264
+#: includes/Widgets/NetworkViewModeAndCards.php:136
+#: includes/Widgets/NetworkViewModeAndCards.php:200
+msgid "已归档"
+msgstr ""
+
+#: includes/Widgets/ChartRenderer.php:265
+msgid "已标记垃圾"
+msgstr ""
+
+#: includes/Widgets/ChartRenderer.php:266
+msgid "待删除"
+msgstr ""
+
+#: includes/Widgets/ChartRenderer.php:268
+msgid "正常"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:40
+msgid "引擎状态"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:41
+msgid "未开启"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:46
+#, php-format
+msgid "当前全网托管 %d 个站点，今日待关注事项 %d 项。"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:48
+msgid "建议优先检查异常列表中的归档与标记站点。"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:48
+msgid "全网运行平稳，无高优先级异常待处理。"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:49
+#, php-format
+msgid "网络级已激活插件 %d 款，保持精简有助于降低后台内存占用。"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:52
+msgid "AI 网关已就绪，可在扩展插件中开启每日巡检简报。"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:56
+msgid "配置可用的 AI 模型网关后，可自动生成每日巡检摘要。"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:67
+msgid "暂无后台作业记录。"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:69
+msgid "任务名称"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:69
+#: includes/Widgets/SubsiteWidgets.php:321
+msgid "状态"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:69
+msgid "处理数"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:71
+msgid "排队中"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:72
+msgid "执行中"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:73
+#: includes/Widgets/NetworkExtraWidgets.php:74
+msgid "已完成"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:75
+msgid "失败"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:76
+msgid "已取消"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:96
+msgid "尚未发布全网公告，在客户工作台配置后将同步展示给子站管理员。"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:103
+msgid "编辑公告"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:112
+msgid "暂未添加自定义快捷入口。"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:123
+msgid "配置链接"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:148
+msgid "多站点域名绑定"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:149
+msgid "多站点远程运维连接器"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:150
+msgid "白标视觉引擎"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:151
+msgid "每日智能简报"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:157
+msgid "文派叶子白标能力"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:158
+msgid "文派心思 / 站内 AI 连接器"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:198
+msgid "文派目录"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:199
+msgid "管理扩展插件"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:206
+msgid "站点速览"
+msgstr ""
+
+#: includes/Widgets/NetworkExtraWidgets.php:208
+msgid "请选择一个站点以查看详情。"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:32
+#: includes/Widgets/NetworkLegacyWidgets.php:88
+msgid "子域名模式"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:32
+#: includes/Widgets/NetworkLegacyWidgets.php:89
+msgid "子目录模式"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:34
+#: includes/Widgets/NetworkLegacyWidgets.php:92
+msgid "外部对象缓存"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:34
+#: includes/Widgets/NetworkLegacyWidgets.php:93
+msgid "默认缓存"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:38
+#: includes/Widgets/NetworkLegacyWidgets.php:187
+msgid "不限制单站空间"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:38
+#: includes/Widgets/NetworkLegacyWidgets.php:187
+#, php-format
+msgid "单站上限 %d MB"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:52
+#: includes/Widgets/NetworkLegacyWidgets.php:99
+msgid "多站点架构"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:53
+#: includes/Widgets/NetworkLegacyWidgets.php:100
+msgid "内存上限"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:54
+#: includes/Widgets/NetworkLegacyWidgets.php:101
+msgid "对象缓存"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:55
+msgid "空间策略"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:56
+msgid "上传上限"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:62
+msgid "运行环境"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:71
+msgid "环境详情"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:71
+msgid "收起详情"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:76
+#: includes/Widgets/NetworkLegacyWidgets.php:196
+msgid "按需异步快照机制，避免多站点实时扫盘超时。"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:77
+#: includes/Widgets/NetworkLegacyWidgets.php:197
+msgid "网络设置"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:123
+msgid "记录一项网络巡检或发布待办，回车添加..."
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:124
+msgid "添加"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:127
+msgid "暂无运维待办，可随时记录版本升级、证书续期或子站核查事项。"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:135
+msgid "删除"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:153
+msgid "暂无近期站点更新记录。"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:187
+msgid "上传空间策略"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:188
+msgid "单文件上传上限"
+msgstr ""
+
+#: includes/Widgets/NetworkLegacyWidgets.php:189
+msgid "已统计站点数"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:37
+msgid "自由排版"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:38
+#: includes/Widgets/WidgetCatalog.php:39
+msgid "标准版"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:68
+msgid "推荐视图预设"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:68
+msgid "文派多站点预设"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:83
+msgid "连接薇晓朵账号解锁商业视图"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:89
+msgid "自由排版模式"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:89
+msgid "当前"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:90
+msgid "直接拖拽任意挂件即可自定义；点选上方预设可恢复推荐排布。"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:135
+msgid "公开正常"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:137
+msgid "异常标记"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:155
+msgid "站点健康分布"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:193
+msgid "全网运行稳定，暂无异常站点"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:193
+msgid "尚未检测到子站数据"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:198
+msgid "垃圾站点"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:199
+msgid "已删除"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:201
+msgid "配置漂移"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:202
+msgid "404 异常"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:203
+msgid "非公开"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:210
+msgid "需要核查"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:239
+msgid "暂无可显示的站点。"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:268
+msgid "星标站点"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:273
+#, php-format
+msgid "已显示 %d 个高频站点 · 悬停可速览或进后台"
+msgstr ""
+
+#: includes/Widgets/NetworkViewModeAndCards.php:274
+msgid "管理全部站点"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:86
+msgid "操作未完成，请检查目录写权限或在「插件 → 安装插件 → 文派」重试。"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:211
+#, php-format
+msgid "快照同步于 %s"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:212
+msgid "实时概览就绪"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:213
+msgid "网络管理"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:216
+#: includes/Widgets/SubsiteWidgets.php:174
+msgid "仪表盘"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:271
+#, php-format
+msgid "公开 %d · 已归档 %d"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:272
+msgid "待关注站点"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:272
+msgid "含归档、标记或巡检提醒"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:272
+msgid "全部站点运行正常"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:273
+msgid "全网用户"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:273
+#, php-format
+msgid "多站点网络数 %d"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:274
+#, php-format
+msgid "共安装 %d 款插件"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:314
+#, php-format
+msgid "公开可用 %d / 共 %d 个站点 · 点击刻度快速检视"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:315
+msgid "个可用站点"
+msgstr ""
+
+#: includes/Widgets/NetworkWidgets.php:316
+msgid "站点健康脉搏"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:160
+msgid "当前站点"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:166
+#: includes/Widgets/SubsiteWidgets.php:274
+#: includes/Widgets/SubsiteWidgets.php:317
+msgid "新增商品"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:166
+#: includes/Widgets/SubsiteWidgets.php:280
+#: includes/Widgets/SubsiteWidgets.php:317
+msgid "撰写文章"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:176
+msgid "店铺运行正常"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:176
+msgid "站点运行正常"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:223
+#: includes/Widgets/SubsiteWidgets.php:320
+msgid "待处理订单"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:223
+msgid "等待发货或确认"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:224
+msgid "在售商品"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:224
+msgid "已发布商品总数"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:225
+#: includes/Widgets/SubsiteWidgets.php:230
+msgid "已发布页面"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:225
+msgid "含店铺专题与说明页"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:226
+#: includes/Widgets/SubsiteWidgets.php:231
+#: includes/Widgets/SubsiteWidgets.php:320
+msgid "待审评论"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:226
+msgid "客户留言与商品评价"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:229
+msgid "已发布文章"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:229
+#, php-format
+msgid "草稿箱 %d 篇"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:230
+msgid "独立栏目与落地页"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:231
+msgid "等待审核的访客评论"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:232
+msgid "草稿待完成"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:232
+msgid "尚未发布的草稿内容"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:264
+msgid "件更新"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:264
+msgid "篇内容"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:275
+msgid "订单管理"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:276
+msgid "页面装修"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:277
+#: includes/Widgets/SubsiteWidgets.php:282
+msgid "媒体素材"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:281
+msgid "页面管理"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:283
+msgid "评论审核"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:298
+msgid "（无标题）"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:304
+#, php-format
+msgid "待审评论：%s"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:304
+msgid "访客"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:311
+#, php-format
+msgid "待处理订单 #%d"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:318
+msgid "当前没有待审评论或未完成草稿，站点内容运行正常。"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:320
+msgid "草稿"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:320
+msgid "待审"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:321
+msgid "事项"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:321
+msgid "更新时间"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:323
+msgid "待处理"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:341
+msgid "专属顾问"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:344
+msgid "微信"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:347
+#, php-format
+msgid "由 %s 统一维护托管。如需协助，请联系您的网络管理员。"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:349
+msgid "策略说明"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:358
+msgid "网络统一策略说明"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:360
+#, php-format
+msgid "当前站点隶属 %s 多站点网络，部分基础外观与安全配置由网络管理员统一托管。"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:363
+msgid "全局后台外观"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:364
+msgid "顶栏站点切换器"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:365
+msgid "仪表盘挂件布局"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:368
+msgid "专属顾问联系方式"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:369
+msgid "网络白标设置"
+msgstr ""
+
+#: includes/Widgets/SubsiteWidgets.php:371
+msgid "当前已锁定项"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:32
+msgid "当前账号未开放此预设"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:33
+msgid "需连接薇晓朵账号"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:41
+msgid "精简全网概览、活跃趋势、站点健康与快捷启动台，与多站点套件挂件自然协同。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:50
+msgid "运维增强版"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:52
+msgid "强化异常站点告警、运行环境、运维待办与生态服务诊断，面向多站点运维团队。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:63
+msgid "总部通知、品牌白标工作台与标准化客户快捷导航，面向集团与代理商交付。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:74
+msgid "面向多店铺网络，强化子站营收曲线、待处理订单与商品快捷入口。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:85
+msgid "面向区域与多城市分站网络，聚焦分站健康巡检、批量任务与总部公告分发。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:104
+msgid "全网关键指标带"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:105
+msgid "总站点数、异常关注、活跃用户与网络插件概览。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:112
+msgid "全网活跃趋势"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:113
+msgid "平滑曲线图与 24 站点实时健康脉搏刻度。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:120
+msgid "站点健康"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:121
+msgid "分段健康环图与优先待处理异常站点列表。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:128
+msgid "站点快捷启动台"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:129
+msgid "星标与高频站点矩阵，支持快速进入后台或侧栏速览。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:136
+msgid "每日巡检简报"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:137
+msgid "连接文派心思或 WordPress AI 连接器，自动汇总全网异常与建议。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:144
+msgid "后台任务"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:145
+msgid "快照刷新与多站点批处理作业执行记录。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:152
+msgid "全网公告看板"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:153
+msgid "向全部子站管理员同步发布的维护通知与运营提醒。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:160
+msgid "自定义快捷入口"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:161
+msgid "统一配置的文档、工单与常用业务直达链接。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:168
+msgid "组件联动状态"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:169
+msgid "多站点核心、白标与智能简报组件的连接与运行状态。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:176
+msgid "运行环境与版本"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:177
+msgid "WordPress、PHP、数据库引擎、内存上限与对象缓存状态一览。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:184
+msgid "运维备忘"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:185
+msgid "轻量网络级巡检备忘清单，支持回车新增与勾选完成。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:192
+msgid "近期跨站更新"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:193
+msgid "按最近活跃时间汇总全网子站更新动态（零跨站循环查询）。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:200
+msgid "存储空间与上传策略"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:201
+msgid "查看网络单站上传限额与单文件大小策略，避免实时扫盘超时。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:208
+msgid "子站关键指标带"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:209
+msgid "自适应展示店铺经营数据或内容发布概览。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:216
+msgid "近 7 日活跃与营收趋势"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:217
+msgid "平滑曲线图，自动适配 WooCommerce 订单或内容更新频次。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:224
+msgid "常用工作快捷入口"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:225
+msgid "针对日常高频操作的平齐直达网格。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:232
+msgid "待办事项列表"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:233
+msgid "待处理订单、待审评论或最新草稿一览。"
+msgstr ""
+
+#: includes/Widgets/WidgetCatalog.php:241
+msgid "展示总部通知、专属联系方式与策略透明度说明。"
+msgstr ""
+
+#: includes/Widgets/WidgetRegistry.php:205
+msgid "未找到指定的预设方案。"
+msgstr ""
+
+#: includes/Widgets/WidgetRegistry.php:214
+msgid "当前账号版本尚未开放该薇晓朵站群预设。"
+msgstr ""
+
+#: includes/Widgets/WidgetRegistry.php:215
+msgid "薇晓朵站群预设仅在连接薇晓朵账号后可选。"
+msgstr ""
+
+#. translators: %s: minimum PHP version
+#: wp-multisite-dashboard.php:49
+#, php-format
+msgid "文派多站点仪表盘需要 PHP %s 或更高版本。"
+msgstr ""

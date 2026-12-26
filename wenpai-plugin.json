@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "slug": "wp-multisite-dashboard",
+  "name_zh": "文派多站点仪表盘",
+  "name_en": "WP Multisite Dashboard",
+  "tagline_zh": "现代 WordPress 多站点仪表盘、顶栏搜索切站器、客户工作台隔离与多站点套件主控中心。",
+  "tier": "A",
+  "brand_style": "wenpai",
+  "channel": "wenpai",
+  "update_uri": "https://updates.wenpai.net",
+  "multisite_profile": "M1",
+  "lifecycle": "active",
+  "version": "2.0.0-alpha.1",
+  "requires_wp": "6.2",
+  "tested_wp": "7.2",
+  "requires_php": "7.4",
+  "urls": {
+    "home": "https://wpmultisite.com/plugins/wp-multisite-dashboard",
+    "docs": "https://wpcy.com/document",
+    "support": "https://meta.cyberforums.com/new-topic?category_id=2&tags=wp-multisite-dashboard"
+  },
+  "affiliated_plugins": [
+    "wpmultisite-core",
+    "wp-domain-mapping",
+    "wp-china-yes",
+    "wpmind",
+    "wpbee"
+  ],
+  "include_paths": [
+    "wp-multisite-dashboard.php",
+    "uninstall.php",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE",
+    "assets",
+    "includes",
+    "languages",
+    "lib"
+  ],
+  "visual": {
+    "store_assets_dir": ".wordpress-org",
+    "accent": "#3858e9",
+    "archetype": "multisite-dashboard-hub"
+  }
+}
