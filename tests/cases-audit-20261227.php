@@ -160,4 +160,9 @@ function wpmud_test_audit_20261227_regressions( callable $assert ): void {
 	$assert( false !== strpos( $uninst, 'wpmu_dashboard_starred_sites' ) && false !== strpos( $uninst, 'wpmud_eco_services' ), 'Audit20261227: uninstall.php cleans actual UserPreferences usermeta and EcoServiceGuard option' );
 	$seeder = (string) file_get_contents( dirname( __DIR__ ) . '/includes/Cli/DemoSuiteSeeder.php' );
 	$assert( false !== strpos( $seeder, "'title' => '多站点使用文档'" ) && false !== strpos( $seeder, 'SnapshotRunner::SNAPSHOT_TRANSIENT' ), 'Audit20261227: DemoSuiteSeeder uses title key for quick_links and flushes real snapshot transient' );
+
+	// 11. AdminSkin chrome body class exposes wenpai-native so out-of-shell #wpadminbar & widgets resolve --wenpai-* tokens.
+	$skin_obj = new \WPMU_Dashboard\Admin\AdminSkin( new \WPMU_Dashboard\Skin\BypassGuard(), new \WPMU_Dashboard\Ecosystem\AccountGate( new \WPMU_Dashboard\Ecosystem\SuiteIntegration() ) );
+	$chrome_cls = $skin_obj->filter_chrome_body_class( 'wp-admin' );
+	$assert( false !== strpos( $chrome_cls, 'wenpai-native' ) && false !== strpos( $chrome_cls, 'wpmud-chrome-active' ), 'Audit20261227: AdminSkin chrome body class includes wenpai-native for global --wenpai-* token inheritance' );
 }
