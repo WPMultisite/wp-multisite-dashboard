@@ -226,7 +226,10 @@
 				credentials: 'same-origin',
 				headers: { 'X-WP-Nonce': cfg.nonce || '' }
 			})
-				.then(function (r) { return r.json(); })
+				.then(function (r) {
+					if (!r.ok) { throw new Error('HTTP ' + r.status); }
+					return r.json();
+				})
 				.then(function (res) {
 					var starred = Boolean(res && res.starred);
 					starBtn.classList.toggle('is-starred', starred);
@@ -300,10 +303,14 @@
 				credentials: 'same-origin',
 				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce || '' },
 				body: JSON.stringify({ op: 'toggle', id: tid, done: Boolean(chk.checked) })
-			}).then(function () {
+			}).then(function (r) {
+				if (!r.ok) { throw new Error('HTTP ' + r.status); }
 				var li = chk.closest('.wpmud-todo-item');
 				if (li) { li.classList.toggle('is-done', Boolean(chk.checked)); }
-			}).catch(function () {});
+			}).catch(function () {
+				chk.checked = !chk.checked;
+				if (window.wenpaiToast) { window.wenpaiToast(i18n.todoError || '待办操作失败，请稍后重试。', 'bad'); }
+			});
 		}
 	});
 
@@ -379,6 +386,8 @@
 		var dashCfg = window.wpmudDashboardConfig || {};
 		var restBase = dashCfg.restUrl || '';
 		if (!presetId || !restBase) return;
+		var dashI18n = dashCfg.i18n || {};
+		var prevLabel = labelEl ? labelEl.textContent : '';
 		item.disabled = true;
 		closeMenu();
 		if (labelEl && item.dataset && item.dataset.wpmudPresetLabel) {
@@ -399,19 +408,22 @@
 					window.location.reload();
 				} else {
 					item.disabled = false;
-					if (window.wenpaiToast) { window.wenpaiToast((data && data.message) || '切换视图失败，请稍后重试。', 'bad'); }
+					if (labelEl) { labelEl.textContent = prevLabel; }
+					if (window.wenpaiToast) { window.wenpaiToast((data && data.message) || dashI18n.viewSwitchError || '切换视图失败，请稍后重试。', 'bad'); }
 				}
 			})
 			.catch(function () {
 				item.disabled = false;
-				if (window.wenpaiToast) { window.wenpaiToast('切换视图失败，请稍后重试。', 'bad'); }
+				if (labelEl) { labelEl.textContent = prevLabel; }
+				if (window.wenpaiToast) { window.wenpaiToast(dashI18n.viewSwitchError || '切换视图失败，请稍后重试。', 'bad'); }
 			});
 	});
 
 	// Detect native WP metabox drag-drop -> switch header indicator to Free Layout immediately
 	if (window.jQuery) {
 		window.jQuery(document).on('sortstop', '#dashboard-widgets .meta-box-sortables', function () {
-			if (labelEl) labelEl.textContent = '自由排版';
+			var dashI18n = (window.wpmudDashboardConfig && window.wpmudDashboardConfig.i18n) || {};
+			if (labelEl) labelEl.textContent = dashI18n.freeLayout || '自由排版';
 		});
 	}
 })();

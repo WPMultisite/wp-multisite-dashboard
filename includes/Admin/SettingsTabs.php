@@ -328,7 +328,7 @@ final class SettingsTabs {
 				<?php endforeach; ?>
 			</div></div>
 			<div class="field"><span class="field-label"><?php esc_html_e( '隐藏原生小工具', 'wp-multisite-dashboard' ); ?></span><div class="field-ctl wpmud-chk-group">
-				<?php foreach ( array( 'dashboard_primary' => __( 'WordPress 活动与新闻', 'wp-multisite-dashboard' ), 'dashboard_quick_press' => __( '快速草稿', 'wp-multisite-dashboard' ), 'dashboard_site_health' => __( '站点健康状态', 'wp-multisite-dashboard' ) ) as $wk => $wl ) : ?>
+				<?php foreach ( array( 'dashboard_primary' => __( 'WordPress 活动与新闻', 'wp-multisite-dashboard' ), 'dashboard_quick_press' => __( '快速草稿', 'wp-multisite-dashboard' ), 'dashboard_site_health' => __( '站点健康状态', 'wp-multisite-dashboard' ), 'network_dashboard_right_now' => __( '网络「此刻」概览', 'wp-multisite-dashboard' ) ) as $wk => $wl ) : ?>
 					<label class="chk"><input type="checkbox" name="hidden_system_widgets[]" value="<?php echo esc_attr( $wk ); ?>" <?php checked( in_array( $wk, $hidden, true ) ); ?> /><span><?php echo esc_html( $wl ); ?></span></label>
 				<?php endforeach; ?>
 			</div></div>

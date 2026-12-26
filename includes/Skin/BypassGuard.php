@@ -36,6 +36,10 @@ final class BypassGuard {
 		'wpbridge',
 		'wpbee',
 		'wpmud-',
+		'wpmultisite-',
+		'domain-mapping',
+		'wpcaptcha',
+		'feimail-',
 		'msd-settings',
 	);
 

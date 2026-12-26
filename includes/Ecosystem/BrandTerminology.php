@@ -76,6 +76,7 @@ final class BrandTerminology {
 					'wpmultisite-provision'  => __( '薇晓朵站群蓝图', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 					'wpmultisite-sync'       => __( '薇晓朵站群同步', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 					'wpmultisite-commerce'   => __( '薇晓朵店群', 'wp-multisite-dashboard' ),
+					'wpmultisite-directory'  => __( '薇晓朵站群目录', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology
 				),
 				'menu_labels'   => array(
 					'wpmultisite-core'      => __( '核心', 'wp-multisite-dashboard' ),
@@ -84,6 +85,7 @@ final class BrandTerminology {
 					'wpmultisite-provision' => __( '蓝图', 'wp-multisite-dashboard' ),
 					'wpmultisite-sync'      => __( '同步', 'wp-multisite-dashboard' ),
 					'wpmultisite-commerce'  => __( '店群', 'wp-multisite-dashboard' ),
+					'wpmultisite-directory' => __( '目录', 'wp-multisite-dashboard' ),
 				),
 			);
 		}
@@ -101,6 +103,7 @@ final class BrandTerminology {
 				'wpmultisite-provision'  => __( '文派多站点蓝图', 'wp-multisite-dashboard' ),
 				'wpmultisite-sync'       => __( '文派多站点同步', 'wp-multisite-dashboard' ),
 				'wpmultisite-commerce'   => __( '文派多站点电商', 'wp-multisite-dashboard' ),
+				'wpmultisite-directory'  => __( '文派多站点目录', 'wp-multisite-dashboard' ),
 			),
 			'menu_labels'   => array(
 				'wpmultisite-core'      => __( '核心', 'wp-multisite-dashboard' ),
@@ -109,6 +112,7 @@ final class BrandTerminology {
 				'wpmultisite-provision' => __( '蓝图', 'wp-multisite-dashboard' ),
 				'wpmultisite-sync'      => __( '同步', 'wp-multisite-dashboard' ),
 				'wpmultisite-commerce'  => __( '电商', 'wp-multisite-dashboard' ),
+				'wpmultisite-directory' => __( '目录', 'wp-multisite-dashboard' ),
 			),
 		);
 	}
@@ -160,6 +164,7 @@ final class BrandTerminology {
 			$text,
 			array(
 				'文派多站点电商'   => '薇晓朵店群',
+				'文派多站点目录'   => '薇晓朵站群目录', // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology
 				'文派多站点域名绑定' => '薇晓朵站群域名', // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'文派多站点'       => '薇晓朵站群', // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'多店铺'           => '店群',

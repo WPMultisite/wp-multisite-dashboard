@@ -32,6 +32,10 @@ final class WenPaiInstallTab {
 	 */
 	private ?InstallTab $core_tab = null;
 
+	public function __construct( ?AccountGate $gate = null ) {
+		unset( $gate );
+	}
+
 	/**
 	 * Boots the shared native `文派` tab with global single-owner deduplication.
 	 */
@@ -144,11 +148,15 @@ final class WenPaiInstallTab {
 		$items = array();
 		if ( function_exists( 'is_multisite' ) && is_multisite() ) {
 			foreach ( EcosystemServices::multisite_suite_plugins() as $slug => $m ) {
-				$items[ $slug ] = array(
+				$entry = array(
 					'name'     => (string) $m['name'],
 					'desc'     => (string) $m['tip'],
 					'homepage' => (string) $m['url'],
 				);
+				if ( ! empty( $m['version'] ) ) {
+					$entry['version'] = (string) $m['version'];
+				}
+				$items[ $slug ] = $entry;
 			}
 		}
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) && method_exists( '\\Wenpai_Admin_UI', 'affiliated_plugins_catalog' ) ) {

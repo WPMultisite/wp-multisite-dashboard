@@ -56,14 +56,12 @@ final class SettingsToolsTabs {
 		if ( 'workspace' === $tab ) {
 			$roles   = isset( $post['isolated_roles'] ) && is_array( $post['isolated_roles'] ) ? array_map( 'strval', wp_unslash( $post['isolated_roles'] ) ) : array();
 			$hidden  = isset( $post['hidden_system_widgets'] ) && is_array( $post['hidden_system_widgets'] ) ? array_map( 'strval', wp_unslash( $post['hidden_system_widgets'] ) ) : array();
-			$menus   = isset( $post['client_hidden_menus'] ) && is_array( $post['client_hidden_menus'] ) ? array_map( 'strval', wp_unslash( $post['client_hidden_menus'] ) ) : array();
 			$ann     = isset( $post['announcement'] ) && is_array( $post['announcement'] ) ? $post['announcement'] : array();
 			$contact = isset( $post['contact_info'] ) && is_array( $post['contact_info'] ) ? $post['contact_info'] : array();
-			return array(
+			$patch   = array(
 				'role_isolation_enabled' => ! empty( $post['role_isolation_enabled'] ),
 				'isolated_roles'         => $roles,
 				'hidden_system_widgets'  => $hidden,
-				'client_hidden_menus'    => $menus,
 				'announcement'           => array(
 					'enabled' => ! empty( $ann['enabled'] ),
 					'title'   => isset( $ann['title'] ) ? (string) wp_unslash( $ann['title'] ) : '',
@@ -76,6 +74,10 @@ final class SettingsToolsTabs {
 					$contact
 				),
 			);
+			if ( isset( $post['client_hidden_menus'] ) && is_array( $post['client_hidden_menus'] ) ) {
+				$patch['client_hidden_menus'] = array_map( 'strval', wp_unslash( $post['client_hidden_menus'] ) );
+			}
+			return $patch;
 		}
 		if ( 'plugins' === $tab ) {
 			return array( 'ai_brief_enabled' => ! empty( $post['ai_brief_enabled'] ) );
@@ -145,7 +147,7 @@ final class SettingsToolsTabs {
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			$commercial  = ! $hide_wl && ! empty( $brand['commercial'] );
 			$suite_title = $hide_wl ? __( '多站点套件', 'wp-multisite-dashboard' ) : ( $commercial ? __( '薇晓朵站群套件', 'wp-multisite-dashboard' ) : __( '文派多站点套件', 'wp-multisite-dashboard' ) ); // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology
-			\Wenpai_Admin_UI::card_open( array( 'title' => $suite_title, 'sub' => __( '与多站点核心、域名绑定、蓝图、跨站同步及多站点电商模块自动协同。', 'wp-multisite-dashboard' ), 'tile' => false ) );
+			\Wenpai_Admin_UI::card_open( array( 'title' => $suite_title, 'sub' => __( '与多站点核心、域名绑定、蓝图、跨站同步、多站点电商及站点目录模块自动协同。', 'wp-multisite-dashboard' ), 'tile' => false ) );
 			self::render_plugin_group_rows( $suite_list, $hide_wl, $commercial );
 			\Wenpai_Admin_UI::card_close();
 			echo '<form method="post" action="' . esc_url( $post_url ) . '"><input type="hidden" name="action" value="wpmud_save_settings" /><input type="hidden" name="wpmud_tab" value="plugins" />';
@@ -184,7 +186,7 @@ final class SettingsToolsTabs {
 	 * @param bool                                 $hide_wl Whether white-label hides vendor links.
 	 */
 	private static function render_plugin_group_rows( array $items, bool $hide_wl, bool $commercial = false ): void {
-		$suite_pages = array( 'wpmultisite-core' => 'wpmultisite-core', 'wp-domain-mapping' => 'domain-mapping', 'wpmultisite-provision' => 'wpmultisite-provision', 'wpmultisite-sync' => 'wpmultisite-sync', 'wpmultisite-commerce' => 'wpmultisite-commerce' );
+		$suite_pages = array( 'wpmultisite-core' => 'wpmultisite-core', 'wp-domain-mapping' => 'domain-mapping', 'wpmultisite-provision' => 'wpmultisite-provision', 'wpmultisite-sync' => 'wpmultisite-sync', 'wpmultisite-commerce' => 'wpmultisite-commerce', 'wpmultisite-directory' => 'wpmultisite-directory' );
 		$eco_pages   = array( 'wp-china-yes' => 'wp-china-yes', 'wpmind' => 'wpmind-network', 'wpbee' => 'wpbee-network', 'wpcaptcha' => 'wpcaptcha-network', 'feimail-smtp' => 'feimail-smtp-network' );
 		foreach ( $items as $slug => $item ) {
 			if ( 'active' === $item['status'] ) {

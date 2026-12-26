@@ -102,6 +102,9 @@ final class AdminSkin {
 	 * @return void
 	 */
 	public function track_recent_site(): void {
+		if ( ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) || ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) ) {
+			return;
+		}
 		if ( function_exists( 'is_network_admin' ) && is_network_admin() ) {
 			return;
 		}
@@ -217,6 +220,8 @@ final class AdminSkin {
 						'connectAuth'      => __( '连接授权', 'wp-multisite-dashboard' ),
 						'fullReport'       => __( '查看完整报告', 'wp-multisite-dashboard' ),
 						'openWorkspace'    => __( '工作空间', 'wp-multisite-dashboard' ),
+						'viewSwitchError'  => __( '切换视图失败，请稍后重试。', 'wp-multisite-dashboard' ),
+						'freeLayout'       => __( '自由排版', 'wp-multisite-dashboard' ),
 					),
 				)
 			);

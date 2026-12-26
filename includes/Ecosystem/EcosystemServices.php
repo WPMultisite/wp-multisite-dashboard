@@ -266,8 +266,13 @@ final class EcosystemServices {
 
 	/** @return array<string, mixed>|\WP_Error */
 	public static function set_service_enabled( string $service_id, bool $enabled ) {
+		$manifest = self::manifest();
+		if ( ! isset( $manifest[ $service_id ] ) ) { return new \WP_Error( 'wpmud_unknown_service', __( '未找到指定的生态服务。', 'wp-multisite-dashboard' ), array( 'status' => 400 ) ); }
 		$guard = self::guard();
 		if ( null !== $guard ) { return $guard->set_service_enabled( $service_id, $enabled ); }
+		$tier = (int) ( $manifest[ $service_id ]['tier'] ?? 2 );
+		if ( 0 === $tier && ! $enabled ) { return new \WP_Error( 'wpmud_service_locked', __( '核心安全更新与授权底线不可禁用。', 'wp-multisite-dashboard' ), array( 'status' => 403 ) ); }
+		if ( $tier > 0 && self::is_offline_mode_forced() && $enabled ) { return new \WP_Error( 'wpmud_offline_locked', __( '当前已开启离线锁定，无法启用外部服务。', 'wp-multisite-dashboard' ), array( 'status' => 403 ) ); }
 		$map                = Options::get( 'ecosystem_services', array() );
 		$map                = is_array( $map ) ? $map : array();
 		$map[ $service_id ] = $enabled;
@@ -333,6 +338,7 @@ final class EcosystemServices {
 			'wpmultisite-provision' => array( 'name' => __( '文派多站点蓝图', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-provision/wpmultisite-provision.php', 'const' => 'WPMU_PROVISION_VERSION', 'tip' => __( '支持站点蓝图模板、批量开站与分批站点克隆。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
 			'wpmultisite-sync'      => array( 'name' => __( '文派多站点同步', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-sync/wpmultisite-sync.php', 'const' => 'WPMU_SYNC_VERSION', 'tip' => __( '跨站队列同步设计资产、菜单页脚、配置与角色，支持 30 天快照回滚。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
 			'wpmultisite-commerce'  => array( 'name' => __( '文派多站点电商', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-commerce/wpmultisite-commerce.php', 'const' => 'WPMU_COMMERCE_VERSION', 'tip' => __( '提供 WooCommerce 多店铺订单总账、商品分发与风险巡检。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com' ),
+			'wpmultisite-directory' => array( 'name' => __( '文派多站点目录', 'wp-multisite-dashboard' ), 'icon' => 'wpmultisite', 'file' => 'wpmultisite-directory/wpmultisite-directory.php', 'const' => 'WPMU_DIRECTORY_VERSION', 'version' => '1.0.0', 'tip' => __( '提供全网公开站点黄页、分站导航、分类筛选与 O(1) 缓存站点目录组件。', 'wp-multisite-dashboard' ), 'url' => 'https://wpmultisite.com/plugins/wpmultisite-directory' ),
 		);
 		return self::detect_plugin_states( $defs );
 	}
@@ -383,8 +389,9 @@ final class EcosystemServices {
 				'icon'   => $d['icon'],
 				'file'   => $file,
 				'tip'    => $d['tip'],
-				'url'    => $d['url'],
-				'status' => $status,
+				'url'     => $d['url'],
+				'version' => (string) ( $d['version'] ?? '' ),
+				'status'  => $status,
 			);
 		}
 		return $result;

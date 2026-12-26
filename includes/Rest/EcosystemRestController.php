@@ -131,17 +131,17 @@ final class EcosystemRestController {
 	 */
 	public function handle_save_services( $request ): array {
 		$preset = trim( $this->param_string( $request, 'preset' ) );
-		$patch  = array();
 		if ( in_array( $preset, array( EcosystemServices::PRESET_OFFLINE, EcosystemServices::PRESET_OPENSOURCE, EcosystemServices::PRESET_FULL ), true ) ) {
-			$patch['ecosystem_preset']   = $preset;
-			$patch['ecosystem_services'] = EcosystemServices::preset_map( $preset );
+			EcosystemServices::apply_preset( $preset );
 		}
 		$raw_map = $this->param_raw( $request, 'services' );
 		if ( is_array( $raw_map ) ) {
-			$patch['ecosystem_services'] = $raw_map;
-		}
-		if ( array() !== $patch ) {
-			Options::update( $patch );
+			foreach ( $raw_map as $sid => $on ) {
+				$clean_id = (string) preg_replace( '/[^a-z0-9_-]/', '', strtolower( trim( (string) $sid ) ) );
+				if ( '' !== $clean_id ) {
+					EcosystemServices::set_service_enabled( $clean_id, (bool) $on );
+				}
+			}
 		}
 		return $this->handle_get_services();
 	}

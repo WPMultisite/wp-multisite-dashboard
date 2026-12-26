@@ -119,7 +119,7 @@ final class DemoSuiteSeeder {
 		$manifest = is_array( $manifest ) ? $manifest : array();
 
 		$order_ids = isset( $manifest['seeded_order_ids'] ) && is_array( $manifest['seeded_order_ids'] ) ? $manifest['seeded_order_ids'] : array();
-		if ( ! empty( $order_ids ) && isset( $wpdb ) && class_exists( 'WPMU_Woo_Ledger' ) ) {
+		if ( ! empty( $order_ids ) && isset( $wpdb ) && class_exists( 'WPMU_Woo_Ledger' ) && self::db_table_exists( \WPMU_Woo_Ledger::table_name() ) ) {
 			$table = \WPMU_Woo_Ledger::table_name();
 			$in    = implode( ',', array_map( 'intval', $order_ids ) );
 			if ( '' !== $in ) {
@@ -129,7 +129,7 @@ final class DemoSuiteSeeder {
 		}
 
 		$domains = isset( $manifest['seeded_domains'] ) && is_array( $manifest['seeded_domains'] ) ? $manifest['seeded_domains'] : array();
-		if ( ! empty( $domains ) && isset( $wpdb ) && defined( 'WP_DOMAIN_MAPPING_TABLE_DOMAINS' ) ) {
+		if ( ! empty( $domains ) && isset( $wpdb ) && defined( 'WP_DOMAIN_MAPPING_TABLE_DOMAINS' ) && ( ! function_exists( 'dm_table_exists' ) || dm_table_exists( 'domains' ) ) ) {
 			$table = $wpdb->base_prefix . WP_DOMAIN_MAPPING_TABLE_DOMAINS;
 			foreach ( $domains as $dom ) {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -288,8 +288,8 @@ final class DemoSuiteSeeder {
 					'body'    => '本周六凌晨 02:00–03:00 执行全网例行备份与索引优化，期间子站前台访问不受影响。',
 				),
 				'quick_links'   => array(
-					array( 'label' => '多站点使用文档', 'url' => 'https://docs.cocobook.com/' ),
-					array( 'label' => '薇晓朵技术支持', 'url' => 'https://www.weixiaoduo.com/' ),
+					array( 'title' => '多站点使用文档', 'url' => 'https://docs.cocobook.com/', 'new_tab' => true ),
+					array( 'title' => '薇晓朵技术支持', 'url' => 'https://www.weixiaoduo.com/', 'new_tab' => true ),
 				),
 				'network_todos' => array(
 					array( 'id' => 'td_ssl_global', 'text' => '核查 global.wenpai.org 证书自动续期', 'done' => false ),
@@ -383,8 +383,10 @@ final class DemoSuiteSeeder {
 	private static function flush_caches(): void {
 		if ( function_exists( 'delete_site_transient' ) ) {
 			delete_site_transient( 'wpmu_core_network_overview' );
-			delete_site_transient( 'wpmu_dashboard_network_snapshot' );
+			delete_site_transient( \WPMU_Dashboard\Data\SnapshotRunner::SNAPSHOT_TRANSIENT );
+			delete_site_transient( \WPMU_Dashboard\Data\SnapshotRunner::STALE_TRANSIENT );
 		}
+		\WPMU_Dashboard\Data\CoreBridgeProvider::flush_cache();
 		if ( class_exists( Plugin::class ) ) {
 			Plugin::instance()->snapshot_runner()->run_batch();
 		}

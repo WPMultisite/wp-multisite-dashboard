@@ -75,12 +75,27 @@ final class NetworkExtraWidgets {
 				'failed'    => array( __( '失败', 'wp-multisite-dashboard' ), 'is-bad' ),
 				'cancelled' => array( __( '已取消', 'wp-multisite-dashboard' ), 'is-mute' ),
 			);
+			$type_map = array(
+				'network_snapshot'      => __( '网络快照同步', 'wp-multisite-dashboard' ),
+				'policy_drift_audit'    => __( '配置漂移审计', 'wp-multisite-dashboard' ),
+				'audit_drift'           => __( '配置漂移审计', 'wp-multisite-dashboard' ),
+				'plugin_batch_activate' => __( '批量启用插件', 'wp-multisite-dashboard' ),
+				'batch_create'          => __( '批量开站任务', 'wp-multisite-dashboard' ),
+				'clone_site'            => __( '站点克隆任务', 'wp-multisite-dashboard' ),
+			);
 			foreach ( $jobs as $job ) {
-				$raw_st = strtolower( (string) ( $job['status'] ?? 'done' ) );
-				$meta   = $st_map[ $raw_st ] ?? array( $raw_st, 'is-mute' );
-				$html  .= '<tr><td>' . esc_html( (string) ( $job['label'] ?? $job['id'] ?? '-' ) ) . '</td>';
-				$html  .= '<td><span class="wpmud-pill ' . esc_attr( $meta[1] ) . '">' . esc_html( $meta[0] ) . '</span></td>';
-				$html  .= '<td class="wpmud-num-col">' . esc_html( (string) ( $job['processed'] ?? 0 ) ) . '</td></tr>';
+				$raw_st   = strtolower( (string) ( $job['status'] ?? 'done' ) );
+				$meta     = $st_map[ $raw_st ] ?? array( $raw_st, 'is-mute' );
+				$raw_type = (string) ( $job['type'] ?? '' );
+				$label    = (string) ( $job['label'] ?? ( is_array( $job['meta'] ?? null ) ? ( $job['meta']['title'] ?? '' ) : '' ) );
+				if ( '' === trim( $label ) ) {
+					$label = $type_map[ $raw_type ] ?? ( '' !== $raw_type ? $raw_type : (string) ( $job['job_id'] ?? $job['id'] ?? '-' ) );
+				}
+				$prog     = is_array( $job['progress'] ?? null ) ? $job['progress'] : array();
+				$proc_str = isset( $job['processed'] ) ? (string) (int) $job['processed'] : ( isset( $prog['total'] ) && (int) $prog['total'] > 0 ? ( (int) ( $prog['completed'] ?? 0 ) . '/' . (int) $prog['total'] ) : (string) (int) ( $prog['completed'] ?? 0 ) );
+				$html    .= '<tr><td>' . esc_html( $label ) . '</td>';
+				$html    .= '<td><span class="wpmud-pill ' . esc_attr( $meta[1] ) . '">' . esc_html( $meta[0] ) . '</span></td>';
+				$html    .= '<td class="wpmud-num-col">' . esc_html( $proc_str ) . '</td></tr>';
 			}
 			$html .= '</tbody></table>';
 		}

@@ -39,7 +39,7 @@ final class WidgetCatalog {
 				'name'            => __( '标准版', 'wp-multisite-dashboard' ),
 				'group_label'     => __( '文派多站点', 'wp-multisite-dashboard' ),
 				'description'     => __( '精简全网概览、活跃趋势、站点健康与快捷启动台，与多站点套件挂件自然协同。', 'wp-multisite-dashboard' ),
-				'network_widgets' => array( 'kpi_strip', 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad' ),
+				'network_widgets' => array( 'kpi_strip', 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad', 'wpmu_directory_overview' ),
 				'subsite_widgets' => array( 'store_kpi_strip', 'quick_shortcuts', 'pending_queue', 'hq_notice_support' ),
 				'unlocked'        => true,
 				'lock_reason'     => '',
@@ -50,7 +50,7 @@ final class WidgetCatalog {
 				'name'            => __( '运维增强版', 'wp-multisite-dashboard' ),
 				'group_label'     => __( '文派多站点', 'wp-multisite-dashboard' ),
 				'description'     => __( '强化异常站点告警、运行环境、运维待办与生态服务诊断，面向多站点运维团队。', 'wp-multisite-dashboard' ),
-				'network_widgets' => array( 'kpi_strip', 'health_ring_anomalies', 'recent_jobs', 'network_todo', 'ecosystem_status', 'recent_network_activity', 'site_launchpad' ),
+				'network_widgets' => array( 'kpi_strip', 'health_ring_anomalies', 'recent_jobs', 'network_todo', 'ecosystem_status', 'recent_network_activity', 'site_launchpad', 'wpmu_directory_overview' ),
 				'subsite_widgets' => array( 'store_kpi_strip', 'pending_queue', 'quick_shortcuts', 'hq_notice_support' ),
 				'unlocked'        => true,
 				'lock_reason'     => '',
@@ -61,7 +61,7 @@ final class WidgetCatalog {
 				'name'            => __( '企业站群版', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'group_label'     => __( '薇晓朵站群', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'description'     => __( '总部通知、品牌白标工作台与标准化客户快捷导航，面向集团与代理商交付。', 'wp-multisite-dashboard' ),
-				'network_widgets' => array( 'kpi_strip', 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad', 'announcement_board', 'quick_links', 'ai_daily_brief' ),
+				'network_widgets' => array( 'kpi_strip', 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad', 'wpmu_directory_overview', 'announcement_board', 'quick_links', 'ai_daily_brief' ),
 				'subsite_widgets' => array( 'store_kpi_strip', 'quick_shortcuts', 'pending_queue', 'hq_notice_support' ),
 				'unlocked'        => in_array( 'enterprise', $allowed_commercial, true ),
 				'lock_reason'     => $lock_msg,
@@ -72,7 +72,7 @@ final class WidgetCatalog {
 				'name'            => __( '电商与零售版', 'wp-multisite-dashboard' ),
 				'group_label'     => __( '薇晓朵站群', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'description'     => __( '面向多店铺网络，强化子站营收曲线、待处理订单与商品快捷入口。', 'wp-multisite-dashboard' ),
-				'network_widgets' => array( 'kpi_strip', 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad', 'quick_links', 'ai_daily_brief' ),
+				'network_widgets' => array( 'kpi_strip', 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad', 'wpmu_directory_overview', 'quick_links', 'ai_daily_brief' ),
 				'subsite_widgets' => array( 'store_kpi_strip', 'store_revenue_chart', 'quick_shortcuts', 'pending_queue', 'hq_notice_support' ),
 				'unlocked'        => in_array( 'commerce', $allowed_commercial, true ),
 				'lock_reason'     => $lock_msg,
@@ -83,7 +83,7 @@ final class WidgetCatalog {
 				'name'            => __( '多城市分站版', 'wp-multisite-dashboard' ),
 				'group_label'     => __( '薇晓朵站群', 'wp-multisite-dashboard' ), // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'description'     => __( '面向区域与多城市分站网络，聚焦分站健康巡检、批量任务与总部公告分发。', 'wp-multisite-dashboard' ),
-				'network_widgets' => array( 'kpi_strip', 'health_ring_anomalies', 'site_launchpad', 'network_activity_chart', 'recent_jobs', 'announcement_board', 'ai_daily_brief' ),
+				'network_widgets' => array( 'kpi_strip', 'health_ring_anomalies', 'site_launchpad', 'wpmu_directory_overview', 'network_activity_chart', 'recent_jobs', 'announcement_board', 'ai_daily_brief' ),
 				'subsite_widgets' => array( 'store_kpi_strip', 'quick_shortcuts', 'pending_queue', 'hq_notice_support' ),
 				'unlocked'        => in_array( 'multicity', $allowed_commercial, true ),
 				'lock_reason'     => $lock_msg,

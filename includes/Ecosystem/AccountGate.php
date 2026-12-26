@@ -167,7 +167,7 @@ final class AccountGate {
 	public function detect_suite_edition(): array {
 		$eco    = $this->suite->detect_ecosystem();
 		$active = array();
-		foreach ( array( 'wpmultisite-core', 'wp-domain-mapping', 'wpmultisite-provision', 'wpmultisite-sync', 'wpmultisite-commerce' ) as $slug ) {
+		foreach ( array( 'wpmultisite-core', 'wp-domain-mapping', 'wpmultisite-provision', 'wpmultisite-sync', 'wpmultisite-commerce', 'wpmultisite-directory' ) as $slug ) {
 			if ( ! empty( $eco[ $slug ] ) ) {
 				$active[] = $slug;
 			}
@@ -175,7 +175,7 @@ final class AccountGate {
 		if ( ! empty( $eco['wpmultisite-commerce'] ) ) {
 			return array( 'matched_edition' => 'commerce', 'matched_label' => __( '电商与零售版', 'wp-multisite-dashboard' ), 'suite_active' => $active );
 		}
-		if ( ! empty( $eco['wpmultisite-provision'] ) && ( ! empty( $eco['wpmultisite-sync'] ) || ! empty( $eco['wp-domain-mapping'] ) ) ) {
+		if ( ! empty( $eco['wpmultisite-provision'] ) && ( ! empty( $eco['wpmultisite-sync'] ) || ! empty( $eco['wp-domain-mapping'] ) || ! empty( $eco['wpmultisite-directory'] ) ) ) {
 			return array( 'matched_edition' => 'multicity', 'matched_label' => __( '多城市分站版', 'wp-multisite-dashboard' ), 'suite_active' => $active );
 		}
 		if ( ! empty( $eco['wpmultisite-core'] ) && ( ! empty( $eco['wpmultisite-sync'] ) || ! empty( $eco['wp-domain-mapping'] ) ) ) {
@@ -215,7 +215,7 @@ final class AccountGate {
 		$eco        = $this->suite->detect_ecosystem();
 		$allowed    = $this->get_allowed_commercial_editions();
 		$has_woo    = class_exists( 'WooCommerce', false ) || defined( 'WC_VERSION' ) || ! empty( $eco['wpmultisite-commerce'] );
-		$has_ops    = ! empty( $eco['wpmultisite-core'] ) || ! empty( $eco['wpmultisite-sync'] ) || ! empty( $eco['wpmultisite-provision'] );
+		$has_ops    = ! empty( $eco['wpmultisite-core'] ) || ! empty( $eco['wpmultisite-sync'] ) || ! empty( $eco['wpmultisite-provision'] ) || ! empty( $eco['wpmultisite-directory'] );
 		$site_count = function_exists( 'get_sites' ) ? (int) get_sites( array( 'count' => true ) ) : 0;
 
 		if ( array() !== $allowed ) {

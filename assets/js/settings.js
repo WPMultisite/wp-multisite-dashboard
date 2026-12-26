@@ -24,8 +24,8 @@
 			card.classList.toggle('is-on', match);
 			card.classList.toggle('is-selected', match);
 		});
-		syncScope('network', p.network || []);
-		syncScope('subsite', p.subsite || []);
+		syncScope('network', p.network_widgets || p.network || []);
+		syncScope('subsite', p.subsite_widgets || p.subsite || []);
 	}
 
 	function syncScope(scope, enabledIds) {
