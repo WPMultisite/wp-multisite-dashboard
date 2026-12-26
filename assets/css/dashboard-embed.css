@@ -1688,22 +1688,49 @@
 
 .wpmud-w-mod-grid {
 	flex: 1;
+	width: 100%;
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
-	gap: var(--wenpai-space-1-5);
+	gap: var(--wenpai-space-2);
 }
 
 .wpmud-w-mod-tile {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: var(--wenpai-space-1);
-	padding: var(--wenpai-space-1-5) var(--wenpai-space-1);
-	border-radius: var(--wpmud-radius-sm);
+	gap: var(--wenpai-space-1-5);
+	padding: var(--wenpai-space-2-5) var(--wenpai-space-1-5);
+	border-radius: var(--wpmud-radius-md);
 	background: var(--wpmud-surface-soft);
 	color: var(--wpmud-ink-2);
 	font-size: 12px;
 	line-height: 1.25;
+}
+
+.wpmud-w-quiet-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.wpmud-w-quiet-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wenpai-space-3);
+	padding: var(--wenpai-space-2-5) 0;
+	border-bottom: 1px solid var(--wpmud-line-soft);
+}
+
+.wpmud-w-quiet-item:first-child {
+	padding-top: 0;
+}
+
+.wpmud-w-quiet-item:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
 }
 
 .wpmud-w-mod-tile.is-on {
@@ -1773,6 +1800,17 @@
 	height: 52px;
 	flex-shrink: 0;
 	display: block;
+}
+
+.wpmud-w-site-summary {
+	display: block;
+	margin-top: var(--wenpai-space-1);
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--wpmud-ink-3);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .wpmud-w-site-matrix {
