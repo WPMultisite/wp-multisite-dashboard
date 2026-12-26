@@ -129,13 +129,18 @@ final class AdminSkin {
 
 		// 1. Always enqueue admin-skin.css when global chrome is active; canvas rules self-scope via :not(.wpmud-skin-bypass).
 		if ( $this->is_chrome_active() || ! $this->bypass_guard->should_bypass() ) {
+			$skin_deps = array();
 			if ( class_exists( '\\Wenpai_Admin_Loader', false ) ) {
 				\Wenpai_Admin_Loader::enqueue( array( 'full' => false ) );
+			}
+			$tok_handle = $this->enqueue_kit_tokens();
+			if ( '' !== $tok_handle ) {
+				$skin_deps[] = $tok_handle;
 			}
 			wp_enqueue_style(
 				'wpmud-admin-skin',
 				WP_MSD_PLUGIN_URL . 'assets/css/admin-skin.css',
-				array(),
+				$skin_deps,
 				WP_MSD_VERSION
 			);
 			$brand = $this->account_gate->get_brand_identity();
@@ -308,5 +313,29 @@ final class AdminSkin {
 			return esc_html( $brand['footer_text'] );
 		}
 		return $text;
+	}
+
+	/**
+	 * Enqueues wenpai-tokens.css (tokens only, no full shell CSS) on out-of-shell host chrome screens.
+	 *
+	 * @return string Registered style handle, or empty string if unavailable.
+	 */
+	private function enqueue_kit_tokens(): string {
+		$handle = class_exists( '\\Wenpai_Admin_Loader', false ) ? \Wenpai_Admin_Loader::TOKENS_HANDLE : 'wenpai-admin-ui-tokens';
+		$dir    = function_exists( 'wenpai_admin_ui_winner_dir' ) ? (string) wenpai_admin_ui_winner_dir() : '';
+		if ( '' === $dir && defined( 'WP_MSD_PLUGIN_DIR' ) ) {
+			$dir = rtrim( WP_MSD_PLUGIN_DIR, '/' ) . '/lib/wenpai-admin-ui';
+		}
+		if ( '' === $dir || ! is_readable( $dir . '/css/wenpai-tokens.css' ) ) {
+			return '';
+		}
+		if ( function_exists( 'wp_register_style' ) && function_exists( 'plugins_url' ) && ( ! function_exists( 'wp_style_is' ) || ! wp_style_is( $handle, 'registered' ) ) ) {
+			$ver = isset( $GLOBALS['wenpai_admin_ui_winner']['version'] ) ? (string) $GLOBALS['wenpai_admin_ui_winner']['version'] : WP_MSD_VERSION;
+			wp_register_style( $handle, plugins_url( 'css/wenpai-tokens.css', $dir . '/VERSION' ), array(), $ver );
+		}
+		if ( function_exists( 'wp_enqueue_style' ) ) {
+			wp_enqueue_style( $handle );
+		}
+		return $handle;
 	}
 }
