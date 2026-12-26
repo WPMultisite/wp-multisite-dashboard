@@ -188,69 +188,19 @@ final class RestController {
 	 * @return array<string, mixed>
 	 */
 	public function handle_sites_search( $request ): array {
-		$search   = trim( $this->param_string( $request, 'search' ) );
-		$status   = trim( $this->param_string( $request, 'status', 'all' ) );
-		$page     = max( 1, $this->param_int( $request, 'page', 1 ) );
-		$per_page = max( 1, min( 50, $this->param_int( $request, 'per_page', 12 ) ) );
-		$starred  = UserPreferences::get_starred_sites();
-		$recent   = UserPreferences::get_recent_sites();
-
-		if ( function_exists( 'is_super_admin' ) && is_super_admin() && function_exists( 'current_user_can' ) && current_user_can( 'manage_network' ) ) {
-			$result = $this->provider->search_sites(
-				array(
-					'search'   => $search,
-					'status'   => $status,
-					'page'     => $page,
-					'per_page' => $per_page,
-				)
-			);
-			foreach ( $result['sites'] as &$site ) {
-				$bid             = (int) ( $site['blog_id'] ?? 0 );
-				$site['starred'] = in_array( $bid, $starred, true );
-				$site['recent']  = in_array( $bid, $recent, true );
-			}
-			unset( $site );
-			return $result;
+		$scope = trim( $this->param_string( $request, 'scope', '' ) );
+		if ( '' === $scope ) {
+			$scope = trim( $this->param_string( $request, 'filter', 'all' ) );
 		}
-
-		$uid   = function_exists( 'get_current_user_id' ) ? (int) get_current_user_id() : 0;
-		$blogs = ( $uid > 0 && function_exists( 'get_blogs_of_user' ) ) ? (array) get_blogs_of_user( $uid ) : array();
-		$items = array();
-		foreach ( $blogs as $blog ) {
-			if ( ! is_object( $blog ) ) {
-				continue;
-			}
-			$bid    = (int) ( $blog->userblog_id ?? 0 );
-			$name   = (string) ( $blog->blogname ?? '' );
-			$domain = (string) ( $blog->domain ?? '' );
-			$path   = (string) ( $blog->path ?? '/' );
-			$hay    = strtolower( $name . ' ' . $domain . $path );
-			if ( '' !== $search && false === strpos( $hay, strtolower( $search ) ) ) {
-				continue;
-			}
-			$site_url = (string) ( $blog->siteurl ?? '' );
-			$title    = '' !== $name ? $name : ( $domain . $path );
-			$items[]  = array(
-				'blog_id'   => $bid,
-				'title'     => $title,
-				'name'      => $title,
-				'domain'    => $domain,
-				'path'      => $path,
-				'status'    => 'public',
-				'site_url'  => $site_url,
-				'home_url'  => $site_url,
-				'admin_url' => '' !== $site_url ? rtrim( $site_url, '/' ) . '/wp-admin/' : '',
-				'starred'   => in_array( $bid, $starred, true ),
-				'recent'    => in_array( $bid, $recent, true ),
-			);
-		}
-		$total = count( $items );
-		return array(
-			'sites'       => array_slice( $items, ( $page - 1 ) * $per_page, $per_page ),
-			'total'       => $total,
-			'page'        => $page,
-			'per_page'    => $per_page,
-			'total_pages' => max( 1, (int) ceil( $total / $per_page ) ),
+		return SiteSearchHelper::search(
+			$this->provider,
+			array(
+				'search'   => trim( $this->param_string( $request, 'search' ) ),
+				'status'   => trim( $this->param_string( $request, 'status', 'all' ) ),
+				'scope'    => $scope,
+				'page'     => max( 1, $this->param_int( $request, 'page', 1 ) ),
+				'per_page' => max( 1, min( 50, $this->param_int( $request, 'per_page', 12 ) ) ),
+			)
 		);
 	}
 

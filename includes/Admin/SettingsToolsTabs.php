@@ -76,6 +76,11 @@ final class SettingsToolsTabs {
 			);
 			if ( isset( $post['client_hidden_menus'] ) && is_array( $post['client_hidden_menus'] ) ) {
 				$patch['client_hidden_menus'] = array_map( 'strval', wp_unslash( $post['client_hidden_menus'] ) );
+			} elseif ( ! empty( $post['wpmud_hidden_menus_present'] ) ) {
+				$patch['client_hidden_menus'] = array();
+			}
+			if ( ! empty( $post['wpmud_quick_links_present'] ) || ( isset( $post['quick_links'] ) && is_array( $post['quick_links'] ) ) ) {
+				$patch['quick_links'] = WorkspaceQuickLinksSection::extract_from_post( $post );
 			}
 			return $patch;
 		}
@@ -147,7 +152,11 @@ final class SettingsToolsTabs {
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			$commercial  = ! $hide_wl && ! empty( $brand['commercial'] );
 			$suite_title = $hide_wl ? __( '多站点套件', 'wp-multisite-dashboard' ) : ( $commercial ? __( '薇晓朵站群套件', 'wp-multisite-dashboard' ) : __( '文派多站点套件', 'wp-multisite-dashboard' ) ); // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology
-			\Wenpai_Admin_UI::card_open( array( 'title' => $suite_title, 'sub' => __( '与多站点核心、域名绑定、蓝图、跨站同步、多站点电商及站点目录模块自动协同。', 'wp-multisite-dashboard' ), 'tile' => false ) );
+			$suite_sub   = \WPMU_Dashboard\Ecosystem\BrandTerminology::adapt_copy(
+				__( '与多站点核心、域名绑定、蓝图、跨站同步、多站点电商及站点目录模块自动协同。', 'wp-multisite-dashboard' ),
+				$commercial
+			);
+			\Wenpai_Admin_UI::card_open( array( 'title' => $suite_title, 'sub' => $suite_sub, 'tile' => false ) );
 			self::render_plugin_group_rows( $suite_list, $hide_wl, $commercial );
 			\Wenpai_Admin_UI::card_close();
 			echo '<form method="post" action="' . esc_url( $post_url ) . '"><input type="hidden" name="action" value="wpmud_save_settings" /><input type="hidden" name="wpmud_tab" value="plugins" />';
@@ -202,7 +211,15 @@ final class SettingsToolsTabs {
 			}
 			$title    = $hide_wl ? preg_replace( '/^文派/', '', (string) $item['name'] ) : \WPMU_Dashboard\Ecosystem\BrandTerminology::adapt_copy( (string) $item['name'], $commercial );
 			$row_args = array( 'title' => (string) $title, 'tip' => $item['tip'], 'pill' => $pill, 'control_html' => $ctl );
-			$row_args[ 'wpmultisite' === $item['icon'] ? 'icon_html' : 'icon' ] = 'wpmultisite' === $item['icon'] ? \WPMU_Dashboard\Icons\GutenbergIcons::brand_logo_svg( 18 ) : $item['icon'];
+			if ( 'wpmultisite' === $item['icon'] ) {
+				if ( $hide_wl ) {
+					$row_args['icon'] = 'plug';
+				} else {
+					$row_args['icon_html'] = \WPMU_Dashboard\Icons\GutenbergIcons::brand_logo_svg( 18 );
+				}
+			} else {
+				$row_args['icon'] = $item['icon'];
+			}
 			\Wenpai_Admin_UI::row( $row_args );
 		}
 	}

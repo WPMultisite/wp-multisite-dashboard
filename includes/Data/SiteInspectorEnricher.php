@@ -54,8 +54,20 @@ final class SiteInspectorEnricher {
 		$summary['edit_url']         = function_exists( 'network_admin_url' )
 			? (string) network_admin_url( 'site-info.php?id=' . $blog_id )
 			: '';
+		$summary['users_url']        = function_exists( 'network_admin_url' )
+			? (string) network_admin_url( 'site-users.php?id=' . $blog_id )
+			: '';
 
-		$summary['local'] = ( is_object( $site_obj ) || ! empty( $summary['found'] ) || ! function_exists( 'get_site' ) ) ? self::read_local_site_facts( $blog_id ) : self::read_local_site_facts( 0 );
+		$local            = ( is_object( $site_obj ) || ! empty( $summary['found'] ) || ! function_exists( 'get_site' ) )
+			? self::read_local_site_facts( $blog_id, $summary )
+			: self::read_local_site_facts( 0, $summary );
+		if ( function_exists( 'apply_filters' ) ) {
+			$ext_local = apply_filters( 'wpmu_dashboard_site_inspector_local', $local, $blog_id, $summary );
+			if ( is_array( $ext_local ) ) {
+				$local = array_merge( $local, $ext_local );
+			}
+		}
+		$summary['local'] = $local;
 
 		$account   = $account_gate->get_wxd_account_status();
 		$brand     = $account_gate->get_brand_identity();
@@ -95,19 +107,64 @@ final class SiteInspectorEnricher {
 	/**
 	 * Reads lightweight real local metadata for one subsite via a single switch_to_blog.
 	 *
-	 * @param int $blog_id Target blog ID.
+	 * @param int                  $blog_id Target blog ID.
+	 * @param array<string, mixed> $summary Base summary array.
 	 * @return array<string, mixed>
 	 */
-	private static function read_local_site_facts( int $blog_id ): array {
+	private static function read_local_site_facts( int $blog_id, array $summary = array() ): array {
+		$host        = trim( (string) ( $summary['domain'] ?? '' ) . ( ( '/' !== (string) ( $summary['path'] ?? '/' ) ) ? (string) ( $summary['path'] ?? '' ) : '' ) );
+		$home_url    = (string) ( $summary['home_url'] ?? $summary['site_url'] ?? '' );
+		$ssl_active  = 0 === stripos( $home_url, 'https://' );
+		$is_mapped   = false;
+		$primary_dom = $host;
+		$ssl_label   = $ssl_active ? __( 'HTTPS 已启用', 'wp-multisite-dashboard' ) : __( 'HTTP 访问', 'wp-multisite-dashboard' );
+
+		if ( $blog_id > 0 && function_exists( 'dm_get_domains_by_blog_id' ) ) {
+			$dm_rows = dm_get_domains_by_blog_id( $blog_id );
+			if ( is_array( $dm_rows ) && ! empty( $dm_rows ) ) {
+				$chosen = $dm_rows[0];
+				foreach ( $dm_rows as $r ) {
+					if ( 1 === (int) ( $r->active ?? 0 ) && ! empty( $r->domain ) ) {
+						$chosen = $r;
+						break;
+					}
+				}
+				if ( is_object( $chosen ) && ! empty( $chosen->domain ) ) {
+					$primary_dom = (string) $chosen->domain;
+					$is_mapped   = true;
+					if ( isset( $chosen->scheme ) && is_string( $chosen->scheme ) ) {
+						$ssl_active = 'https' === strtolower( trim( $chosen->scheme ) );
+						$ssl_label  = $ssl_active ? __( 'HTTPS 已启用', 'wp-multisite-dashboard' ) : __( 'HTTP 访问', 'wp-multisite-dashboard' );
+					}
+				}
+			}
+		}
+
+		$main_id      = function_exists( 'get_main_site_id' ) ? (int) get_main_site_id() : 1;
+		$managed_tags = array();
+		if ( $blog_id > 0 && $blog_id === $main_id ) {
+			$managed_tags[] = __( '网络主站', 'wp-multisite-dashboard' );
+		}
+		if ( $is_mapped ) {
+			$managed_tags[] = __( '独立域名', 'wp-multisite-dashboard' );
+		}
+
 		$facts = array(
-			'site_icon_url'  => '',
-			'theme_name'     => '-',
-			'locale'         => '-',
-			'locale_label'   => '-',
-			'posts_count'    => 0,
-			'pages_count'    => 0,
-			'active_plugins' => 0,
-			'search_visible' => true,
+			'site_icon_url'    => '',
+			'theme_name'       => '-',
+			'locale'           => '-',
+			'locale_label'     => '-',
+			'posts_count'      => 0,
+			'pages_count'      => 0,
+			'users_count'      => 0,
+			'active_plugins'   => 0,
+			'search_visible'   => true,
+			'primary_domain'   => $primary_dom,
+			'is_mapped_domain' => $is_mapped,
+			'ssl_active'       => $ssl_active,
+			'ssl_label'        => $ssl_label,
+			'sync_status'      => $blog_id === $main_id ? __( '网络主站', 'wp-multisite-dashboard' ) : __( '独立维护', 'wp-multisite-dashboard' ),
+			'managed_tags'     => $managed_tags,
 		);
 		if ( $blog_id <= 0 || ! function_exists( 'switch_to_blog' ) || ! function_exists( 'restore_current_blog' ) ) {
 			return $facts;
@@ -134,12 +191,22 @@ final class SiteInspectorEnricher {
 				$facts['search_visible'] = '0' !== (string) get_option( 'blog_public', '1' );
 				$plugs                   = get_option( 'active_plugins', array() );
 				$facts['active_plugins'] = is_array( $plugs ) ? count( $plugs ) : 0;
+				$sync_master             = get_option( '_bisheng_managed_master', '' );
+				$sync_ts                 = get_option( 'wpmu_sync_last_sync', '' );
+				if ( ! empty( $sync_master ) || ! empty( $sync_ts ) ) {
+					$facts['sync_status']    = __( '母版托管同步', 'wp-multisite-dashboard' );
+					$facts['managed_tags'][] = __( '已同步托管', 'wp-multisite-dashboard' );
+				}
 			}
 			if ( function_exists( 'wp_count_posts' ) ) {
 				$p                    = wp_count_posts( 'post' );
 				$pg                   = wp_count_posts( 'page' );
 				$facts['posts_count'] = is_object( $p ) ? (int) ( $p->publish ?? 0 ) : 0;
 				$facts['pages_count'] = is_object( $pg ) ? (int) ( $pg->publish ?? 0 ) : 0;
+			}
+			if ( function_exists( 'count_users' ) ) {
+				$uc                   = count_users();
+				$facts['users_count'] = is_array( $uc ) ? (int) ( $uc['total_users'] ?? 0 ) : 0;
 			}
 		} finally {
 			restore_current_blog();

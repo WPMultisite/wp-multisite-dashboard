@@ -21,8 +21,10 @@ body.wpmud-skin-active:not(.wpmud-skin-bypass) {
 	--wpmud-ink-2: var(--wenpai-ink-2);
 	--wpmud-ink-3: var(--wenpai-ink-3);
 	--wpmud-line: var(--wenpai-line);
+	--wpmud-line-soft: var(--wenpai-line-soft);
 	--wpmud-line-strong: var(--wenpai-line-strong);
 	--wpmud-card-shadow: var(--wenpai-shadow), 0 0 0 1px var(--wenpai-line-card);
+	--wpmud-card-shadow-hover: 0 4px 14px color-mix(in srgb, var(--wenpai-ink) 8%, transparent), 0 0 0 1px var(--wenpai-line-strong);
 	--wpmud-bar-h: 46px;
 	--wpmud-row-h: 46px;
 	--wpmud-radius-sm: 5px;
@@ -500,4 +502,10 @@ body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets .postbox .hand
 body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets .postbox:hover .handle-actions,
 body.wpmud-skin-active:not(.wpmud-skin-bypass) #dashboard-widgets .postbox:focus-within .handle-actions {
 	opacity: 0.82;
+}
+
+body.wpmud-skin-active:not(.wpmud-skin-bypass) .row-actions .wpmud-row-inspect {
+	color: var(--wpmud-accent);
+	font-weight: 400;
+	cursor: pointer;
 }

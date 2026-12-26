@@ -215,6 +215,12 @@ function get_site( int $blog_id ) {
 }
 function get_sites( array $args = array() ) {
 	$list = WPMUD_Test_State::$sites;
+	if ( ! empty( $args['site__in'] ) && is_array( $args['site__in'] ) ) {
+		$allowed = array_map( 'intval', $args['site__in'] );
+		$list    = array_values( array_filter( $list, static function ( object $s ) use ( $allowed ): bool {
+			return in_array( (int) ( $s->blog_id ?? $s->id ?? 0 ), $allowed, true );
+		} ) );
+	}
 	if ( ! empty( $args['search'] ) ) {
 		$q    = strtolower( (string) $args['search'] );
 		$list = array_values( array_filter( $list, static function ( object $s ) use ( $q ): bool {
@@ -252,3 +258,13 @@ function admin_url( string $path = '' ): string { return 'https://main.example.c
 function home_url( string $path = '' ): string { return 'https://main.example.com/' . ltrim( $path, '/' ); }
 function get_bloginfo( string $show = '' ): string { return 'name' === $show ? 'Test Site' : ''; }
 function is_network_admin(): bool { return false; }
+function checked( $checked, $current = true, bool $display = true ): string {
+	$res = ( (string) $checked === (string) $current ) ? ' checked="checked"' : '';
+	if ( $display ) { echo $res; }
+	return $res;
+}
+function disabled( $disabled, $current = true, bool $display = true ): string {
+	$res = ( (string) $disabled === (string) $current ) ? ' disabled="disabled"' : '';
+	if ( $display ) { echo $res; }
+	return $res;
+}

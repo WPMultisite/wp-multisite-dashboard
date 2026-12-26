@@ -10,6 +10,56 @@
 		});
 	}
 
+	var toastTimer = null;
+	function showFeedback(message, level) {
+		if (!message) {
+			return;
+		}
+		if (typeof window.wenpaiToast === 'function') {
+			window.wenpaiToast(message, level || 'info');
+			return;
+		}
+		var el = document.getElementById('wpmud-live-toast');
+		if (!el) {
+			el = document.createElement('div');
+			el.id = 'wpmud-live-toast';
+			el.className = 'wpmud-toast wenpai-native';
+			el.setAttribute('role', 'status');
+			el.setAttribute('aria-live', 'polite');
+			document.body.appendChild(el);
+		}
+		el.className = 'wpmud-toast wenpai-native' + (level === 'bad' ? ' is-bad' : (level === 'ok' ? ' is-ok' : ''));
+		el.textContent = message;
+		el.removeAttribute('hidden');
+		clearTimeout(toastTimer);
+		toastTimer = setTimeout(function () {
+			el.setAttribute('hidden', '');
+		}, 3200);
+	}
+
+	function closeIconSvg() {
+		return '<svg class="wpmud-gb-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 13.06l3.712 3.713 1.061-1.06L13.061 12l3.712-3.712-1.06-1.06L12 10.938 8.288 7.227l-1.061 1.06L10.939 12l-3.712 3.712 1.06 1.061L12 13.061z" /></svg>';
+	}
+
+	function renderTodoList(listEl, todos) {
+		if (!listEl) {
+			return;
+		}
+		if (!Array.isArray(todos) || !todos.length) {
+			listEl.innerHTML = '<li class="wpmud-todo-empty">' + esc(i18n.todoEmpty || '还没有运维待办，可随时记录版本升级、证书续期或子站核查事项。') + '</li>';
+			return;
+		}
+		var delLabel = i18n.todoDelete || '删除';
+		listEl.innerHTML = todos.slice(0, 12).map(function (item) {
+			var tid = String(item.id || '');
+			var done = Boolean(item.done);
+			var text = String(item.text || '');
+			return '<li class="wpmud-todo-item' + (done ? ' is-done' : '') + '" data-todo-id="' + esc(tid) + '">' +
+				'<label class="wpmud-todo-label"><input type="checkbox" data-wpmud-todo-toggle="' + esc(tid) + '"' + (done ? ' checked' : '') + ' /><span>' + esc(text) + '</span></label>' +
+				'<button type="button" class="wpmud-todo-del" data-wpmud-todo-delete="' + esc(tid) + '" aria-label="' + esc(delLabel) + '">' + closeIconSvg() + '</button></li>';
+		}).join('');
+	}
+
 	// 1. SVG Spline hover crosshair & tooltip
 	document.querySelectorAll('[data-wpmud-chart="spline"]').forEach(function (wrap) {
 		var crosshair = wrap.querySelector('.wpmud-crosshair');
@@ -36,7 +86,7 @@
 		});
 	});
 
-	// 2. Quick Site Inspector 420px drawer
+	// 2. Quick Site Inspector 420px drawer (100% real local assets, zero dashed placeholders)
 	var drawer = document.getElementById('wpmud-site-inspector');
 	var drawerBackdrop = document.querySelector('[data-wpmud-drawer-backdrop]');
 	var drawerBody = document.querySelector('[data-wpmud-drawer-body]');
@@ -73,99 +123,112 @@
 				if (drawerTitle) {
 					drawerTitle.textContent = siteName;
 				}
-				var host = (site.domain || '') + (site.path || '/');
+				var host = (site.domain || '') + ((site.path && site.path !== '/') ? site.path : '');
+				var primaryDomain = local.primary_domain || host || frontUrl;
 				var statusTone = (site.status === 'active' || site.status === 'public') ? 'is-ok' : (site.status === 'archived' ? 'is-warn' : 'is-bad');
+				var sslActive = local.ssl_active !== false && String(frontUrl).indexOf('http://') !== 0;
+				var sslLabel = local.ssl_label || (sslActive ? (i18n.sslEnabled || 'HTTPS 已启用') : (i18n.sslDisabled || 'HTTP 访问'));
+				var srNewTab = esc(i18n.newTab || '（在新标签页打开）');
 
-				// 1. 16:10 Visual Screenshot / Watermarked Placeholder Canvas
-				var previewHtml = '';
-				if (ws.screenshot_url) {
-					previewHtml =
+				// 1. Live screenshot ONLY when Cloud Workspace is connected and provides a real screenshot
+				var liveShotHtml = '';
+				if (wsConnected && ws.screenshot_url) {
+					liveShotHtml =
 						'<div class="wpmud-ins-preview is-live">' +
 						'<img class="wpmud-ins-shot" src="' + esc(ws.screenshot_url) + '" alt="' + esc(siteName) + '" />' +
 						(ws.screenshot_at ? '<span class="wpmud-ins-shot-ts">' + esc(ws.screenshot_at) + '</span>' : '') +
 						'</div>';
-				} else {
-					var wmHtml = ws.placeholder_logo
-						? '<img class="wpmud-ins-wm-logo" src="' + esc(ws.placeholder_logo) + '" alt="" aria-hidden="true" />'
-						: '<span class="wpmud-ins-wm-text">' + esc(siteName) + '</span>';
-					var newTabSr = esc(i18n.newTab || '（在新标签页打开）');
-					var capLink = (!hideWl && ws.workspace_url)
-						? '<a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">' + esc(i18n.syncShot || '同步截图') + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">' + newTabSr + '</span></a>'
-						: '';
-					previewHtml =
-						'<div class="wpmud-ins-preview is-placeholder">' +
-						'<div class="wpmud-ins-chrome" aria-hidden="true"><span></span><span></span><span></span><span class="wpmud-ins-chrome-url">' + esc(host) + '</span></div>' +
-						'<div class="wpmud-ins-canvas">' +
-						'<div class="wpmud-ins-skel" aria-hidden="true">' +
-						'<div class="wpmud-ins-skel-nav"><i></i><i></i><i></i></div>' +
-						'<div class="wpmud-ins-skel-hero"></div>' +
-						'<div class="wpmud-ins-skel-row"><i></i><i></i><i></i></div>' +
-						'</div>' +
-						'<div class="wpmud-ins-wm">' + wmHtml + '</div>' +
-						'</div>' +
-						'<div class="wpmud-ins-cap"><span>' + esc(hideWl ? (i18n.noLiveShot || '暂未接入实景快照') : (i18n.connectShot || '连接工作空间后自动同步首屏快照')) + '</span>' + capLink + '</div>' +
-						'</div>';
 				}
 
-				// 2. Uniform 3-column quick action strip
-				var srNewTab = esc(i18n.newTab || '（在新标签页打开）');
+				// 2. Crisp 100% Real Local Multisite Asset Profile Card
+				var initial = String(siteName || 'S').trim().charAt(0).toUpperCase() || 'S';
+				var avatarHtml = local.site_icon_url
+					? '<img class="wpmud-ins-avatar-img" src="' + esc(local.site_icon_url) + '" width="40" height="40" alt="" />'
+					: '<span class="wpmud-ins-avatar-mono" aria-hidden="true">' + esc(initial) + '</span>';
+				var tagBadges = Array.isArray(local.managed_tags)
+					? local.managed_tags.slice(0, 3).map(function (t) {
+						return '<span class="wpmud-pill is-mute">' + esc(t) + '</span>';
+					}).join('')
+					: '';
+				var profileHtml =
+					'<div class="wpmud-ins-profile">' +
+					'<div class="wpmud-ins-profile-head">' +
+					'<span class="wpmud-ins-avatar">' + avatarHtml + '</span>' +
+					'<div class="wpmud-ins-ident">' +
+					'<div class="wpmud-ins-title">' + esc(siteName) + '</div>' +
+					'<div class="wpmud-ins-domain">' + esc(primaryDomain || '-') + '</div>' +
+					'</div></div>' +
+					'<div class="wpmud-ins-badges">' +
+					'<span class="wpmud-pill ' + statusTone + '">' + esc(site.status_label || i18n.statusNormal || '正常运行') + '</span>' +
+					'<span class="wpmud-pill ' + (sslActive ? 'is-ok' : 'is-warn') + '">' + esc(sslLabel) + '</span>' +
+					tagBadges +
+					'</div>' +
+					'<div class="wpmud-ins-stats">' +
+					'<div class="wpmud-ins-stat"><span class="wpmud-ins-stat-val">' + esc(String((local.posts_count || 0) + (local.pages_count || 0))) + '</span><span class="wpmud-ins-stat-lbl">' + esc(i18n.contentCount || '内容数量') + '</span></div>' +
+					'<div class="wpmud-ins-stat"><span class="wpmud-ins-stat-val">' + esc(String(local.users_count || 0)) + '</span><span class="wpmud-ins-stat-lbl">' + esc(i18n.usersCount || '站点用户') + '</span></div>' +
+					'<div class="wpmud-ins-stat"><span class="wpmud-ins-stat-val">' + esc(String(local.active_plugins || 0)) + '</span><span class="wpmud-ins-stat-lbl">' + esc(i18n.activePlugins || '启用插件') + '</span></div>' +
+					'</div></div>';
+
+				// 3. One-click subsite action grid (Dashboard / Frontend / Edit Site / Users)
 				var actionsHtml =
 					'<div class="wpmud-ins-actions">' +
 					(site.admin_url ? '<a class="wpmud-btn is-primary" href="' + esc(site.admin_url) + '">' + esc(i18n.enterAdmin || '进入后台') + '</a>' : '') +
 					(frontUrl ? '<a class="wpmud-btn is-ghost" href="' + esc(frontUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(i18n.visitFront || '访问前台') + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">' + srNewTab + '</span></a>' : '') +
 					(site.edit_url ? '<a class="wpmud-btn is-ghost" href="' + esc(site.edit_url) + '">' + esc(i18n.editSiteInfo || '站点设置') + '</a>' : '') +
+					(site.users_url ? '<a class="wpmud-btn is-ghost" href="' + esc(site.users_url) + '">' + esc(i18n.usersManage || '用户管理') + '</a>' : '') +
 					'</div>';
 
-				// 3. Real local WordPress site info
+				// 4. Real local WordPress site asset details
 				var idxText = local.search_visible === false
 					? '<span class="wpmud-ins-val-warn">' + esc(i18n.indexOff || '禁止收录') + '</span>'
 					: '<span class="wpmud-ins-val-ok">' + esc(i18n.indexOn || '允许收录') + '</span>';
 				var contentVal = String(local.posts_count || 0) + ' ' + (i18n.postsUnit || '篇文章') + ' · ' + String(local.pages_count || 0) + ' ' + (i18n.pagesUnit || '个页面');
 				var factsHtml =
 					'<section class="wpmud-ins-section">' +
-					'<div class="wpmud-ins-sec-head"><span class="wpmud-ins-sec-title">' + esc(i18n.siteInfo || '站点信息') + '</span><span class="wpmud-pill ' + statusTone + '">' + esc(site.status_label || i18n.statusNormal || '正常运行') + '</span></div>' +
+					'<div class="wpmud-ins-sec-head"><span class="wpmud-ins-sec-title">' + esc(i18n.siteInfo || '本地资产画像') + '</span><span class="wpmud-micro-label">#' + esc(site.blog_id || blogId) + '</span></div>' +
 					'<dl class="wpmud-ins-grid">' +
-					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.blogId || '站点编号') + '</dt><dd>#' + esc(site.blog_id || blogId) + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.primaryDomain || '主访问域名') + '</dt><dd title="' + esc(primaryDomain) + '">' + esc(primaryDomain || '-') + '</dd></div>' +
 					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.currentTheme || '当前主题') + '</dt><dd>' + esc(local.theme_name || '-') + '</dd></div>' +
 					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.contentCount || '内容数量') + '</dt><dd>' + esc(contentVal) + '</dd></div>' +
-					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.activePlugins || '已启用插件') + '</dt><dd>' + esc(String(local.active_plugins || 0)) + ' ' + esc(i18n.pluginsUnit || '款') + '</dd></div>' +
+					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.syncManaged || '托管与同步') + '</dt><dd>' + esc(local.sync_status || i18n.syncStandalone || '独立维护') + '</dd></div>' +
 					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.searchIndex || '搜索引擎收录') + '</dt><dd>' + idxText + '</dd></div>' +
 					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.siteLocale || '站点语言') + '</dt><dd>' + esc(local.locale_label || local.locale || '-') + '</dd></div>' +
 					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.registered || '创建时间') + '</dt><dd>' + esc(site.registered || '-') + '</dd></div>' +
 					'<div class="wpmud-ins-kv"><dt>' + esc(i18n.lastUpdated || '最近更新') + '</dt><dd>' + esc(site.last_updated || site.registered || '-') + '</dd></div>' +
 					'</dl></section>';
 
-				// 4. Weixiaoduo Workspace: Uptime, SEO, GEO & Patrol status (honest placeholders when disconnected)
-				var insightsTitle = hideWl ? (i18n.externalInsights || '站外巡检与 SEO / GEO') : (i18n.wxdWorkspace || '薇晓朵工作空间');
-				var insightsPill = wsConnected
-					? '<span class="wpmud-pill is-ok">' + esc(i18n.connected || '已连接') + '</span>'
-					: '<span class="wpmud-pill is-mute">' + esc(i18n.disconnected || '未连接') + '</span>';
-				var metrics = [
-					{ k: i18n.metricUptime || '运行监测', v: ws.uptime_pct || '—', sub: wsConnected ? (i18n.metricUptimeOn || '24 小时可用率') : (i18n.metricUptimeOff || '连接后同步可用性') },
-					{ k: i18n.metricSeo || 'SEO 收录', v: ws.seo_summary || '—', sub: wsConnected ? (i18n.metricSeoOn || '搜索引擎收录状态') : (i18n.metricSeoOff || '连接后查看收录数据') },
-					{ k: i18n.metricGeo || 'GEO 引用', v: ws.geo_summary || '—', sub: wsConnected ? (i18n.metricGeoOn || 'AI 搜索引用表现') : (i18n.metricGeoOff || '连接后查看 AI 引用') },
-					{ k: i18n.metricPatrol || '巡检记录', v: ws.patrol_summary || '—', sub: wsConnected ? (i18n.metricPatrolOn || '最近一次巡检快照') : (i18n.metricPatrolOff || '连接后保留健康记录') }
-				];
-				var metricCells = metrics.map(function (m) {
-					var emptyCls = m.v === '—' ? ' is-empty' : '';
-					return '<div class="wpmud-ins-metric"><span class="wpmud-ins-mk">' + esc(m.k) + '</span><span class="wpmud-ins-mv' + emptyCls + '">' + esc(m.v) + '</span><span class="wpmud-ins-ms">' + esc(m.sub) + '</span></div>';
-				}).join('');
-				var wsFootHtml = '';
-				if (!hideWl) {
-					wsFootHtml =
-						'<div class="wpmud-ins-ws-foot">' +
-						(!wsConnected && ws.connect_settings ? '<a class="wpmud-btn is-ghost" href="' + esc(ws.connect_settings) + '">' + esc(i18n.connectAuth || '连接授权') + '</a>' : '<span></span>') +
-						(ws.workspace_url ? '<a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">' + esc(wsConnected ? (i18n.fullReport || '查看完整报告') : (i18n.openWorkspace || '打开工作空间')) + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">' + srNewTab + '</span></a>' : '') +
+				// 5. Cloud monitoring overlay ONLY when connected; subtle single-line footer hint when disconnected (hidden under white-label)
+				var cloudHtml = '';
+				if (wsConnected) {
+					var insightsTitle = hideWl ? (i18n.externalInsights || '站外巡检与 SEO / GEO') : (i18n.wxdWorkspace || '薇晓朵工作空间');
+					var metrics = [
+						{ k: i18n.metricUptime || '运行监测', v: ws.uptime_pct || '-', sub: i18n.metricUptimeOn || '24 小时可用率' },
+						{ k: i18n.metricSeo || 'SEO 收录', v: ws.seo_summary || '-', sub: i18n.metricSeoOn || '搜索引擎收录状态' },
+						{ k: i18n.metricGeo || 'GEO 引用', v: ws.geo_summary || '-', sub: i18n.metricGeoOn || 'AI 搜索引用表现' },
+						{ k: i18n.metricPatrol || '巡检记录', v: ws.patrol_summary || '-', sub: i18n.metricPatrolOn || '最近一次巡检快照' }
+					];
+					var metricCells = metrics.map(function (m) {
+						var emptyCls = m.v === '-' ? ' is-empty' : '';
+						return '<div class="wpmud-ins-metric"><span class="wpmud-ins-mk">' + esc(m.k) + '</span><span class="wpmud-ins-mv' + emptyCls + '">' + esc(m.v) + '</span><span class="wpmud-ins-ms">' + esc(m.sub) + '</span></div>';
+					}).join('');
+					var wsFootHtml = (!hideWl && ws.workspace_url)
+						? '<div class="wpmud-ins-ws-foot"><span></span><a class="wpmud-mini-link" href="' + esc(ws.workspace_url) + '" target="_blank" rel="noopener noreferrer">' + esc(i18n.fullReport || '查看完整报告') + '<span aria-hidden="true"> ↗</span><span class="screen-reader-text">' + srNewTab + '</span></a></div>'
+						: '';
+					cloudHtml =
+						'<section class="wpmud-ins-section">' +
+						'<div class="wpmud-ins-sec-head"><span class="wpmud-ins-sec-title">' + esc(insightsTitle) + '</span><span class="wpmud-pill is-ok">' + esc(i18n.connected || '已连接') + '</span></div>' +
+						'<div class="wpmud-ins-metrics">' + metricCells + '</div>' +
+						wsFootHtml +
+						'</section>';
+				} else if (!hideWl && ws.connect_settings) {
+					cloudHtml =
+						'<div class="wpmud-ins-cloud-hint">' +
+						'<span>' + esc(i18n.cloudHint || '可选：连接工作空间以启用云端实景截图与 7×24 巡检。') + '</span>' +
+						'<a class="wpmud-mini-link" href="' + esc(ws.connect_settings) + '">' + esc(i18n.cloudHintAction || '连接配置') + '</a>' +
 						'</div>';
 				}
-				var insightsHtml =
-					'<section class="wpmud-ins-section">' +
-					'<div class="wpmud-ins-sec-head"><span class="wpmud-ins-sec-title">' + esc(insightsTitle) + '</span>' + insightsPill + '</div>' +
-					'<div class="wpmud-ins-metrics">' + metricCells + '</div>' +
-					wsFootHtml +
-					'</section>';
 
-				drawerBody.innerHTML = previewHtml + actionsHtml + factsHtml + insightsHtml;
+				drawerBody.innerHTML = liveShotHtml + profileHtml + actionsHtml + factsHtml + cloudHtml;
 			})
 			.catch(function () {
 				drawerBody.innerHTML = '<p class="wpmud-calm-empty">' + esc(i18n.error || '加载失败，请稍后重试。') + '</p>';
@@ -217,10 +280,11 @@
 			return;
 		}
 
-		// Star site toggle
+		// Star site toggle with explicit error feedback
 		var starBtn = ev.target.closest('[data-wpmud-star]');
 		if (starBtn && cfg.restUrl) {
 			var bid = starBtn.getAttribute('data-wpmud-star');
+			starBtn.disabled = true;
 			fetch(cfg.restUrl + '/sites/' + encodeURIComponent(bid) + '/star', {
 				method: 'POST',
 				credentials: 'same-origin',
@@ -231,11 +295,15 @@
 					return r.json();
 				})
 				.then(function (res) {
+					starBtn.disabled = false;
 					var starred = Boolean(res && res.starred);
 					starBtn.classList.toggle('is-starred', starred);
 					starBtn.setAttribute('aria-pressed', starred ? 'true' : 'false');
 				})
-				.catch(function () {});
+				.catch(function () {
+					starBtn.disabled = false;
+					showFeedback(i18n.starError || '星标状态更新失败，请稍后重试。', 'bad');
+				});
 			return;
 		}
 
@@ -258,7 +326,7 @@
 				.catch(function () {
 					refreshBtn.disabled = false;
 					refreshBtn.innerHTML = origHtml;
-					if (window.wenpaiToast) { window.wenpaiToast(i18n.refreshFailed || '快照刷新失败，请稍后重试。', 'bad'); }
+					showFeedback(i18n.refreshFailed || '快照刷新失败，请稍后重试。', 'bad');
 				});
 			return;
 		}
@@ -274,10 +342,11 @@
 			return;
 		}
 
-		// Todo delete
+		// Todo delete (smooth in-place DOM update, zero page reload)
 		var delTodo = ev.target.closest('[data-wpmud-todo-delete]');
 		if (delTodo && cfg.restUrl) {
 			var tid = delTodo.getAttribute('data-wpmud-todo-delete');
+			var todoList = delTodo.closest('[data-wpmud-todo-list]');
 			delTodo.disabled = true;
 			fetch(cfg.restUrl + '/todos', {
 				method: 'POST',
@@ -286,10 +355,22 @@
 				body: JSON.stringify({ op: 'delete', id: tid })
 			}).then(function (r) {
 				if (!r.ok) { throw new Error('HTTP ' + r.status); }
-				window.location.reload();
+				return r.json();
+			}).then(function (data) {
+				if (data && Array.isArray(data.todos)) {
+					renderTodoList(todoList, data.todos);
+				} else {
+					var li = delTodo.closest('.wpmud-todo-item');
+					if (li && li.parentElement) {
+						li.parentElement.removeChild(li);
+					}
+					if (todoList && !todoList.querySelector('.wpmud-todo-item')) {
+						renderTodoList(todoList, []);
+					}
+				}
 			}).catch(function () {
 				delTodo.disabled = false;
-				if (window.wenpaiToast) { window.wenpaiToast(i18n.todoError || '待办操作失败，请稍后重试。', 'bad'); }
+				showFeedback(i18n.todoError || '待办操作失败，请稍后重试。', 'bad');
 			});
 		}
 	});
@@ -309,7 +390,7 @@
 				if (li) { li.classList.toggle('is-done', Boolean(chk.checked)); }
 			}).catch(function () {
 				chk.checked = !chk.checked;
-				if (window.wenpaiToast) { window.wenpaiToast(i18n.todoError || '待办操作失败，请稍后重试。', 'bad'); }
+				showFeedback(i18n.todoError || '待办操作失败，请稍后重试。', 'bad');
 			});
 		}
 	});
@@ -326,6 +407,7 @@
 			return;
 		}
 		var submitBtn = form.querySelector('button[type="submit"]');
+		var listEl = form.parentElement ? form.parentElement.querySelector('[data-wpmud-todo-list]') : document.querySelector('[data-wpmud-todo-list]');
 		if (submitBtn) { submitBtn.disabled = true; }
 		fetch(cfg.restUrl + '/todos', {
 			method: 'POST',
@@ -334,10 +416,16 @@
 			body: JSON.stringify({ op: 'add', text: text })
 		}).then(function (r) {
 			if (!r.ok) { throw new Error('HTTP ' + r.status); }
-			window.location.reload();
+			return r.json();
+		}).then(function (data) {
+			if (submitBtn) { submitBtn.disabled = false; }
+			if (inp) { inp.value = ''; }
+			if (data && Array.isArray(data.todos)) {
+				renderTodoList(listEl, data.todos);
+			}
 		}).catch(function () {
 			if (submitBtn) { submitBtn.disabled = false; }
-			if (window.wenpaiToast) { window.wenpaiToast(i18n.todoError || '待办操作失败，请稍后重试。', 'bad'); }
+			showFeedback(i18n.todoError || '待办操作失败，请稍后重试。', 'bad');
 		});
 	});
 

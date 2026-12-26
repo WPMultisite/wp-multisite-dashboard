@@ -82,6 +82,53 @@
 			} else if ('down' === dir && row.nextElementSibling) {
 				parent.insertBefore(row.nextElementSibling, row);
 			}
+			return;
+		}
+		var qlAdd = ev.target.closest('[data-wpmud-ql-add]');
+		if (qlAdd) {
+			var wrap = qlAdd.closest('[data-wpmud-ql-editor]');
+			var list = wrap ? wrap.querySelector('[data-wpmud-ql-list]') : null;
+			var tpl = document.getElementById('wpmud-ql-row-tpl');
+			if (!list || !tpl) { return; }
+			var nextIdx = String(Date.now()) + String(list.children.length);
+			var html = tpl.innerHTML.replace(/__IDX__/g, nextIdx);
+			var box = document.createElement('div');
+			box.innerHTML = html.trim();
+			var newRow = box.firstElementChild;
+			if (newRow) {
+				list.appendChild(newRow);
+				var emptyEl = wrap.querySelector('[data-wpmud-ql-empty]');
+				if (emptyEl) { emptyEl.hidden = true; }
+				var firstInp = newRow.querySelector('input[type="text"]');
+				if (firstInp) { firstInp.focus(); }
+			}
+			return;
+		}
+		var qlRemove = ev.target.closest('[data-wpmud-ql-remove]');
+		if (qlRemove) {
+			var rRow = qlRemove.closest('[data-wpmud-ql-row]');
+			var rWrap = qlRemove.closest('[data-wpmud-ql-editor]');
+			var rList = rRow && rRow.parentElement;
+			if (rRow && rList) {
+				rList.removeChild(rRow);
+				var rEmpty = rWrap ? rWrap.querySelector('[data-wpmud-ql-empty]') : null;
+				if (rEmpty && !rList.querySelector('[data-wpmud-ql-row]')) {
+					rEmpty.hidden = false;
+				}
+			}
+			return;
+		}
+		var qlMove = ev.target.closest('[data-wpmud-ql-move]');
+		if (qlMove) {
+			var qDir = qlMove.getAttribute('data-wpmud-ql-move');
+			var qRow = qlMove.closest('[data-wpmud-ql-row]');
+			var qParent = qRow && qRow.parentElement;
+			if (!qRow || !qParent) { return; }
+			if ('up' === qDir && qRow.previousElementSibling) {
+				qParent.insertBefore(qRow, qRow.previousElementSibling);
+			} else if ('down' === qDir && qRow.nextElementSibling) {
+				qParent.insertBefore(qRow.nextElementSibling, qRow);
+			}
 		}
 	});
 

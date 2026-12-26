@@ -287,7 +287,7 @@ final class Options {
 		return (bool) self::get( 'skin_enabled', true ) && ! self::is_skin_disabled_for_user( $user_id );
 	}
 
-	/** @return array<int, array{title: string, url: string, icon: string, new_tab: bool}> */
+	/** @return array<int, array{title: string, url: string, icon: string, group: string, new_tab: bool}> */
 	public static function sanitize_quick_links( array $links ): array {
 		$clean = array();
 		foreach ( $links as $item ) {
@@ -303,6 +303,7 @@ final class Options {
 				'title'   => $title,
 				'url'     => $url,
 				'icon'    => self::clean_text( (string) ( $item['icon'] ?? '' ), 60 ),
+				'group'   => self::clean_text( (string) ( $item['group'] ?? '' ), 40 ),
 				'new_tab' => ! empty( $item['new_tab'] ),
 			);
 			if ( count( $clean ) >= 50 ) {

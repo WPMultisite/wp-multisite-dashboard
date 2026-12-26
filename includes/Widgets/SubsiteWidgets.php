@@ -272,7 +272,7 @@ final class SubsiteWidgets {
 		$links = $is_woo
 			? array(
 				array( 'ico' => 'plus', 'title' => __( '新增商品', 'wp-multisite-dashboard' ), 'url' => $admin( 'post-new.php?post_type=product' ) ),
-				array( 'ico' => 'scheduled', 'title' => __( '订单管理', 'wp-multisite-dashboard' ), 'url' => $admin( 'edit.php?post_type=shop_order' ) ),
+				array( 'ico' => 'scheduled', 'title' => __( '订单管理', 'wp-multisite-dashboard' ), 'url' => self::wc_orders_list_url() ),
 				array( 'ico' => 'layout', 'title' => __( '页面装修', 'wp-multisite-dashboard' ), 'url' => $admin( 'edit.php?post_type=page' ) ),
 				array( 'ico' => 'media', 'title' => __( '媒体素材', 'wp-multisite-dashboard' ), 'url' => $admin( 'upload.php' ) ),
 			)
@@ -308,7 +308,7 @@ final class SubsiteWidgets {
 			foreach ( (array) wc_get_orders( array( 'status' => array( 'pending', 'on-hold' ), 'limit' => 5 - count( $items ) ) ) as $ord ) {
 				if ( ! is_object( $ord ) || ! method_exists( $ord, 'get_id' ) ) { continue; }
 				$oid     = (int) $ord->get_id();
-				$items[] = array( 'title' => sprintf( __( '待处理订单 #%d', 'wp-multisite-dashboard' ), $oid ), 'status' => 'order_pending', 'date' => method_exists( $ord, 'get_date_created' ) && $ord->get_date_created() ? $ord->get_date_created()->date( 'Y-m-d' ) : '-', 'url' => function_exists( 'admin_url' ) ? (string) admin_url( 'post.php?post=' . $oid . '&action=edit' ) : '#' );
+				$items[] = array( 'title' => sprintf( __( '待处理订单 #%d', 'wp-multisite-dashboard' ), $oid ), 'status' => 'order_pending', 'date' => method_exists( $ord, 'get_date_created' ) && $ord->get_date_created() ? $ord->get_date_created()->date( 'Y-m-d' ) : '-', 'url' => self::wc_order_edit_url( $ord, $oid ) );
 			}
 		}
 		$html = '<div class="wpmud-card-body">';
@@ -350,31 +350,24 @@ final class SubsiteWidgets {
 		return $html;
 	}
 
+	/**
+	 * Returns HPOS-aware WooCommerce orders list admin URL.
+	 */
+	public static function wc_orders_list_url(): string {
+		return SubsitePolicyHelper::wc_orders_list_url();
+	}
+
+	/**
+	 * Returns HPOS-aware single WooCommerce order edit URL.
+	 *
+	 * @param mixed $order    WC_Order instance or null.
+	 * @param int   $order_id Order ID.
+	 */
+	public static function wc_order_edit_url( $order, int $order_id ): string {
+		return SubsitePolicyHelper::wc_order_edit_url( $order, $order_id );
+	}
+
 	private function render_policy_modal( array $brand ): string {
-		$locked = Options::get( '_network_locked', array() );
-		$locked = is_array( $locked ) ? $locked : array();
-		$html   = '<div class="wpmud-modal-backdrop" data-wpmud-policy-backdrop="1" hidden></div>';
-		$html  .= '<div class="wpmud-modal wenpai-native" id="wpmud-policy-modal" role="dialog" aria-modal="true" aria-labelledby="wpmud-policy-title" hidden>';
-		$html  .= '<div class="wpmud-drawer-head"><h3 class="wpmud-drawer-title" id="wpmud-policy-title">' . esc_html__( '网络统一策略说明', 'wp-multisite-dashboard' ) . '</h3>';
-		$html  .= '<button type="button" class="wpmud-drawer-close" data-wpmud-close-policy="1" aria-label="' . esc_attr__( '关闭', 'wp-multisite-dashboard' ) . '">' . GutenbergIcons::svg( 'close_small', 20 ) . '</button></div>';
-		$html  .= '<div class="wpmud-drawer-body"><p class="wpmud-copy-body">' . esc_html( sprintf( __( '当前站点隶属 %s 多站点网络，部分基础外观与安全配置由网络管理员统一托管。', 'wp-multisite-dashboard' ), (string) $brand['brand_name'] ) ) . '</p>';
-		if ( array() !== $locked ) {
-			$field_labels = array(
-				'skin_enabled'           => __( '全局后台外观', 'wp-multisite-dashboard' ),
-				'switcher_enabled'       => __( '顶栏站点切换器', 'wp-multisite-dashboard' ),
-				'widget_layout'          => __( '仪表盘挂件布局', 'wp-multisite-dashboard' ),
-				'role_isolation_enabled' => __( '客户角色菜单隔离', 'wp-multisite-dashboard' ),
-				'announcement'           => __( '总部公告', 'wp-multisite-dashboard' ),
-				'contact_info'           => __( '专属顾问联系方式', 'wp-multisite-dashboard' ),
-				'whitelabel'             => __( '网络白标设置', 'wp-multisite-dashboard' ),
-			);
-			$html .= '<p class="wpmud-micro-label">' . esc_html__( '当前已锁定项', 'wp-multisite-dashboard' ) . '</p><ul class="wpmud-brief-list">';
-			foreach ( $locked as $field ) {
-				$fk    = (string) $field;
-				$html .= '<li>' . esc_html( $field_labels[ $fk ] ?? $fk ) . '</li>';
-			}
-			$html .= '</ul>';
-		}
-		return $html . '</div></div>';
+		return SubsitePolicyHelper::render_policy_modal( $brand );
 	}
 }

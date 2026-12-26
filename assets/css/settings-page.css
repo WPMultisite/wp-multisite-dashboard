@@ -197,9 +197,79 @@
 	opacity: 0.72;
 }
 
+/* White-label shell logo & monogram mark */
+.wenpai-app .wpmud-wl-brand-logo {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	display: block;
+	border-radius: var(--wenpai-radius-sm);
+}
+
+.wenpai-app .wpmud-wl-monogram {
+	font-size: 13px;
+	line-height: 1;
+	color: var(--wenpai-on-accent);
+}
+
+/* Workspace quick links repeatable editor */
+.wenpai-app .wpmud-ql-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-3);
+	padding-bottom: var(--wenpai-space-3);
+}
+
+.wenpai-app .wpmud-ql-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-2);
+}
+
+.wenpai-app .wpmud-ql-row {
+	display: grid;
+	grid-template-columns: minmax(120px, 1fr) minmax(180px, 1.8fr) 92px minmax(96px, 0.8fr) auto auto;
+	align-items: center;
+	gap: var(--wenpai-space-2);
+	padding: var(--wenpai-space-2);
+	border: 1px solid var(--wenpai-line-soft);
+	border-radius: var(--wenpai-radius-md);
+	background: var(--wenpai-surface-soft);
+}
+
+.wenpai-app .wpmud-ql-row input[type="text"],
+.wenpai-app .wpmud-ql-row select {
+	min-width: 0;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.wenpai-app .wpmud-ql-newtab {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wenpai-space-1);
+	white-space: nowrap;
+	margin: 0;
+}
+
+.wenpai-app .wpmud-ql-row-acts {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wenpai-space-1);
+	flex-shrink: 0;
+}
+
+.wenpai-app .wpmud-ql-toolbar {
+	display: flex;
+	align-items: center;
+}
+
 @media (max-width: 900px) {
 	.wenpai-app .choice-cards.wpmud-choice-two {
 		grid-template-columns: 1fr;
+	}
+	.wenpai-app .wpmud-ql-row {
+		grid-template-columns: 1fr 1fr;
 	}
 }
 

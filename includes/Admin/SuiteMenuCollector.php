@@ -128,7 +128,9 @@ final class SuiteMenuCollector {
 					'render'     => $callback,
 					'top_level'  => true,
 					'network'    => true,
-					'icon'       => \WPMU_Dashboard\Icons\GutenbergIcons::brand_mark_data_uri(),
+					'icon'       => ! empty( $brand['whitelabel_active'] ) || ! empty( $brand['hide_vendor_links'] )
+						? 'dashicons-networking'
+						: \WPMU_Dashboard\Icons\GutenbergIcons::brand_mark_data_uri(),
 					'position'   => 3,
 					'submenus'   => array(
 						array(

@@ -12,6 +12,7 @@
 namespace WPMU_Dashboard\Widgets;
 
 use WPMU_Dashboard\Core\Options;
+use WPMU_Dashboard\Ecosystem\BrandTerminology;
 use WPMU_Dashboard\Ecosystem\EcosystemServices;
 use WPMU_Dashboard\Ecosystem\SuiteIntegration;
 use WPMU_Dashboard\Icons\GutenbergIcons;
@@ -32,32 +33,76 @@ final class NetworkExtraWidgets {
 		string $settings_url,
 		array $brand
 	): string {
-		$gate     = $suite->get_ai_brief_gate();
-		$unlocked = ! empty( $gate['unlocked'] );
-		$active   = ! empty( $gate['effective_enabled'] );
-
-		$html  = '<div class="wpmud-card-body"><div class="wpmud-box-foot-row">';
-		$html .= '<span class="wpmud-micro-label">' . esc_html__( '引擎状态', 'wp-multisite-dashboard' ) . '</span>';
-		$html .= '<span class="wpmud-pill ' . ( $active ? 'is-ok' : 'is-mute' ) . '">' . esc_html( $active ? (string) $gate['provider_name'] : ( $unlocked ? __( '未开启', 'wp-multisite-dashboard' ) : __( '未配置', 'wp-multisite-dashboard' ) ) ) . '</span></div>';
-
-		if ( $active ) {
-			$total = (int) ( $kpi['total_sites'] ?? 0 );
-			$anom  = count( $anomalies );
-			$html .= '<p class="wpmud-brief-lead">' . esc_html( sprintf( __( '当前全网托管 %d 个站点，今日待关注事项 %d 项。', 'wp-multisite-dashboard' ), $total, $anom ) ) . '</p>';
-			$html .= '<ul class="wpmud-brief-list">';
-			$html .= '<li>' . esc_html( $anom > 0 ? __( '建议优先检查异常列表中的归档与标记站点。', 'wp-multisite-dashboard' ) : __( '全网运行平稳，无高优先级异常待处理。', 'wp-multisite-dashboard' ) ) . '</li>';
-			$html .= '<li>' . esc_html( sprintf( __( '网络级已激活插件 %d 款，保持精简有助于降低后台内存占用。', 'wp-multisite-dashboard' ), (int) ( $kpi['network_active_plugins'] ?? 0 ) ) ) . '</li>';
-			$html .= '</ul>';
-		} elseif ( $unlocked ) {
-			$html .= '<p class="wpmud-calm-empty">' . esc_html__( 'AI 网关已就绪，可在扩展插件中开启每日巡检简报。', 'wp-multisite-dashboard' ) . '</p>';
-			$html .= '<div class="wpmud-box-foot-row"><span></span><a class="wpmud-text-link" href="' . esc_url( $settings_url . '&tab=plugins' ) . '"><span>' . esc_html__( '打开设置', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a></div>';
-		} else {
-			$msg   = ! empty( $brand['hide_vendor_links'] )
-				? __( '配置可用的 AI 模型网关后，可自动生成每日巡检摘要。', 'wp-multisite-dashboard' )
-				: __( '需先启用文派心思并配置模型网关，或在 WordPress 中配置 AI 连接器后才可开启。', 'wp-multisite-dashboard' );
-			$html .= '<p class="wpmud-calm-empty">' . esc_html( $msg ) . '</p>';
-			$html .= '<div class="wpmud-box-foot-row"><span></span><a class="wpmud-text-link" href="' . esc_url( $settings_url . '&tab=plugins' ) . '"><span>' . esc_html__( '打开设置', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a></div>';
+		$gate      = $suite->get_ai_brief_gate();
+		$unlocked  = ! empty( $gate['unlocked'] );
+		$active    = ! empty( $gate['effective_enabled'] );
+		$cached_ai = function_exists( 'get_site_transient' ) ? get_site_transient( 'wpmud_ai_daily_brief_cache' ) : null;
+		if ( function_exists( 'apply_filters' ) ) {
+			$cached_ai = apply_filters( 'wpmu_dashboard_ai_brief_cached', $cached_ai, $kpi, $anomalies );
 		}
+		$has_real_ai = $active
+			&& is_array( $cached_ai )
+			&& ! empty( $cached_ai['summary'] )
+			&& is_string( $cached_ai['summary'] )
+			&& '' !== trim( $cached_ai['summary'] );
+
+		$sites_url   = function_exists( 'network_admin_url' ) ? (string) network_admin_url( 'sites.php' ) : '#';
+		$plugins_url = function_exists( 'network_admin_url' ) ? (string) network_admin_url( 'plugins.php' ) : '#';
+		$total       = (int) ( $kpi['total_sites'] ?? 0 );
+		$anom_count  = count( $anomalies );
+		$net_plugins = (int) ( $kpi['network_active_plugins'] ?? 0 );
+		$err_404     = (int) ( $kpi['errors_404_total'] ?? 0 );
+
+		$html = '<div class="wpmud-card-body">';
+		if ( $has_real_ai ) {
+			$prov_lbl = ! empty( $cached_ai['provider'] ) && is_string( $cached_ai['provider'] )
+				? (string) $cached_ai['provider']
+				: (string) $gate['provider_name'];
+			$gen_at   = ! empty( $cached_ai['generated_at'] ) ? (int) $cached_ai['generated_at'] : 0;
+			$time_str = $gen_at > 0
+				? ( function_exists( 'wp_date' ) ? wp_date( 'm-d H:i', $gen_at ) : gmdate( 'm-d H:i', $gen_at ) )
+				: '';
+			$html    .= '<div class="wpmud-box-foot-row"><span class="wpmud-micro-label">' . esc_html__( '智能巡检摘要', 'wp-multisite-dashboard' ) . '</span>';
+			$html    .= '<span class="wpmud-pill is-ok">' . esc_html( $prov_lbl . ( '' !== $time_str ? ' · ' . $time_str : '' ) ) . '</span></div>';
+			$html    .= '<p class="wpmud-brief-lead">' . esc_html( trim( (string) $cached_ai['summary'] ) ) . '</p>';
+			if ( ! empty( $cached_ai['highlights'] ) && is_array( $cached_ai['highlights'] ) ) {
+				$html .= '<ul class="wpmud-brief-list">';
+				foreach ( array_slice( $cached_ai['highlights'], 0, 4 ) as $hl ) {
+					if ( is_string( $hl ) && '' !== trim( $hl ) ) {
+						$html .= '<li>' . esc_html( trim( $hl ) ) . '</li>';
+					}
+				}
+				$html .= '</ul>';
+			}
+		} else {
+			$html .= '<div class="wpmud-box-foot-row">';
+			$html .= '<span class="wpmud-micro-label">' . esc_html__( '每日规则巡检摘要', 'wp-multisite-dashboard' ) . '</span>';
+			$html .= '<span class="wpmud-pill ' . ( $anom_count > 0 ? 'is-warn' : 'is-ok' ) . '">' . esc_html__( '本地规则', 'wp-multisite-dashboard' ) . '</span></div>';
+			$html .= '<p class="wpmud-brief-lead">' . esc_html( sprintf( __( '当前全网托管 %1$d 个站点，规则巡检发现 %2$d 项待关注事项。', 'wp-multisite-dashboard' ), $total, $anom_count ) ) . '</p>';
+			$html .= '<ul class="wpmud-brief-list">';
+			if ( $anom_count > 0 ) {
+				foreach ( array_slice( $anomalies, 0, 3 ) as $item ) {
+					$bid   = (int) ( $item['blog_id'] ?? 0 );
+					$title = (string) ( $item['title'] ?? $item['name'] ?? ( '#' . $bid ) );
+					$html .= '<li><button type="button" class="wpmud-mini-link" data-wpmud-inspect="' . esc_attr( (string) $bid ) . '">' . esc_html( sprintf( __( '核查异常站点：%s', 'wp-multisite-dashboard' ), $title ) ) . '</button></li>';
+				}
+			} else {
+				$html .= '<li>' . esc_html__( '全网站点状态正常，未检测到归档、标记或高优先级异常。', 'wp-multisite-dashboard' ) . '</li>';
+			}
+			if ( $err_404 >= 10 ) {
+				$html .= '<li><a class="wpmud-mini-link" href="' . esc_url( $sites_url ) . '">' . esc_html( sprintf( __( '累计检测到 %d 次 404 请求，建议核查异常站点', 'wp-multisite-dashboard' ), $err_404 ) ) . '</a></li>';
+			}
+			$html .= '<li>' . esc_html( sprintf( __( '网络级已启用 %d 款插件。', 'wp-multisite-dashboard' ), $net_plugins ) ) . ' <a class="wpmud-mini-link" href="' . esc_url( $plugins_url ) . '">' . esc_html__( '管理网络插件', 'wp-multisite-dashboard' ) . '</a></li>';
+			$html .= '</ul>';
+		}
+
+		$foot_left = '<a class="wpmud-text-link" href="' . esc_url( $sites_url ) . '"><span>' . esc_html__( '全部站点', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a>';
+		$foot_right = ( $unlocked && ! $active )
+			? '<a class="wpmud-text-link" href="' . esc_url( $settings_url . '&tab=plugins' ) . '"><span>' . esc_html__( '配置智能补充', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a>'
+			: ( ! $has_real_ai && empty( $brand['hide_vendor_links'] )
+				? '<a class="wpmud-text-link" href="' . esc_url( $settings_url . '&tab=plugins' ) . '"><span>' . esc_html__( '巡检设置', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a>'
+				: '<span></span>' );
+		$html .= '<div class="wpmud-box-foot-row">' . $foot_left . $foot_right . '</div>';
 		return $html . '</div>';
 	}
 
@@ -128,14 +173,21 @@ final class NetworkExtraWidgets {
 		} else {
 			$html .= '<div class="wpmud-link-grid">';
 			foreach ( array_slice( $links, 0, 8 ) as $item ) {
-				$is_ext = ! empty( $item['new_tab'] );
-				$target = $is_ext ? ' target="_blank" rel="noopener noreferrer"' : '';
-				$suffix = $is_ext ? '<span aria-hidden="true">↗</span><span class="screen-reader-text">' . esc_html__( '（在新标签页打开）', 'wp-multisite-dashboard' ) . '</span>' : '';
-				$html  .= '<a class="wpmud-link-tile" href="' . esc_url( (string) $item['url'] ) . '"' . $target . '>' . GutenbergIcons::svg( 'link', 16, 'wpmud-muted-ico' ) . '<span>' . esc_html( (string) $item['title'] ) . '</span>' . $suffix . '</a>';
+				$is_ext   = ! empty( $item['new_tab'] );
+				$target   = $is_ext ? ' target="_blank" rel="noopener noreferrer"' : '';
+				$suffix   = $is_ext ? '<span aria-hidden="true">↗</span><span class="screen-reader-text">' . esc_html__( '（在新标签页打开）', 'wp-multisite-dashboard' ) . '</span>' : '';
+				$ico_name = ! empty( $item['icon'] ) && is_string( $item['icon'] ) ? (string) $item['icon'] : 'link';
+				$ico_svg  = GutenbergIcons::svg( $ico_name, 16, 'wpmud-muted-ico' );
+				if ( '' === $ico_svg ) {
+					$ico_svg = GutenbergIcons::svg( 'link', 16, 'wpmud-muted-ico' );
+				}
+				$grp_str  = isset( $item['group'] ) && is_string( $item['group'] ) ? trim( $item['group'] ) : '';
+				$grp_html = '' !== $grp_str ? '<span class="wpmud-link-group">' . esc_html( $grp_str ) . '</span>' : '';
+				$html    .= '<a class="wpmud-link-tile" href="' . esc_url( (string) $item['url'] ) . '"' . $target . '>' . $ico_svg . '<span>' . esc_html( (string) $item['title'] ) . '</span>' . $grp_html . $suffix . '</a>';
 			}
 			$html .= '</div>';
 		}
-		$html .= '<div class="wpmud-box-foot-row"><span></span><a class="wpmud-text-link" href="' . esc_url( $settings_url . '&tab=workspace' ) . '"><span>' . esc_html__( '配置链接', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a></div>';
+		$html .= '<div class="wpmud-box-foot-row"><span></span><a class="wpmud-text-link" href="' . esc_url( $settings_url . '&tab=workspace#wpmud-quick-links-card' ) . '"><span>' . esc_html__( '配置链接', 'wp-multisite-dashboard' ) . '</span>' . GutenbergIcons::svg( 'chevron_right_small', 18 ) . '</a></div>';
 		return $html . '</div>';
 	}
 
@@ -143,6 +195,7 @@ final class NetworkExtraWidgets {
 		$eco        = $suite->detect_ecosystem();
 		$companions = EcosystemServices::companion_plugins();
 		$hide_wl    = ! empty( $brand['hide_vendor_links'] );
+		$commercial = ! $hide_wl && ! empty( $brand['commercial'] );
 		$can_act    = ! function_exists( 'current_user_can' ) || current_user_can( 'manage_network_plugins' );
 		$state_of   = static function ( string $slug, bool $active_fallback ) use ( $companions ): string {
 			if ( $active_fallback ) {
@@ -156,18 +209,34 @@ final class NetworkExtraWidgets {
 		$net_set  = static function ( string $path ): string {
 			return function_exists( 'network_admin_url' ) ? (string) network_admin_url( $path ) : '';
 		};
+		$adapt    = static function ( string $text ) use ( $commercial ): string {
+			return BrandTerminology::adapt_copy( $text, $commercial );
+		};
+		$hub_page = static function ( string $slug ): string {
+			return \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( $slug );
+		};
 
 		$rows = $hide_wl
 			? array(
-				array( 'slug' => 'wpmultisite-core', 'ico' => 'category', 'brand' => '', 'label' => __( '核心治理联动', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-core', ! empty( $eco['wpmultisite-core'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'wpmultisite-core' ) ),
-				array( 'slug' => 'wp-domain-mapping', 'ico' => 'link', 'brand' => '', 'label' => __( '多站点域名绑定', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-domain-mapping', ! empty( $eco['wp-domain-mapping'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'domain-mapping' ) ),
+				array( 'slug' => 'wp-multisite-dashboard', 'ico' => 'layout', 'brand' => '', 'label' => __( '多站点仪表盘', 'wp-multisite-dashboard' ), 'state' => 'active', 'manage' => $settings_url ),
+				array( 'slug' => 'wpmultisite-core', 'ico' => 'category', 'brand' => '', 'label' => __( '核心治理联动', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-core', ! empty( $eco['wpmultisite-core'] ) ), 'manage' => $hub_page( 'wpmultisite-core' ) ),
+				array( 'slug' => 'wp-domain-mapping', 'ico' => 'link', 'brand' => '', 'label' => __( '多站点域名绑定', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-domain-mapping', ! empty( $eco['wp-domain-mapping'] ) ), 'manage' => $hub_page( 'domain-mapping' ) ),
+				array( 'slug' => 'wpmultisite-provision', 'ico' => 'layout', 'brand' => '', 'label' => __( '多站点蓝图', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-provision', ! empty( $eco['wpmultisite-provision'] ) ), 'manage' => $hub_page( 'wpmultisite-provision' ) ),
+				array( 'slug' => 'wpmultisite-sync', 'ico' => 'rotate_right', 'brand' => '', 'label' => __( '多站点同步', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-sync', ! empty( $eco['wpmultisite-sync'] ) ), 'manage' => $hub_page( 'wpmultisite-sync' ) ),
+				array( 'slug' => 'wpmultisite-commerce', 'ico' => 'chart_bar', 'brand' => '', 'label' => __( '多站点电商', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-commerce', ! empty( $eco['wpmultisite-commerce'] ) ), 'manage' => $hub_page( 'wpmultisite-commerce' ) ),
+				array( 'slug' => 'wpmultisite-directory', 'ico' => 'globe', 'brand' => '', 'label' => __( '多站点目录', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-directory', ! empty( $eco['wpmultisite-directory'] ) ), 'manage' => $hub_page( 'wpmultisite-directory' ) ),
 				array( 'slug' => 'wpbee', 'ico' => 'cloud', 'brand' => '', 'label' => __( '多站点远程运维连接器', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpbee', ! empty( $eco['wpbee'] ) ), 'manage' => $net_set( 'settings.php?page=wpbee-network' ) ),
 				array( 'slug' => 'wp-china-yes', 'ico' => 'layout', 'brand' => '', 'label' => __( '白标视觉引擎', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-china-yes', ! empty( $eco['wp-china-yes'] ) ), 'manage' => $settings_url . '&tab=overview' ),
 				array( 'slug' => 'wpmind', 'ico' => 'tip', 'brand' => '', 'label' => __( '每日智能简报', 'wp-multisite-dashboard' ), 'state' => $ai_state, 'manage' => $net_set( 'settings.php?page=wpmind-network' ) ),
 			)
 			: array(
-				array( 'slug' => 'wpmultisite-core', 'ico' => 'category', 'brand' => 'wpmultisite', 'label' => __( '文派多站点核心', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpmultisite-core', ! empty( $eco['wpmultisite-core'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'wpmultisite-core' ) ),
-				array( 'slug' => 'wp-domain-mapping', 'ico' => 'link', 'brand' => 'wpmultisite', 'label' => __( '文派多站点域名绑定', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-domain-mapping', ! empty( $eco['wp-domain-mapping'] ) ), 'manage' => \WPMU_Dashboard\Admin\SuiteMenuCollector::network_page_url( 'domain-mapping' ) ),
+				array( 'slug' => 'wp-multisite-dashboard', 'ico' => 'layout', 'brand' => 'wpmultisite', 'label' => $adapt( __( '文派多站点仪表盘', 'wp-multisite-dashboard' ) ), 'state' => 'active', 'manage' => $settings_url ),
+				array( 'slug' => 'wpmultisite-core', 'ico' => 'category', 'brand' => 'wpmultisite', 'label' => $adapt( __( '文派多站点核心', 'wp-multisite-dashboard' ) ), 'state' => $state_of( 'wpmultisite-core', ! empty( $eco['wpmultisite-core'] ) ), 'manage' => $hub_page( 'wpmultisite-core' ) ),
+				array( 'slug' => 'wp-domain-mapping', 'ico' => 'link', 'brand' => 'wpmultisite', 'label' => $adapt( __( '文派多站点域名绑定', 'wp-multisite-dashboard' ) ), 'state' => $state_of( 'wp-domain-mapping', ! empty( $eco['wp-domain-mapping'] ) ), 'manage' => $hub_page( 'domain-mapping' ) ),
+				array( 'slug' => 'wpmultisite-provision', 'ico' => 'layout', 'brand' => 'wpmultisite', 'label' => $adapt( __( '文派多站点蓝图', 'wp-multisite-dashboard' ) ), 'state' => $state_of( 'wpmultisite-provision', ! empty( $eco['wpmultisite-provision'] ) ), 'manage' => $hub_page( 'wpmultisite-provision' ) ),
+				array( 'slug' => 'wpmultisite-sync', 'ico' => 'rotate_right', 'brand' => 'wpmultisite', 'label' => $adapt( __( '文派多站点同步', 'wp-multisite-dashboard' ) ), 'state' => $state_of( 'wpmultisite-sync', ! empty( $eco['wpmultisite-sync'] ) ), 'manage' => $hub_page( 'wpmultisite-sync' ) ),
+				array( 'slug' => 'wpmultisite-commerce', 'ico' => 'chart_bar', 'brand' => 'wpmultisite', 'label' => $adapt( __( '文派多站点电商', 'wp-multisite-dashboard' ) ), 'state' => $state_of( 'wpmultisite-commerce', ! empty( $eco['wpmultisite-commerce'] ) ), 'manage' => $hub_page( 'wpmultisite-commerce' ) ),
+				array( 'slug' => 'wpmultisite-directory', 'ico' => 'globe', 'brand' => 'wpmultisite', 'label' => $adapt( __( '文派多站点目录', 'wp-multisite-dashboard' ) ), 'state' => $state_of( 'wpmultisite-directory', ! empty( $eco['wpmultisite-directory'] ) ), 'manage' => $hub_page( 'wpmultisite-directory' ) ),
 				array( 'slug' => 'wpbee', 'ico' => 'cloud', 'brand' => 'server', 'label' => __( '文派小蜜蜂', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wpbee', ! empty( $eco['wpbee'] ) ), 'manage' => $net_set( 'settings.php?page=wpbee-network' ) ),
 				array( 'slug' => 'wp-china-yes', 'ico' => 'published', 'brand' => 'wpcy', 'label' => __( '文派叶子白标能力', 'wp-multisite-dashboard' ), 'state' => $state_of( 'wp-china-yes', ! empty( $eco['wp-china-yes'] ) ), 'manage' => $settings_url . '&tab=overview' ),
 				array( 'slug' => 'wpmind', 'ico' => 'tip', 'brand' => 'wpmind', 'label' => __( '文派心思 / 站内 AI 连接器', 'wp-multisite-dashboard' ), 'state' => $ai_state, 'manage' => $net_set( 'settings.php?page=wpmind-network' ) ),

@@ -142,6 +142,19 @@ final class StandaloneProvider implements DataProviderInterface {
 		if ( '' !== $search ) {
 			$query['search'] = $search;
 		}
+		if ( ! empty( $args['site__in'] ) && is_array( $args['site__in'] ) ) {
+			$site_in = array_values( array_filter( array_map( 'intval', $args['site__in'] ), static fn( int $id ): bool => $id > 0 ) );
+			if ( array() === $site_in ) {
+				return array(
+					'sites'       => array(),
+					'total'       => 0,
+					'page'        => $page,
+					'per_page'    => $per_page,
+					'total_pages' => 1,
+				);
+			}
+			$query['site__in'] = $site_in;
+		}
 		if ( isset( $args['network_id'] ) && (int) $args['network_id'] > 0 ) {
 			$query['network_id'] = (int) $args['network_id'];
 		}

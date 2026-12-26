@@ -38,9 +38,25 @@ final class BypassGuard {
 		'wpmud-',
 		'wpmultisite-',
 		'domain-mapping',
+		'domains',
+		'dm_domains_admin',
 		'wpcaptcha',
 		'feimail-',
 		'msd-settings',
+		'wpdocs',
+		'wpfonts',
+		'wpmaps',
+		'wpphoto',
+		'wpdate',
+		'wp-chinese-converter',
+		'cyberforums-connect',
+		'wei-',
+	);
+
+	/** Kit body classes emitted by Wenpai_Admin_Loader for full `.wenpai-app` screens. */
+	private const WENPAI_BODY_CLASSES = array(
+		'wenpai-ui-page',
+		'wenpai-ui-4',
 	);
 
 	/** WooCommerce post types that render custom React/legacy commerce UIs. */
@@ -59,7 +75,7 @@ final class BypassGuard {
 	 */
 	public function register_hooks(): void {
 		if ( function_exists( 'add_filter' ) ) {
-			add_filter( 'admin_body_class', array( $this, 'filter_admin_body_class' ), 20 );
+			add_filter( 'admin_body_class', array( $this, 'filter_admin_body_class' ), 30 );
 		}
 	}
 
@@ -71,6 +87,9 @@ final class BypassGuard {
 	 * @return string
 	 */
 	public function filter_admin_body_class( string $classes, array $context = array() ): string {
+		if ( ! array_key_exists( 'body_classes', $context ) ) {
+			$context['body_classes'] = $classes;
+		}
 		$decision = $this->explain_decision( $context );
 		if ( $decision['apply_skin'] ) {
 			return trim( $classes . ' wpmud-skin-active' );
@@ -171,12 +190,13 @@ final class BypassGuard {
 			'query_skin'      => $query_skin,
 			'is_block_editor' => $is_block_editor,
 			'is_wenpai_app'   => false,
+			'body_classes'    => '',
 			'is_bisheng'      => $bisheng_ed,
 			'user_id'         => function_exists( 'get_current_user_id' ) ? (int) get_current_user_id() : 0,
 		);
 
 		$merged = array_merge( $defaults, $override );
-		foreach ( array( 'pagenow', 'screen_id', 'screen_base', 'post_type', 'page', 'action', 'query_skin' ) as $sk ) {
+		foreach ( array( 'pagenow', 'screen_id', 'screen_base', 'post_type', 'page', 'action', 'query_skin', 'body_classes' ) as $sk ) {
 			$merged[ $sk ] = strtolower( trim( (string) $merged[ $sk ] ) );
 		}
 		$merged['is_block_editor'] = ! empty( $merged['is_block_editor'] );
@@ -189,6 +209,17 @@ final class BypassGuard {
 
 	private function is_wenpai_app_context( array $ctx ): bool {
 		if ( $ctx['is_wenpai_app'] ) {
+			return true;
+		}
+		if ( '' !== $ctx['body_classes'] ) {
+			$padded = ' ' . $ctx['body_classes'] . ' ';
+			foreach ( self::WENPAI_BODY_CLASSES as $cls ) {
+				if ( false !== strpos( $padded, ' ' . $cls . ' ' ) ) {
+					return true;
+				}
+			}
+		}
+		if ( function_exists( 'wp_style_is' ) && wp_style_is( 'wenpai-admin-ui', 'enqueued' ) ) {
 			return true;
 		}
 		$prefixes = self::WENPAI_PAGE_PREFIXES;

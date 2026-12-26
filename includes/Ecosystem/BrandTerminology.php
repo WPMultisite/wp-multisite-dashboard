@@ -167,6 +167,7 @@ final class BrandTerminology {
 				'文派多站点目录'   => '薇晓朵站群目录', // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology
 				'文派多站点域名绑定' => '薇晓朵站群域名', // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 				'文派多站点'       => '薇晓朵站群', // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
+				'多站点电商'       => '店群',
 				'多店铺'           => '店群',
 				'多站点'           => '站群', // wenpai-lint-disable-line copy-hard-bans -- Weixiaoduo commercial edition terminology (copy-rules-l0 §2)
 			)
@@ -187,5 +188,30 @@ final class BrandTerminology {
 		}
 		$labels = isset( $ctx['menu_labels'] ) && is_array( $ctx['menu_labels'] ) ? $ctx['menu_labels'] : array();
 		return isset( $labels[ $slug ] ) && is_string( $labels[ $slug ] ) ? $labels[ $slug ] : '';
+	}
+
+	/**
+	 * Resolves topbar shell brand mark HTML without leaking WenPai SVG under white-label.
+	 *
+	 * @param array<string, mixed> $brand Resolved brand identity from AccountGate::get_brand_identity().
+	 * @return string Safe HTML markup for `Wenpai_Admin_Shell::open( 'mark_html' )`.
+	 */
+	public static function resolve_shell_mark_html( array $brand ): string {
+		$is_wl = ! empty( $brand['whitelabel_active'] ) || ! empty( $brand['hide_vendor_links'] );
+		if ( ! $is_wl ) {
+			return \WPMU_Dashboard\Icons\GutenbergIcons::brand_mark_svg( 18 );
+		}
+		$logo_url = isset( $brand['logo_url'] ) && is_string( $brand['logo_url'] ) ? trim( $brand['logo_url'] ) : '';
+		if ( '' !== $logo_url && 1 === preg_match( '#^https?://#i', $logo_url ) ) {
+			$safe = function_exists( 'esc_url' ) ? esc_url( $logo_url ) : htmlspecialchars( $logo_url, ENT_QUOTES, 'UTF-8' );
+			if ( '' !== $safe ) {
+				$alt = isset( $brand['brand_name'] ) && is_string( $brand['brand_name'] ) ? $brand['brand_name'] : '';
+				return '<img class="wpmud-wl-brand-logo" src="' . $safe . '" alt="' . esc_attr( $alt ) . '" width="22" height="22" data-wenpai-art="1" />';
+			}
+		}
+		$seed    = isset( $brand['brand_name'] ) && is_string( $brand['brand_name'] ) ? trim( $brand['brand_name'] ) : '';
+		$initial = '' !== $seed ? ( function_exists( 'mb_substr' ) ? (string) mb_substr( $seed, 0, 1, 'UTF-8' ) : substr( $seed, 0, 1 ) ) : 'M';
+		$initial = function_exists( 'mb_strtoupper' ) ? (string) mb_strtoupper( $initial, 'UTF-8' ) : strtoupper( $initial );
+		return '<span class="wpmud-wl-monogram" aria-hidden="true">' . esc_html( $initial ) . '</span>';
 	}
 }

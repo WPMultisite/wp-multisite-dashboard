@@ -103,24 +103,30 @@ final class NetworkWidgets {
 			return;
 		}
 		$c          = $this->load_context();
-		$hero_ids   = array( 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad' );
-		$side_slots = array( 'health_ring_anomalies', 'wpmu_directory_overview', 'ai_daily_brief', 'server_environment', 'storage_quota_overview', 'quick_links', 'ecosystem_status' );
-		$icon_map   = array(
-			'network_activity_chart'  => 'chart_bar',
-			'health_ring_anomalies'   => 'published',
-			'site_launchpad'          => 'category',
-			'ai_daily_brief'          => 'tip',
-			'recent_jobs'             => 'scheduled',
-			'announcement_board'      => 'comment',
-			'quick_links'             => 'link',
-			'ecosystem_status'        => 'plugins',
-			'server_environment'      => 'cog',
-			'network_todo'            => 'post_list',
-			'recent_network_activity' => 'time',
-			'storage_quota_overview'  => 'cloud',
-			'wpmu_directory_overview' => 'category',
+		$hero_ids      = array( 'network_activity_chart', 'health_ring_anomalies', 'site_launchpad', 'wpmu_commerce_overview', 'wpmu_domain_mapping_overview' );
+		$side_slots    = array( 'health_ring_anomalies', 'wpmu_directory_overview', 'wpmu_domain_mapping_overview', 'ai_daily_brief', 'server_environment', 'storage_quota_overview', 'quick_links', 'ecosystem_status' );
+		$icon_map      = array(
+			'network_activity_chart'       => 'chart_bar',
+			'health_ring_anomalies'        => 'published',
+			'site_launchpad'               => 'category',
+			'ai_daily_brief'               => 'tip',
+			'recent_jobs'                  => 'scheduled',
+			'announcement_board'           => 'comment',
+			'quick_links'                  => 'link',
+			'ecosystem_status'             => 'plugins',
+			'server_environment'           => 'cog',
+			'network_todo'                 => 'post_list',
+			'recent_network_activity'      => 'time',
+			'storage_quota_overview'       => 'cloud',
+			'wpmu_directory_overview'      => 'category',
+			'wpmu_commerce_overview'       => 'chart_bar',
+			'wpmu_domain_mapping_overview' => 'link',
+			'wpmu_core_governance'         => 'shield',
+			'wpmu_provision_blueprints'    => 'layout',
+			'wpmu_sync_overview'           => 'rotate_right',
 		);
 
+		$slot_idx = 0;
 		foreach ( $c['active_widgets'] as $widget ) {
 			$wid = (string) $widget['id'];
 			if ( 'kpi_strip' === $wid ) {
@@ -129,11 +135,13 @@ final class NetworkWidgets {
 			$ext_col = isset( $widget['column'] ) && in_array( $widget['column'], array( 'normal', 'side' ), true ) ? (string) $widget['column'] : '';
 			$context = '' !== $ext_col ? $ext_col : ( in_array( $wid, $side_slots, true ) ? 'side' : 'normal' );
 			$ico_key = $icon_map[ $wid ] ?? ( isset( $widget['icon'] ) && is_string( $widget['icon'] ) ? $widget['icon'] : 'plugins' );
-			$ico   = GutenbergIcons::svg( $ico_key, 20, 'wpmud-card-ico' ) ?: GutenbergIcons::svg( 'plugins', 20, 'wpmud-card-ico' );
-			$title = $ico . '<span>' . esc_html( (string) $widget['title'] ) . '</span>';
+			$ico     = GutenbergIcons::svg( $ico_key, 20, 'wpmud-card-ico' ) ?: GutenbergIcons::svg( 'plugins', 20, 'wpmud-card-ico' );
+			$title   = $ico . '<span>' . esc_html( (string) $widget['title'] ) . '</span>';
 
-			$is_ext = 'ecosystem' === (string) ( $widget['category'] ?? '' ) || ! empty( $widget['callback'] );
-			$prio   = ( ! $is_ext && in_array( $wid, $hero_ids, true ) ) ? 'high' : 'low';
+			$is_ext  = 'ecosystem' === (string) ( $widget['category'] ?? '' ) || ! empty( $widget['callback'] );
+			$is_lead = $slot_idx < 2 && in_array( $wid, $hero_ids, true );
+			$prio    = ( $is_lead || ( ! $is_ext && in_array( $wid, $hero_ids, true ) ) ) ? 'high' : 'low';
+			++$slot_idx;
 			wp_add_dashboard_widget(
 				'wpmud_box_' . $wid,
 				$title,

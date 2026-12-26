@@ -303,12 +303,14 @@ final class SettingsTabs {
 	 * Tab 3: Client Workspace (official kit `.field` rows, progressive disclosure, one primary save button).
 	 */
 	private function render_workspace_tab( array $opts ): void {
-		$ann     = is_array( $opts['announcement'] ?? null ) ? $opts['announcement'] : array();
-		$contact = is_array( $opts['contact_info'] ?? null ) ? $opts['contact_info'] : array();
-		$roles   = is_array( $opts['isolated_roles'] ?? null ) ? $opts['isolated_roles'] : array();
-		$hidden  = is_array( $opts['hidden_system_widgets'] ?? null ) ? $opts['hidden_system_widgets'] : array();
-		$iso_on  = ! empty( $opts['role_isolation_enabled'] );
-		$ann_on  = ! empty( $ann['enabled'] );
+		$ann          = is_array( $opts['announcement'] ?? null ) ? $opts['announcement'] : array();
+		$contact      = is_array( $opts['contact_info'] ?? null ) ? $opts['contact_info'] : array();
+		$roles        = is_array( $opts['isolated_roles'] ?? null ) ? $opts['isolated_roles'] : array();
+		$hidden       = is_array( $opts['hidden_system_widgets'] ?? null ) ? $opts['hidden_system_widgets'] : array();
+		$hidden_menus = is_array( $opts['client_hidden_menus'] ?? null ) ? $opts['client_hidden_menus'] : array();
+		$quick_links  = is_array( $opts['quick_links'] ?? null ) ? $opts['quick_links'] : array();
+		$iso_on       = ! empty( $opts['role_isolation_enabled'] );
+		$ann_on       = ! empty( $ann['enabled'] );
 
 		$this->open_form( 'workspace' );
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
@@ -316,15 +318,21 @@ final class SettingsTabs {
 			\Wenpai_Admin_UI::row( array(
 				'icon'         => 'shield-check',
 				'title'        => __( '客户角色菜单隔离', 'wp-multisite-dashboard' ),
-				'tip'          => __( '为子站运营或店铺管理员隐藏复杂技术菜单，超级管理员始终不受影响。', 'wp-multisite-dashboard' ),
+				'tip'          => __( '为子站长、店铺经理或内容运营隐藏复杂技术菜单，网络超级管理员始终不受任何影响。', 'wp-multisite-dashboard' ),
 				'control_html' => self::switch_control( 'wpmud-role-iso', 'role_isolation_enabled', $iso_on, false, array( 'data-wpmud-toggle-target' => 'wpmud-iso-fields' ) ),
 			) );
 		}
 		?>
 		<div id="wpmud-iso-fields" data-wenpai-when="#wpmud-role-iso"<?php echo $iso_on ? '' : ' hidden'; ?>>
+			<input type="hidden" name="wpmud_hidden_menus_present" value="1" />
 			<div class="field"><span class="field-label"><?php esc_html_e( '适用子站角色', 'wp-multisite-dashboard' ); ?></span><div class="field-ctl wpmud-chk-group">
-				<?php foreach ( array( 'editor' => __( '编辑', 'wp-multisite-dashboard' ), 'author' => __( '作者', 'wp-multisite-dashboard' ), 'shop_manager' => __( '店铺经理', 'wp-multisite-dashboard' ) ) as $rk => $rl ) : ?>
+				<?php foreach ( RoleIsolation::selectable_roles() as $rk => $rl ) : ?>
 					<label class="chk"><input type="checkbox" name="isolated_roles[]" value="<?php echo esc_attr( $rk ); ?>" <?php checked( in_array( $rk, $roles, true ) ); ?> /><span><?php echo esc_html( $rl ); ?></span></label>
+				<?php endforeach; ?>
+			</div></div>
+			<div class="field"><span class="field-label"><?php esc_html_e( '对隔离角色隐藏菜单', 'wp-multisite-dashboard' ); ?></span><div class="field-ctl wpmud-chk-group">
+				<?php foreach ( RoleIsolation::selectable_hidden_menus() as $mk => $ml ) : ?>
+					<label class="chk"><input type="checkbox" name="client_hidden_menus[]" value="<?php echo esc_attr( $mk ); ?>" <?php checked( in_array( $mk, $hidden_menus, true ) ); ?> /><span><?php echo esc_html( $ml ); ?></span></label>
 				<?php endforeach; ?>
 			</div></div>
 			<div class="field"><span class="field-label"><?php esc_html_e( '隐藏原生小工具', 'wp-multisite-dashboard' ); ?></span><div class="field-ctl wpmud-chk-group">
@@ -336,11 +344,11 @@ final class SettingsTabs {
 		<?php
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) {
 			\Wenpai_Admin_UI::card_close();
-			\Wenpai_Admin_UI::card_open( array( 'title' => __( '总部公告', 'wp-multisite-dashboard' ), 'tile' => false ) );
+			\Wenpai_Admin_UI::card_open( array( 'title' => __( '总部公告与专属顾问', 'wp-multisite-dashboard' ), 'tile' => false ) );
 			\Wenpai_Admin_UI::row( array(
 				'icon'         => 'inbox',
 				'title'        => __( '子站仪表盘总部公告', 'wp-multisite-dashboard' ),
-				'tip'          => __( '开启后统一展示在子站工作台的「总部公告与专属顾问」卡片中。', 'wp-multisite-dashboard' ),
+				'tip'          => __( '开启后统一展示在子站工作台的「总部公告」卡片中。', 'wp-multisite-dashboard' ),
 				'control_html' => self::switch_control( 'wpmud-ann-enabled', 'announcement[enabled]', $ann_on, false, array( 'data-wpmud-toggle-target' => 'wpmud-ann-fields' ) ),
 			) );
 		}
@@ -358,8 +366,8 @@ final class SettingsTabs {
 		) as $cf ) {
 			echo '<div class="field wenpai-field--center"><label class="field-label" for="' . esc_attr( $cf[0] ) . '">' . esc_html( $cf[3] ) . '</label><div class="field-ctl"><input id="' . esc_attr( $cf[0] ) . '" class="wpmud-row-input" type="' . esc_attr( $cf[1] ) . '" name="contact_info[' . esc_attr( $cf[2] ) . ']" value="' . esc_attr( (string) ( $contact[ $cf[2] ] ?? '' ) ) . '" /></div></div>';
 		}
-		self::primary_save_foot();
 		if ( class_exists( '\\Wenpai_Admin_UI', false ) ) { \Wenpai_Admin_UI::card_close(); }
+		WorkspaceQuickLinksSection::render_card( $quick_links );
 		echo '</form>';
 	}
 }

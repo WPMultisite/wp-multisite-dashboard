@@ -208,6 +208,9 @@ final class CoreBridgeProvider implements DataProviderInterface {
 	 * {@inheritDoc}
 	 */
 	public function search_sites( array $args = array() ): array {
+		if ( ! empty( $args['site__in'] ) && is_array( $args['site__in'] ) ) {
+			return ( new StandaloneProvider( new SnapshotRunner() ) )->search_sites( $args );
+		}
 		$core = $this->core();
 		if ( null === $core || ! method_exists( $core->inventory(), 'list_sites' ) ) {
 			return array(

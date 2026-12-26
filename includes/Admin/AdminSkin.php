@@ -155,13 +155,18 @@ final class AdminSkin {
 
 		// 2. Scoped dashboard widgets & sites.php enhancement assets ONLY on index.php / sites.php.
 		if ( in_array( $hook_suffix, array( 'index.php', 'sites.php' ), true ) ) {
+			$emb_deps = array();
 			if ( class_exists( '\\Wenpai_Admin_Loader', false ) ) {
 				\Wenpai_Admin_Loader::enqueue( array( 'full' => false ) );
+			}
+			$emb_tok = $this->enqueue_kit_tokens();
+			if ( '' !== $emb_tok ) {
+				$emb_deps[] = $emb_tok;
 			}
 			wp_enqueue_style(
 				'wpmud-dashboard-embed',
 				WP_MSD_PLUGIN_URL . 'assets/css/dashboard-embed.css',
-				array(),
+				$emb_deps,
 				WP_MSD_VERSION
 			);
 			wp_enqueue_script(
@@ -184,21 +189,30 @@ final class AdminSkin {
 						'refreshed'        => __( '快照已更新', 'wp-multisite-dashboard' ),
 						'refreshFailed'    => __( '快照刷新失败，请稍后重试。', 'wp-multisite-dashboard' ),
 						'todoError'        => __( '待办操作失败，请稍后重试。', 'wp-multisite-dashboard' ),
+						'todoEmpty'        => __( '还没有运维待办，可随时记录版本升级、证书续期或子站核查事项。', 'wp-multisite-dashboard' ),
+						'todoDelete'       => __( '删除', 'wp-multisite-dashboard' ),
+						'starError'        => __( '星标状态更新失败，请稍后重试。', 'wp-multisite-dashboard' ),
 						'enterAdmin'       => __( '进入后台', 'wp-multisite-dashboard' ),
 						'visitFront'       => __( '访问前台', 'wp-multisite-dashboard' ),
 						'editSiteInfo'     => __( '站点设置', 'wp-multisite-dashboard' ),
+						'usersManage'      => __( '用户管理', 'wp-multisite-dashboard' ),
 						'newTab'           => __( '（在新标签页打开）', 'wp-multisite-dashboard' ),
-						'syncShot'         => __( '同步截图', 'wp-multisite-dashboard' ),
-						'noLiveShot'       => __( '暂未接入实景快照', 'wp-multisite-dashboard' ),
-						'connectShot'      => __( '连接工作空间后自动同步首屏快照', 'wp-multisite-dashboard' ),
-						'siteInfo'         => __( '站点信息', 'wp-multisite-dashboard' ),
+						'siteInfo'         => __( '本地资产画像', 'wp-multisite-dashboard' ),
 						'statusNormal'     => __( '正常运行', 'wp-multisite-dashboard' ),
 						'blogId'           => __( '站点编号', 'wp-multisite-dashboard' ),
+						'primaryDomain'    => __( '主访问域名', 'wp-multisite-dashboard' ),
+						'sslStatus'        => __( 'HTTPS 状态', 'wp-multisite-dashboard' ),
+						'sslEnabled'       => __( 'HTTPS 已启用', 'wp-multisite-dashboard' ),
+						'sslDisabled'      => __( 'HTTP 访问', 'wp-multisite-dashboard' ),
 						'currentTheme'     => __( '当前主题', 'wp-multisite-dashboard' ),
+						'syncManaged'      => __( '托管与同步', 'wp-multisite-dashboard' ),
+						'syncStandalone'   => __( '独立维护', 'wp-multisite-dashboard' ),
 						'contentCount'     => __( '内容数量', 'wp-multisite-dashboard' ),
+						'usersCount'       => __( '站点用户', 'wp-multisite-dashboard' ),
+						'usersUnit'        => __( '人', 'wp-multisite-dashboard' ),
 						'postsUnit'        => __( '篇文章', 'wp-multisite-dashboard' ),
 						'pagesUnit'        => __( '个页面', 'wp-multisite-dashboard' ),
-						'activePlugins'    => __( '已启用插件', 'wp-multisite-dashboard' ),
+						'activePlugins'    => __( '启用插件', 'wp-multisite-dashboard' ),
 						'pluginsUnit'      => __( '款', 'wp-multisite-dashboard' ),
 						'searchIndex'      => __( '搜索引擎收录', 'wp-multisite-dashboard' ),
 						'indexOn'          => __( '允许收录', 'wp-multisite-dashboard' ),
@@ -209,22 +223,17 @@ final class AdminSkin {
 						'externalInsights' => __( '站外巡检与 SEO / GEO', 'wp-multisite-dashboard' ),
 						'wxdWorkspace'     => __( '薇晓朵工作空间', 'wp-multisite-dashboard' ),
 						'connected'        => __( '已连接', 'wp-multisite-dashboard' ),
-						'disconnected'     => __( '未连接', 'wp-multisite-dashboard' ),
 						'metricUptime'     => __( '运行监测', 'wp-multisite-dashboard' ),
 						'metricUptimeOn'   => __( '24 小时可用率', 'wp-multisite-dashboard' ),
-						'metricUptimeOff'  => __( '连接后同步可用性', 'wp-multisite-dashboard' ),
 						'metricSeo'        => __( 'SEO 收录', 'wp-multisite-dashboard' ),
 						'metricSeoOn'      => __( '搜索引擎收录状态', 'wp-multisite-dashboard' ),
-						'metricSeoOff'     => __( '连接后查看收录数据', 'wp-multisite-dashboard' ),
 						'metricGeo'        => __( 'GEO 引用', 'wp-multisite-dashboard' ),
 						'metricGeoOn'      => __( 'AI 搜索引用表现', 'wp-multisite-dashboard' ),
-						'metricGeoOff'     => __( '连接后查看 AI 引用', 'wp-multisite-dashboard' ),
 						'metricPatrol'     => __( '巡检记录', 'wp-multisite-dashboard' ),
 						'metricPatrolOn'   => __( '最近一次巡检快照', 'wp-multisite-dashboard' ),
-						'metricPatrolOff'  => __( '连接后保留健康记录', 'wp-multisite-dashboard' ),
-						'connectAuth'      => __( '连接授权', 'wp-multisite-dashboard' ),
 						'fullReport'       => __( '查看完整报告', 'wp-multisite-dashboard' ),
-						'openWorkspace'    => __( '工作空间', 'wp-multisite-dashboard' ),
+						'cloudHint'        => __( '可选：连接工作空间以启用云端实景截图与 7×24 巡检。', 'wp-multisite-dashboard' ),
+						'cloudHintAction'  => __( '连接配置', 'wp-multisite-dashboard' ),
 						'viewSwitchError'  => __( '切换视图失败，请稍后重试。', 'wp-multisite-dashboard' ),
 						'freeLayout'       => __( '自由排版', 'wp-multisite-dashboard' ),
 					),

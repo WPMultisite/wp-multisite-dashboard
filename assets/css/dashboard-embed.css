@@ -991,7 +991,7 @@
 .wpmud-drawer-body { padding: var(--wenpai-space-4) var(--wenpai-space-5) var(--wenpai-space-6); overflow-y: auto; flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; scrollbar-width: thin; display: flex; flex-direction: column; gap: var(--wenpai-space-4); }
 .wpmud-drawer-body > * { flex-shrink: 0; }
 
-/* Enhanced Quick Site Inspector: 16:10 Watermarked Preview, Local Info & Workspace Cards */
+/* Enhanced Quick Site Inspector: 100% Real Local Multisite Asset Profile & Connected Cloud Cards */
 .wpmud-ins-preview {
 	position: relative;
 	border: 1px solid var(--wpmud-line);
@@ -1020,129 +1020,111 @@
 	box-shadow: var(--wpmud-card-shadow);
 }
 
-.wpmud-ins-chrome {
+.wpmud-ins-profile {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-3);
+	padding: var(--wenpai-space-3-5);
+	border: 1px solid var(--wpmud-line);
+	border-radius: var(--wpmud-radius-md);
+	background: var(--wpmud-surface-soft);
+}
+
+.wpmud-ins-profile-head {
 	display: flex;
 	align-items: center;
-	gap: var(--wenpai-space-1);
-	padding: var(--wenpai-space-1-5) var(--wenpai-space-3);
-	background: var(--wpmud-surface-soft);
-	border-bottom: 1px solid var(--wpmud-line);
+	gap: var(--wenpai-space-3);
+	min-width: 0;
 }
 
-.wpmud-ins-chrome > span:not(.wpmud-ins-chrome-url) {
-	width: 7px;
-	height: 7px;
-	border-radius: 99px;
-	background: var(--wpmud-line-strong);
+.wpmud-ins-avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: var(--wpmud-radius-md);
+	background: var(--wpmud-surface);
+	border: 1px solid var(--wpmud-line);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	flex-shrink: 0;
+	overflow: hidden;
 }
 
-.wpmud-ins-chrome-url {
-	margin-left: var(--wenpai-space-2);
+.wpmud-ins-avatar-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.wpmud-ins-avatar-mono {
+	font-size: 16px;
+	line-height: 1;
+	color: var(--wpmud-accent);
+}
+
+.wpmud-ins-ident {
+	min-width: 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: var(--wenpai-space-0-5);
+}
+
+.wpmud-ins-title {
+	font-size: 15px;
+	line-height: 1.35;
+	color: var(--wpmud-ink);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wpmud-ins-domain {
 	font-size: 12px;
+	line-height: 1.4;
 	color: var(--wpmud-ink-3);
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.wpmud-ins-canvas {
-	position: relative;
-	width: 100%;
-	aspect-ratio: 16 / 10;
-	background: var(--wpmud-surface-soft);
-	overflow: hidden;
+.wpmud-ins-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wenpai-space-1-5);
 }
 
-.wpmud-ins-skel {
-	position: absolute;
-	inset: 0;
-	padding: var(--wenpai-space-3-5) var(--wenpai-space-4);
+.wpmud-ins-stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--wenpai-space-2);
+	padding-top: var(--wenpai-space-2-5);
+	border-top: 1px solid var(--wpmud-line);
+}
+
+.wpmud-ins-stat {
 	display: flex;
 	flex-direction: column;
-	gap: var(--wenpai-space-2-5);
-	opacity: 0.72;
+	gap: var(--wenpai-space-0-5);
 }
 
-.wpmud-ins-skel-nav {
-	display: flex;
-	align-items: center;
-	gap: var(--wenpai-space-2);
+.wpmud-ins-stat-val {
+	font-size: 18px;
+	line-height: 1.25;
+	color: var(--wpmud-ink);
+	font-variant-numeric: tabular-nums;
 }
 
-.wpmud-ins-skel-nav i {
-	display: block;
-	height: 7px;
-	width: 34px;
-	border-radius: 4px;
-	background: var(--wpmud-line);
-}
-
-.wpmud-ins-skel-nav i:first-child {
-	width: 56px;
-	margin-right: auto;
-	background: var(--wpmud-line-strong);
-}
-
-.wpmud-ins-skel-hero {
-	flex: 1 1 auto;
-	border-radius: 6px;
-	background: var(--wpmud-surface);
-	border: 1px solid var(--wpmud-line);
-}
-
-.wpmud-ins-skel-row {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: var(--wenpai-space-2);
-	height: 36px;
-}
-
-.wpmud-ins-skel-row i {
-	display: block;
-	border-radius: 5px;
-	background: var(--wpmud-line);
-}
-
-.wpmud-ins-wm {
-	position: absolute;
-	inset: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	pointer-events: none;
-}
-
-.wpmud-ins-wm-logo {
-	height: 32px;
-	width: auto;
-	max-width: 56%;
-	opacity: 0.28;
-	filter: grayscale(100%);
-}
-
-.wpmud-ins-wm-text {
-	font-size: 16px;
-	letter-spacing: 0.06em;
-	color: var(--wpmud-ink-3);
-	opacity: 0.32;
-}
-
-.wpmud-ins-cap {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--wenpai-space-2);
-	padding: var(--wenpai-space-2) var(--wenpai-space-3);
-	border-top: 1px solid var(--wpmud-line);
-	background: var(--wpmud-surface);
+.wpmud-ins-stat-lbl {
 	font-size: 12px;
+	line-height: 1.35;
 	color: var(--wpmud-ink-3);
 }
 
 .wpmud-ins-actions {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--wenpai-space-2);
 }
 
@@ -1150,7 +1132,7 @@
 	justify-content: center;
 	text-align: center;
 	height: 34px;
-	padding: 0 var(--wenpai-space-2);
+	padding: 0 var(--wenpai-space-2-5);
 	white-space: nowrap;
 }
 
@@ -1224,7 +1206,7 @@
 	flex-direction: column;
 	gap: var(--wenpai-space-0-5);
 	padding: var(--wenpai-space-2-5) var(--wenpai-space-3);
-	border: 1px dashed var(--wpmud-line-strong);
+	border: 1px solid var(--wpmud-line);
 	border-radius: var(--wpmud-radius-md);
 	background: var(--wpmud-surface-soft);
 }
@@ -1257,6 +1239,54 @@
 	justify-content: space-between;
 	gap: var(--wenpai-space-2);
 	padding-top: var(--wenpai-space-1);
+}
+
+.wpmud-ins-cloud-hint {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wenpai-space-2);
+	padding-top: var(--wenpai-space-3);
+	border-top: 1px solid var(--wpmud-line);
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--wpmud-ink-3);
+}
+
+.wpmud-link-group {
+	margin-left: auto;
+	font-size: 12px;
+	color: var(--wpmud-ink-3);
+}
+
+.wpmud-toast {
+	position: fixed;
+	right: var(--wenpai-space-5);
+	bottom: var(--wenpai-space-5);
+	z-index: 100080;
+	max-width: 360px;
+	padding: var(--wenpai-space-2-5) var(--wenpai-space-3-5);
+	border-radius: var(--wpmud-radius-md);
+	background: var(--wpmud-surface);
+	color: var(--wpmud-ink);
+	border: 1px solid var(--wpmud-line-strong);
+	box-shadow: var(--wpmud-panel-shadow);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.wpmud-toast.is-bad {
+	border-color: var(--wpmud-bad);
+	color: var(--wpmud-bad);
+}
+
+.wpmud-toast.is-ok {
+	border-color: var(--wpmud-ok);
+	color: var(--wpmud-ok);
+}
+
+.wpmud-toast[hidden] {
+	display: none !important;
 }
 
 .wpmud-ico {

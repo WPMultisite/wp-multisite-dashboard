@@ -234,6 +234,10 @@ final class SettingsPage {
 		return SettingsToolsTabs::extract_tab_patch( $tab, $post );
 	}
 
+	public static function resolve_shell_mark_html( array $brand ): string {
+		return \WPMU_Dashboard\Ecosystem\BrandTerminology::resolve_shell_mark_html( $brand );
+	}
+
 	public function render_page(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only routing & flash flags.
 		$raw_tab   = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : 'overview';
@@ -274,11 +278,11 @@ final class SettingsPage {
 		);
 
 		$ver        = defined( 'WP_MSD_VERSION' ) ? (string) WP_MSD_VERSION : '2.0.0';
-		$mark_svg   = \WPMU_Dashboard\Icons\GutenbergIcons::brand_mark_svg( 18 );
+		$mark_html  = self::resolve_shell_mark_html( $brand );
 		$shell_args = array(
 			'slug'           => SuiteIntegration::SLUG,
 			'name'           => $brand['brand_name'],
-			'mark_html'      => $mark_svg,
+			'mark_html'      => $mark_html,
 			'current'        => 'help' === $tab ? '' : $tab,
 			'tabs'           => $shell_tabs,
 			'help_url'       => $base_url . '&tab=help',

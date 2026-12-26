@@ -84,12 +84,16 @@ function wpmud_test_audit_20261227_regressions( callable $assert ): void {
 	$ordered_slugs = array_column( $GLOBALS['submenu']['wpmud-settings'], 2 );
 	$assert( array_search( 'wpmultisite-commerce', $ordered_slugs, true ) < array_search( 'wpmultisite-directory', $ordered_slugs, true ), 'Audit20261227: SuiteMenuCollector orders 目录 right after 电商' );
 
-	// 3. View Mode presets include wpmu_directory_overview and gracefully omit when plugin inactive.
+	// 3. Golden 6-card presets: multicity curates wpmu_directory_overview while standard does not force it on by default.
 	$presets = WidgetCatalog::built_in_presets( array( 'enterprise', 'commerce', 'multicity' ), array( 'connected' => true ) );
+	$assert( ! in_array( 'wpmu_directory_overview', $presets['standard']['network_widgets'], true ), 'Audit20261227: standard preset does not force wpmu_directory_overview on first screen' );
+	$assert( in_array( 'wpmu_directory_overview', $presets['multicity']['network_widgets'], true ), 'Audit20261227: multicity preset curates wpmu_directory_overview' );
 	foreach ( array( 'standard', 'ops', 'enterprise', 'commerce', 'multicity' ) as $pid ) {
-		$assert( in_array( 'wpmu_directory_overview', $presets[ $pid ]['network_widgets'], true ), "Audit20261227: preset {$pid} includes wpmu_directory_overview" );
+		$assert( count( $presets[ $pid ]['network_widgets'] ) <= WidgetRegistry::GOLDEN_DEFAULT_MAX_CARDS, "Audit20261227: preset {$pid} obeys Golden 6-card budget" );
 	}
 	WidgetRegistry::reset_external_widgets();
+	WPMUD_Test_State::$site_options[ WeixiaoduoConnectClient::OPTION_KEY ] = array( 'connected' => true, 'email' => 'vip@weixiaoduo.com' );
+	$registry->apply_preset( 'multicity' );
 	$active_without_dir = array_column( $registry->get_active_widgets( 'network' ), 'id' );
 	$assert( ! in_array( 'wpmu_directory_overview', $active_without_dir, true ), 'Audit20261227: wpmu_directory_overview omitted cleanly when plugin not registered' );
 	WidgetRegistry::register_external_widget(
@@ -106,8 +110,10 @@ function wpmud_test_audit_20261227_regressions( callable $assert ): void {
 		)
 	);
 	$active_with_dir = array_column( $registry->get_active_widgets( 'network' ), 'id' );
-	$assert( in_array( 'wpmu_directory_overview', $active_with_dir, true ), 'Audit20261227: wpmu_directory_overview surfaces cleanly when registered' );
+	$assert( in_array( 'wpmu_directory_overview', $active_with_dir, true ), 'Audit20261227: wpmu_directory_overview surfaces cleanly when registered and selected by preset' );
 	WidgetRegistry::reset_external_widgets();
+	unset( WPMUD_Test_State::$site_options[ WeixiaoduoConnectClient::OPTION_KEY ] );
+	$registry->apply_preset( 'standard' );
 
 	// 4. Bug fix: Workspace save does not wipe client_hidden_menus.
 	$ws_patch = SettingsToolsTabs::extract_tab_patch( 'workspace', array( 'role_isolation_enabled' => '1', 'isolated_roles' => array( 'editor' ) ) );

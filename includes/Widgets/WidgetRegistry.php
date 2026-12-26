@@ -24,6 +24,9 @@ if ( ! defined( 'ABSPATH' ) && ! defined( 'WPMUD_UNIT_TEST' ) ) {
  */
 final class WidgetRegistry {
 
+	/** Maximum visible cards surfaced by default under Golden 6-Card Governance. */
+	public const GOLDEN_DEFAULT_MAX_CARDS = 6;
+
 	private AccountGate $account_gate;
 
 	/**
@@ -65,7 +68,7 @@ final class WidgetRegistry {
 				'icon'            => 'plugins',
 				'column'          => 'side',
 				'plugin'          => '',
-				'default_enabled' => true,
+				'default_enabled' => false,
 				'callback'        => null,
 			),
 			$widget,
@@ -249,29 +252,40 @@ final class WidgetRegistry {
 					$out[] = $all[ $key ];
 				}
 			}
+			// Explicit user or preset layout always wins; do not force-append unconfigured external widgets.
+			if ( array() !== $out ) {
+				return $out;
+			}
 		}
 
-		if ( array() === $out ) {
-			$preset_id = $this->get_active_preset_id();
-			$presets   = $this->get_presets();
-			$key_name  = 'subsite' === $scope ? 'subsite_widgets' : 'network_widgets';
-			$ids       = isset( $presets[ $preset_id ][ $key_name ] ) && is_array( $presets[ $preset_id ][ $key_name ] )
-				? $presets[ $preset_id ][ $key_name ]
-				: array_keys( $all );
-			foreach ( $ids as $id ) {
-				if ( isset( $all[ $id ] ) ) {
-					$out[] = $all[ $id ];
+		$preset_id = $this->get_active_preset_id();
+		$presets   = $this->get_presets();
+		$key_name  = 'subsite' === $scope ? 'subsite_widgets' : 'network_widgets';
+		$ids       = isset( $presets[ $preset_id ][ $key_name ] ) && is_array( $presets[ $preset_id ][ $key_name ] )
+			? $presets[ $preset_id ][ $key_name ]
+			: array_keys( $all );
+		foreach ( $ids as $id ) {
+			if ( isset( $all[ $id ] ) ) {
+				$out[] = $all[ $id ];
+			}
+		}
+
+		// Subsite scope may surface opt-in default_enabled external widgets within the Golden 6-card cap.
+		// Network scope strictly follows preset curation so enabling all 7 suite plugins never overflows first screen.
+		if ( 'subsite' === $scope && count( $out ) < self::GOLDEN_DEFAULT_MAX_CARDS ) {
+			$seen = array_flip( array_column( $out, 'id' ) );
+			foreach ( $all as $wid => $wdef ) {
+				if ( count( $out ) >= self::GOLDEN_DEFAULT_MAX_CARDS ) {
+					break;
+				}
+				if ( ! isset( $seen[ $wid ] ) && ! empty( $wdef['default_enabled'] ) && isset( $wdef['callback'] ) && is_callable( $wdef['callback'] ) ) {
+					$out[]        = $wdef;
+					$seen[ $wid ] = true;
 				}
 			}
 		}
-		// Automatically surface ecosystem-contributed widgets (`default_enabled => true`) when not explicitly customized out.
-		$seen = array_flip( array_column( $out, 'id' ) );
-		foreach ( $all as $wid => $wdef ) {
-			if ( ! isset( $seen[ $wid ] ) && ! empty( $wdef['default_enabled'] ) && isset( $wdef['callback'] ) && is_callable( $wdef['callback'] ) ) {
-				$out[] = $wdef;
-			}
-		}
-		return $out;
+
+		return array_slice( $out, 0, self::GOLDEN_DEFAULT_MAX_CARDS );
 	}
 
 	/**

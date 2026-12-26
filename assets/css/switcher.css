@@ -186,9 +186,34 @@
 	gap: var(--wenpai-space-3, 12px);
 	padding: var(--wenpai-space-2-5, 10px) var(--wenpai-space-3, 12px);
 	border-radius: var(--wpmud-radius-md);
+	cursor: pointer;
 }
 
-.wpmud-sw-row:hover { background: var(--wpmud-surface-soft); }
+.wpmud-sw-row:hover,
+.wpmud-sw-row.is-active {
+	background: var(--wpmud-surface-soft);
+	box-shadow: inset 2px 0 0 var(--wpmud-accent);
+}
+
+.wpmud-sw-group-label {
+	padding: var(--wenpai-space-1-5, 6px) var(--wenpai-space-3, 12px) var(--wenpai-space-1, 4px);
+	font-size: 12px;
+	color: var(--wpmud-ink-3);
+}
+
+.wpmud-sw-cmd-ico {
+	color: var(--wpmud-accent);
+}
+
+.wpmud-sw-cmd-badge {
+	font-size: 12px;
+	color: var(--wpmud-ink-3);
+}
+
+.wpmud-sw-kbd-hint {
+	margin-left: auto;
+	color: var(--wpmud-ink-3);
+}
 .wpmud-sw-meta { min-width: 0; flex: 1; }
 .wpmud-sw-title { display: block; font-size: 13px; color: var(--wpmud-ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wpmud-sw-host { display: block; font-size: 12px; color: var(--wpmud-ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

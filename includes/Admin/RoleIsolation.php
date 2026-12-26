@@ -36,11 +36,41 @@ final class RoleIsolation {
 		add_action( 'admin_menu', array( $this, 'apply_role_menu_isolation' ), 999 );
 		add_action( 'wp_dashboard_setup', array( $this, 'remove_hidden_system_widgets' ), 99 );
 		add_action( 'wp_network_dashboard_setup', array( $this, 'remove_hidden_system_widgets' ), 99 );
-		add_action( 'in_admin_footer', array( $this, 'render_sites_screen_drawer' ) );
+		add_action( 'admin_footer', array( $this, 'render_sites_screen_drawer' ) );
 
 		if ( function_exists( 'add_filter' ) ) {
 			add_filter( 'manage_sites_action_links', array( $this, 'add_quick_inspect_action' ), 20, 2 );
 		}
+	}
+
+	/**
+	 * Returns selectable subsite client roles for isolation (super admins are always immune).
+	 *
+	 * @return array<string, string>
+	 */
+	public static function selectable_roles(): array {
+		return array(
+			'administrator' => __( '子站管理员（仅限普通子站长，永不影响网络超级管理员）', 'wp-multisite-dashboard' ),
+			'shop_manager'  => __( '店铺经理', 'wp-multisite-dashboard' ),
+			'editor'        => __( '编辑', 'wp-multisite-dashboard' ),
+			'author'        => __( '作者', 'wp-multisite-dashboard' ),
+		);
+	}
+
+	/**
+	 * Returns selectable technical subsite menus that can be hidden for isolated client roles.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function selectable_hidden_menus(): array {
+		return array(
+			'plugins.php'         => __( '插件管理', 'wp-multisite-dashboard' ),
+			'themes.php'          => __( '外观与主题', 'wp-multisite-dashboard' ),
+			'tools.php'           => __( '系统工具', 'wp-multisite-dashboard' ),
+			'options-general.php' => __( '常规设置', 'wp-multisite-dashboard' ),
+			'users.php'           => __( '用户管理', 'wp-multisite-dashboard' ),
+			'edit-comments.php'   => __( '评论管理', 'wp-multisite-dashboard' ),
+		);
 	}
 
 	/**
@@ -87,6 +117,9 @@ final class RoleIsolation {
 	 * @return void
 	 */
 	public function apply_role_menu_isolation(): void {
+		if ( function_exists( 'is_super_admin' ) && is_super_admin() ) {
+			return;
+		}
 		if ( ! $this->should_isolate_current_user() || ! function_exists( 'remove_menu_page' ) ) {
 			return;
 		}
@@ -136,14 +169,15 @@ final class RoleIsolation {
 	 * Adds a non-invasive Quick Site Inspector trigger to each row of `network/sites.php`.
 	 *
 	 * @param array<string, string> $actions Existing row action links.
-	 * @param int                   $blog_id Row blog ID.
+	 * @param int|string            $blog_id Row blog ID.
 	 * @return array<string, string>
 	 */
-	public function add_quick_inspect_action( array $actions, int $blog_id ): array {
-		if ( $blog_id <= 0 ) {
+	public function add_quick_inspect_action( array $actions, $blog_id ): array {
+		$bid = (int) $blog_id;
+		if ( $bid <= 0 ) {
 			return $actions;
 		}
-		$actions['wpmud_inspect'] = '<button type="button" class="button-link wpmud-row-inspect" data-wpmud-inspect="' . esc_attr( (string) $blog_id ) . '">' . esc_html__( '侧栏速览', 'wp-multisite-dashboard' ) . '</button>';
+		$actions['wpmud_inspect'] = '<button type="button" class="button-link wpmud-row-inspect" data-wpmud-inspect="' . esc_attr( (string) $bid ) . '" aria-label="' . esc_attr__( '速览站点详情', 'wp-multisite-dashboard' ) . '">' . esc_html__( '速览', 'wp-multisite-dashboard' ) . '</button>';
 		return $actions;
 	}
 
